@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التهيئة ٢٣ — مسألة القسمة ١٤</title>
+<link rel="stylesheet" href="../../../../../design-system.css">
+<style>
+/* ===== v3 canvas lock — deterministic 1920x1080 slide ===== */
+html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+.deck { width: 100%; height: 100%; padding: 0; display: block; }
+.slide {
+  position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+  width: 1920px; height: 1080px; aspect-ratio: auto;
+  font-size: 19.2px;
+  --ds-text-xs: 15px; --ds-text-sm: 20px; --ds-text-md: 26px;
+  --ds-text-lg: 34px; --ds-text-xl: 48px; --ds-text-display: 74px;
+  transform-origin: center center;
+}
+/* pin design-system responsive overrides to desktop values — the canvas
+   scale is handled by fit(), never by viewport media queries */
+@media (max-width: 1100px) {
+  :root { --ds-slide-gutter-x: 104px; --ds-slide-gutter-y: 76px; }
+  .ds-card { padding: 30px 34px; }
+  .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .deck { padding: 0; gap: 0; }
+  .slide { box-shadow: var(--ds-shadow-lg); }
+  .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+  .ds-grid--2, .ds-grid--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ds-grid--sidebar { grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); }
+  .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .slide__content--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ds-row { flex-wrap: nowrap; }
+}
+
+/* ===== reveal system: structure first, contents per step ===== */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+.rv.on { opacity: 1; transform: none; }
+
+/* ===== number font (STIX for latin ops, Arabic-capable fallback for ٠-٩) */
+.num { font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+       direction: ltr; unicode-bidi: isolate; font-weight: 600; }
+
+/* ===== vertical calculation (vc) — dir ltr, per-char columns ===== */
+.vc { direction: ltr; display: inline-flex; flex-direction: column; gap: 2px;
+      font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+      color: var(--ds-ink); position: relative; }
+.vc__r { display: grid; }
+.vc__c { display: grid; place-items: center; line-height: 1; font-weight: 600; }
+.vc__op { color: var(--ds-primary); font-weight: 800; }
+.vc__carry { color: var(--ds-red); font-weight: 800; }
+.vc__r--cary .vc__c { align-items: end; font-size: calc(var(--vc-fs) * .44); font-weight: 800; }
+.vc__rule { border-bottom: calc(var(--vc-fs) * .07) solid var(--ds-ink); align-self: stretch; }
+.vc__r--res .vc__c { color: var(--ds-teal-dark); font-weight: 800; }
+.vc__strike { text-decoration: line-through 3px var(--ds-red); color: var(--ds-muted); }
+.vc__lab { font-size: calc(var(--vc-fs) * .34); color: var(--ds-muted); font-weight: 700;
+           align-self: center; padding-inline-start: 18px; white-space: nowrap;
+           font-family: var(--ds-font-ar); direction: rtl; }
+.vc__com { color: var(--ds-ink); }
+
+/* reveal cells inside vc (per-char reveal) */
+.vc .rv { transform: none; }
+.vc .rv:not(.on) { opacity: 0; }
+
+/* ===== place-value table (pv) — dir ltr: عشرات آحاد ٫ أعشار أجزاء المئة ===== */
+.pv { direction: ltr; border-collapse: collapse; font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif; }
+.pv th { background: var(--ds-blue); color: #fff; font-family: var(--ds-font-ar);
+         font-size: 24px; font-weight: 800; padding: 12px 8px; border: 1.5px solid #fff; }
+.pv td { position: relative; width: 104px; height: 76px; text-align: center;
+         border: 1.5px solid #D9E3EA; font-size: 38px; font-weight: 700; background: #fff; }
+.pv td.pv-dim { background: #F6F9FB; }
+.pv td .pv-in { display: inline-block; opacity: 0; transform: translateY(10px);
+                transition: opacity 380ms ease, transform 380ms ease; }
+.pv td.on .pv-in { opacity: 1; transform: none; }
+.pv td::before { content: ""; position: absolute; inset: 0; background: var(--hl, transparent);
+                 opacity: 0; transition: opacity 380ms ease; }
+.pv td.on::before { opacity: 1; }
+.pv td > * { position: relative; }
+.pv .carry { font-size: 26px; color: var(--ds-red); font-weight: 800; }
+.pv .dot { color: var(--ds-ink); font-weight: 800; }
+.pv .res { color: var(--ds-teal-dark); font-weight: 800; }
+.pv .added0 { color: #9A6A0B; background: var(--ds-gold-soft); }
+.pv .borrow { text-decoration: line-through 3px var(--ds-red); color: var(--ds-muted); }
+
+/* ===== long division (ld) — fully drawn, dir ltr ===== */
+.ld { direction: ltr; display: inline-flex; align-items: flex-start; gap: 16px;
+      font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif; color: var(--ds-ink);
+      position: relative; }
+.ld__dv { font-weight: 800; color: var(--ds-blue-dark); padding-top: calc(var(--ld-fs) * .3); }
+.ld__stack { display: flex; flex-direction: column; }
+.ld__quot { display: grid; margin-bottom: 8px; }
+.ld__quot .ld__c { color: var(--ds-blue-dark); font-weight: 800; }
+.ld__box { border-left: 5px solid var(--ds-ink); border-top: 5px solid var(--ds-ink);
+           padding: 10px 8px 10px 4px; display: flex; flex-direction: column; gap: 0; }
+.ld__r { display: grid; }
+.ld__c { display: grid; place-items: center; line-height: 1; font-weight: 600; }
+.ld__prod { color: var(--ds-ink-soft); }
+.ld__c.ld__dividend { font-weight: 800; }
+.ld__rem { color: var(--ds-teal-dark); font-weight: 700; }
+.ld__brought { color: var(--ds-red); font-weight: 800; }
+.ld__dot { font-weight: 800; }
+.ld .rv { transform: none; }
+
+/* ===== number line ===== */
+.nl { display: grid; place-items: center; direction: ltr; }
+.nl svg { overflow: visible; }
+.nl text { font-family: "IBM Plex Sans Arabic", "STIX Two Math", serif; font-weight: 700; }
+
+/* ===== area model (am) ===== */
+.am { direction: ltr; display: grid; gap: 10px; align-items: stretch; }
+.am__head { display: grid; place-items: center; font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+            font-size: 34px; font-weight: 800; color: var(--ds-teal-dark);
+            padding: 10px 14px; background: var(--ds-teal-soft); border-radius: 12px; }
+.am__head--blue { color: var(--ds-blue-dark); background: var(--ds-blue-soft); }
+.am__cell { display: grid; place-items: center; min-height: 118px;
+            font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif; font-size: 40px;
+            font-weight: 800; color: var(--ds-teal-dark); background: #fff;
+            border: 2.5px solid #B9CBD8; border-radius: 10px; position: relative; }
+.am__cell.on { border-color: var(--ds-teal-dark); background: var(--ds-teal-soft); }
+.am__cell .rv { transform: none; }
+
+/* ===== decimal-movement panel (dmv) — per-char boxes => exact arrow geometry */
+.dmv { direction: ltr; display: grid; gap: 26px; position: relative; }
+.dmv__num { display: inline-flex; align-items: baseline; font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+            font-size: var(--dmv-fs, 54px); font-weight: 700; color: var(--ds-ink); }
+.dmv__num .dmv__b { display: inline-block; text-align: center; }
+.dmv__num .dmv__com { color: var(--ds-red); font-weight: 800; }
+.dmv__num .dmv__new { color: var(--ds-teal-dark); }
+.dmv__num .rv { transform: none; }
+
+/* ===== generic chips / helpers ===== */
+.qbox { flex-shrink: 0; display: grid; place-items: center; min-height: 88px; padding: 12px 28px;
+        border: 3.5px dashed #56B9B2; border-radius: 18px; background: rgba(226,244,242,.55);
+        color: var(--ds-teal-dark); font-weight: 800; font-size: 26px; text-align: center; }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px;
+        border-radius: 999px; background: var(--ds-gold-soft); border: 2px solid #E6CF8C;
+        color: #9A6A0B; font-weight: 800; font-size: 22px; }
+.abox { padding: 14px 26px; border-radius: 16px; background: var(--ds-green-soft);
+        border: 2px solid #C8DF9F; color: var(--ds-green-dark); font-weight: 900;
+        font-size: 30px; display: inline-flex; align-items: center; gap: 14px; }
+
+
+/* pass4: larger digits in tables & models, smaller arrowheads */
+.vc { font-size: var(--vc-fs); }
+.ld { font-size: var(--ld-fs); }
+.pv th { font-size: 29px; }
+.pv td { font-size: 47px; }
+.pv .carry { font-size: 33px; }
+.am__head { font-size: 41px; }
+.am__cell { font-size: 49px; min-height: 132px; }
+.abox .num { font-size: 48px !important; }
+.qbox { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 14px; }
+</style>
+</head>
+<body>
+
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+
+
+            <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>الفصل الأول — الجبر والدوال · التهيئة</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">تمرين ١٣</span>
+      </header>
+      <div class="qbox">أكمل القسمة: <span class="num" style="font-size:44px">٣٧٫٤٩ ÷ ٤٫٦ = ؟</span></div>
+      <div class="ds-col ds-grow" style="gap:14px">
+        <div class="rv" data-k="1"><div class="dmv" style="--dmv-fs:42px;grid-template-columns:repeat(2,1fr);gap:14px">
+      <div class="dmv__row">
+        <span class="dmv__cap">نحرّك الفاصلة ١ منزلة إلى اليمين</span>
+        <div class="dmv__numwrap" style="position:relative">
+          <div class="dmv__num" style="width:186px;justify-content:center"><span class="dmv__b " style="width:26px">٣</span><span class="dmv__b " style="width:26px">٧</span><span class="dmv__com" style="width:14px">٫</span><span class="dmv__b " style="width:26px">٤</span><span class="dmv__b " style="width:26px">٩</span></div>
+          <svg viewbox="0 0 186 43" width="186" height="43" style="overflow:visible">
+            <defs><marker id="dm0" markerunits="userSpaceOnUse" markerwidth="14" markerheight="14" refx="11.5" refy="7" orient="auto">
+              <path d="M0,0 L14,7 L0,14 Z" fill="#D94D4D"></path></marker></defs>
+            <path class="rv" data-k="1" d="M 59 8 Q 72 24 85 8" fill="none" stroke="#D94D4D" stroke-width="4" marker-end="url(#dm0)"></path>
+            <text class="rv" data-k="1" x="72" y="37" font-size="16" fill="#D94D4D" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700">×١٠</text>
+          </svg>
+          <div class="dmv__num rv" data-k="1" style="width:186px;justify-content:center"><span class="dmv__b dmv__new" style="width:26px">٣</span><span class="dmv__b dmv__new" style="width:26px">٧</span><span class="dmv__b dmv__new" style="width:26px">٤</span><span class="dmv__com" style="width:14px">٫</span><span class="dmv__b dmv__new" style="width:26px">٩</span></div>
+        </div>
+        <span class="dmv__cap">أصبح عددًا صحيحًا</span>
+      </div>
+      <div class="dmv__row">
+        <span class="dmv__cap">نحرّك الفاصلة ١ منزلة إلى اليمين</span>
+        <div class="dmv__numwrap" style="position:relative">
+          <div class="dmv__num" style="width:134px;justify-content:center"><span class="dmv__b " style="width:26px">٤</span><span class="dmv__com" style="width:14px">٫</span><span class="dmv__b " style="width:26px">٦</span></div>
+          <svg viewbox="0 0 134 43" width="134" height="43" style="overflow:visible">
+            <defs><marker id="dm1" markerunits="userSpaceOnUse" markerwidth="14" markerheight="14" refx="11.5" refy="7" orient="auto">
+              <path d="M0,0 L14,7 L0,14 Z" fill="#D94D4D"></path></marker></defs>
+            <path class="rv" data-k="1" d="M 33 8 Q 49 24 65 8" fill="none" stroke="#D94D4D" stroke-width="4" marker-end="url(#dm1)"></path>
+            <text class="rv" data-k="1" x="49" y="37" font-size="16" fill="#D94D4D" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700">×١٠</text>
+          </svg>
+          <div class="dmv__num rv" data-k="1" style="width:134px;justify-content:center"><span class="dmv__b dmv__new" style="width:26px">٤</span><span class="dmv__b dmv__new" style="width:26px">٦</span></div>
+        </div>
+        <span class="dmv__cap">أصبح عددًا صحيحًا</span>
+      </div></div></div>
+        <div class="ds-grid" style="grid-template-columns:auto 1fr;flex:1;align-items:center;gap:30px">
+          <div class="rv" data-k="1"><div class="ld" style="--ld-fs:53px">
+  <span class="ld__dv rv" data-k="1" style="padding-top:60px">٤٦</span>
+  <div class="ld__stack">
+    <div class="ld__quot" style="grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:57.6px"><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c rv" data-k="4">٨</span><span class="ld__c rv" data-k="5">٫</span><span class="ld__c rv" data-k="5">١</span><span class="ld__c rv" data-k="6">٥</span></div>
+    <div class="ld__box">
+      <div class="ld__r" style="grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:55.2px"><span class="ld__c  ld__dividend rv" data-k="1">٣</span><span class="ld__c  ld__dividend rv" data-k="1">٧</span><span class="ld__c  ld__dividend rv" data-k="1">٤</span><span class="ld__c  ld__dividend rv" data-k="1">٫</span><span class="ld__c  ld__dividend rv" data-k="1">٩</span><span class="ld__c  ld__brought rv" data-k="1">٠</span></div>
+      <div class="ld__r" style="border-top:3.6px solid var(--ds-ink);grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:52.8px"><span class="ld__c ld__prod rv" data-k="4">٣</span><span class="ld__c ld__prod rv" data-k="4">٦</span><span class="ld__c ld__prod rv" data-k="4">٨</span><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c"></span></div><div class="ld__r" style="grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:52.8px"><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c ld__rem rv" data-k="4">٦</span><span class="ld__c"></span><span class="ld__c ld__brought rv" data-k="5">٩</span><span class="ld__c"></span></div><div class="ld__r" style="border-top:3.6px solid var(--ds-ink);grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:52.8px"><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c ld__prod rv" data-k="5">٤</span><span class="ld__c"></span><span class="ld__c ld__prod rv" data-k="5">٦</span><span class="ld__c"></span></div><div class="ld__r" style="grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:52.8px"><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c ld__rem rv" data-k="5">٢</span><span class="ld__c"></span><span class="ld__c ld__rem rv" data-k="5">٣</span><span class="ld__c ld__brought rv" data-k="6">٠</span></div><div class="ld__r" style="border-top:3.6px solid var(--ds-ink);grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:52.8px"><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c ld__prod rv" data-k="6">٢</span><span class="ld__c"></span><span class="ld__c ld__prod rv" data-k="6">٣</span><span class="ld__c ld__prod rv" data-k="6">٠</span></div><div class="ld__r" style="grid-template-columns:34.8px 34.8px 34.8px 15.6px 34.8px 34.8px;height:52.8px"><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c"></span><span class="ld__c ld__rem rv" data-k="6">٠</span></div>
+    </div>
+  </div>
+</div></div>
+          <div class="ds-stack ds-gap-2"><div class="rv" data-k="2"><div class="ds-step"><div class="ds-step__number">١</div><div class="ds-step__body">نحرّك فاصلة المقسوم عليه منزلة واحدة حتى يصبح عددًا صحيحًا: <span class="num">٤٫٦ → ٤٦</span>.</div></div></div><div class="rv" data-k="3"><div class="ds-step"><div class="ds-step__number">٢</div><div class="ds-step__body">نحرّك فاصلة المقسوم منزلة واحدة أيضًا: <span class="num">٣٧٫٤٩ → ٣٧٤٫٩</span> — صار الطلب <span class="num">٣٧٤٫٩ ÷ ٤٦</span>.</div></div></div><div class="rv" data-k="4"><div class="ds-step"><div class="ds-step__number">٣</div><div class="ds-step__body"><span class="num">٣٧٤ ÷ ٤٦ = ٨</span> لأن <span class="num">٤٦ × ٨ = ٣٦٨</span>، والباقي <span class="num">٦</span>.</div></div></div><div class="rv" data-k="5"><div class="ds-step"><div class="ds-step__number">٤</div><div class="ds-step__body">نُنزل <span class="num">٩</span> فيصبح <span class="num">٦٩ ÷ ٤٦ = ١</span> والباقي <span class="num">٢٣</span> — ونضع الفاصلة في الناتج.</div></div></div><div class="rv" data-k="6"><div class="ds-step"><div class="ds-step__number">٥</div><div class="ds-step__body">نُنزل صفرًا: <span class="num">٢٣٠ ÷ ٤٦ = ٥</span> — صفر الباقي. الناتج <span class="num">٨٫١٥</span>، ونتحقق: <span class="num">٨٫١٥ × ٤٫٦ = ٣٧٫٤٩</span> ✓</div></div></div></div>
+        </div>
+      </div>
+      <div class="rv" data-k="6"><div class="abox">الناتج: <span class="num" style="font-size:40px">٣٧٫٤٩ ÷ ٤٫٦ = ٨٫١٥</span></div></div>
+            <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الأول المتوسط</span>
+        <span>الفصل الدراسي الأول</span>
+        <span class="ds-slide-footer__page ds-number">٢٣</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+
+  /* ---- fit(): scale the fixed canvas to its container (player iframe,
+         browser window, or overview tile). The slide always fits. ---- */
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  /* ---- player protocol ---- */
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) { /* standalone preview */ }
+  }
+
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+
+  meta();
+  apply();
+})();
+</script>
+
+</body>
+</html>

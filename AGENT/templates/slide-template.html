@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عنوان الشريحة</title>
+<!--
+  قالب مرجعي لشرائح المنصة (الإصدار 3 — لوحة ثابتة تتلاءم بنفسها).
+
+  الفكرة الجوهرية في v3: الشريحة لوحة ثابتة 1920×1080 تتقلّص بنفسها عبر
+  fit() لتناسب أي حاوية (إطار المشغّل، نافذة المتصفح، أو مصغّرة النظرة
+  العامة). لا يوجد أي تحجيم في المنصة، ولا اعتماد على vw أو استعلامات
+  الوسائط — فتظهر الشريحة متطابقة التصميم في كل مكان وبدون أي تجاوز.
+
+    1) ربط النظام التصميمي الرسمي أولًا:
+       <link rel="stylesheet" href="/design-system.css">
+       ثم كتلة "تثبيت اللوحة" أدناه (إلزامية كما هي).
+
+    2) البنية الرسمية:
+       <main class="deck" dir="rtl">
+         <section class="slide"> <div class="slide__content"> … ds-* … </div> </section>
+       </main>
+
+    3) نظام الظهور: أي عنصر يحمل data-k="n" يظهر عند الخطوة n
+       (الخطوة 0 = الحالة الأساسية). القاعدة التعليمية: الجداول والرسوم
+       تظهر **فارغة البنية** من الخطوة 0، وتُملأ عناصرها مع الخطوات
+       المكتوبة بترتيب منطقي — كل خطوة مكتوبة تكشف عناصرها المرئية معًا.
+
+    4) الأرقام: كل الأرقام أرقام عربية-هندية (٠-٩) والفاصلة العشرية ٫ —
+       عبر الدالة المساعدة an() في السكربت أو كتابتها مباشرة.
+
+    5) الأشكال المتجهية: كل الأسهم والمنحنيات تُرسم بإحداثيات محسوبة من
+       شبكة أعمدة ثابتة العرض (لا تقديرات يدوية) — فنقاط البداية والنهاية
+       دقيقة دائمًا.
+
+    6) بروتوكول المشغّل: كما في AGENT/protocols/slide-protocol.md
+       (meta فور التحميل وعند hello، وstate بعد كل تغيير، ومعالجة
+       next / prev / goto / reset؛ أشرطة التحكم في المنصة يدوية).
+-->
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  /* ===== تثبيت اللوحة (إلزامي — لا يُعدَّل) ===== */
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 19.2px;
+    --ds-text-xs: 15px; --ds-text-sm: 20px; --ds-text-md: 26px;
+    --ds-text-lg: 34px; --ds-text-xl: 48px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 104px; --ds-slide-gutter-y: 76px; }
+    .ds-card { padding: 30px 34px; }
+    .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--2, .ds-grid--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ds-grid--sidebar { grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); }
+    .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .slide__content--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+
+  /* ===== نظام الظهور (إلزامي) ===== */
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+
+  /* ===== الخط العددي (أرقام عربية داخل نص لاتيني الرياضيات) ===== */
+  .num { font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+         direction: ltr; unicode-bidi: isolate; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>الفصل الأول — التهيئة</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">درس ١-١</span>
+      </header>
+
+      <!-- المحتوى الأساسي (يظهر من الخطوة 0): العنوان + بنية الجدول/الرسم فارغة -->
+      <div class="ds-col ds-grow">
+        <h1 class="ds-title">عنوان الشريحة الرئيسي</h1>
+        <p class="ds-subtitle">سطر توضيحي قصير تحت العنوان</p>
+
+        <!-- عنصر يظهر عند الخطوة 1 -->
+        <div class="rv" data-k="1">
+          <div class="ds-callout">فكرة افتتاحية أو سؤال تهيئي يُعرض للطلاب.</div>
+        </div>
+
+        <!-- بطاقة تظهر عند الخطوة 2، وداخلها عنصر يظهر عند الخطوة 3 -->
+        <div class="rv" data-k="2">
+          <div class="ds-card ds-card--teal">
+            <h3 class="ds-card__title">بطاقة مفهوم</h3>
+            <div class="rv" data-k="3"><p class="ds-body">التفصيل يظهر مع الخطوة المكتوبة المناسبة.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الأول المتوسط</span>
+        <span>الفصل الدراسي الأول</span>
+        <span class="ds-slide-footer__page ds-number">١</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;   // خنق رسالة activity
+  var W = 1920, H = 1080;
+
+  /* ===== fit(): تحجيم اللوحة الثابتة لتناسب الحاوية (جزء ثابت) ===== */
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  /* ===== بروتوكول المشغّل (جزء ثابت — لا تعدّله) ===== */
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) { /* خارج المشغّل */ }
+  }
+
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0; // 0 = المحتوى الأساسي فقط
+
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+
+  meta();
+  apply();
+})();
+</script>
+
+</body>
+</html>
