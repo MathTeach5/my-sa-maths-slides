@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسألة ١٠ — الحل والتحقق</title>
+<link rel="stylesheet" href="../../../../../design-system.css">
+<style>
+/* ===== v3 canvas lock — deterministic 1920x1080 slide ===== */
+html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+.deck { width: 100%; height: 100%; padding: 0; display: block; }
+.slide {
+  position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+  width: 1920px; height: 1080px; aspect-ratio: auto;
+  font-size: 19.2px;
+  --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 33px;
+  --ds-text-lg: 38px; --ds-text-xl: 52px; --ds-text-display: 74px;
+  transform-origin: center center;
+}
+@media (max-width: 1100px) {
+  :root { --ds-slide-gutter-x: 104px; --ds-slide-gutter-y: 76px; }
+  .ds-card { padding: 30px 34px; }
+  .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .deck { padding: 0; gap: 0; }
+  .slide { box-shadow: var(--ds-shadow-lg); }
+  .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+  .ds-grid--2, .ds-grid--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ds-grid--sidebar { grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); }
+  .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .slide__content--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ds-row { flex-wrap: nowrap; }
+}
+
+/* ===== reveal system: structure first, contents per step ===== */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+.rv.on { opacity: 1; transform: none; }
+
+/* ===== number font ===== */
+.num { font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+       direction: ltr; unicode-bidi: isolate; font-weight: 600; }
+
+/* ===== problem box ===== */
+.qbox { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center;
+        align-items: center; gap: 0 14px; min-height: 88px; padding: 12px 28px;
+        border: 3.5px dashed #56B9B2; border-radius: 18px; background: rgba(226,244,242,.55);
+        color: var(--ds-teal-dark); font-weight: 800; font-size: 31px; text-align: center; }
+
+/* ===== step chips / answer box ===== */
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px;
+        border-radius: 999px; background: var(--ds-gold-soft); border: 2px solid #E6CF8C;
+        color: #9A6A0B; font-weight: 800; font-size: 30px; }
+.abox { padding: 14px 26px; border-radius: 16px; background: var(--ds-green-soft);
+        border: 2px solid #C8DF9F; color: var(--ds-green-dark); font-weight: 900;
+        font-size: 30px; display: inline-flex; align-items: center; gap: 14px; }
+.abox .num { font-size: 48px !important; }
+
+/* ===== بطاقات الخطوات الأربع ===== */
+.stepcard { position: relative; display: flex; flex-direction: column; align-items: center;
+            gap: 12px; padding: 30px 22px; border-radius: var(--ds-radius-lg);
+            border: 2px solid var(--ds-line); background: #fff; box-shadow: var(--ds-shadow-sm); }
+.stepcard__num { display: grid; place-items: center; width: 88px; height: 88px;
+                 border-radius: 50%; color: #fff; font-weight: 900; font-size: 40px;
+                 font-family: "STIX Two Math","IBM Plex Sans Arabic",serif; direction: ltr; }
+.stepcard__name { font-size: var(--ds-text-lg); font-weight: 900; color: var(--ds-primary-dark); }
+.stepcard__desc { font-size: var(--ds-text-sm); color: var(--ds-ink-soft); font-weight: 700; text-align: center; }
+
+/* ===== معادلات كبيرة ===== */
+.bigop { text-align: center; direction: ltr; unicode-bidi: isolate; font-family: "STIX Two Math","IBM Plex Sans Arabic",serif;
+         font-weight: 700; color: var(--ds-ink); }
+.bigop .res { color: var(--ds-teal-dark); font-weight: 800; }
+
+/* ===== جداول تُملأ تدريجيًا ===== */
+.ds-table td.cell { color: var(--ds-ink); font-weight: 700; }
+.ds-table td .cin { display: inline-block; opacity: 0; transform: translateY(10px);
+                    transition: opacity 380ms ease, transform 380ms ease; }
+.ds-table td.on .cin { opacity: 1; transform: none; }
+.ds-table td { font-size: 30px; }
+.ds-table th { font-size: 30px; }
+.ds-table .num { font-size: 30px; }
+
+/* ===== سلسلة أعداد مع أسهم ===== */
+.chain { direction: rtl; display: flex; align-items: center; justify-content: center;
+         gap: 14px; flex-wrap: wrap; }
+.chain__t { display: grid; place-items: center; min-width: 116px; height: 116px; padding: 0 18px;
+            border-radius: 18px; background: #fff; border: 2.5px solid #B9CBD8;
+            font-family: "STIX Two Math","IBM Plex Sans Arabic",serif; font-size: 52px; font-weight: 800; }
+.chain__t--q { border-style: dashed; color: var(--ds-muted); background: #FBFDFE; }
+.chain__t--res { border-color: var(--ds-teal-dark); background: var(--ds-teal-soft); color: var(--ds-teal-dark); }
+.chain__op { display: grid; place-items: center; gap: 2px; color: var(--ds-red); font-weight: 800;
+             font-size: 30px; min-width: 86px; }
+.chain__op .num { font-size: 30px; }
+
+/* ===== SVG عام ===== */
+.svgbox { display: grid; place-items: center; }
+.svgbox svg { overflow: visible; }
+.svgbox text { font-family: "IBM Plex Sans Arabic","STIX Two Math",serif; font-weight: 700; }
+
+
+</style>
+</head>
+<body>
+
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>الفصل الأول — الجبر والدوال · درس ١-١</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">مهارات عليا</span>
+      </header>
+      <div class="ds-col ds-grow" style="gap:16px">
+        <div class="ds-row" style="gap:18px"><span class="ds-pill" style="background:var(--ds-purple)">مهارات تفكير عليا — مسألة ١٠</span><h1 class="ds-title">التحدي: الحل والتحقق</h1></div>
+        <div class="ds-grid ds-grid--equal ds-grow" style="align-items:stretch;gap:30px">
+          <div class="ds-col" style="gap:12px;justify-content:center">
+            <div class="rv" data-k="1"><div class="ds-step">
+      <div class="ds-step__number">١</div>
+      <div class="ds-step__body">أضع الرقمين الكبيرين ٨ و٧ في خانتي العشرات لأن أثرهما في قيمة العدد أكبر.</div>
+    </div></div>
+            <div class="rv" data-k="2"><div class="ds-step">
+      <div class="ds-step__number">٢</div>
+      <div class="ds-step__body">أجرب الترتيبين الممكنين للرقمين ٥ و٦ في خانتي الآحاد:</div>
+    </div></div>
+            <div class="rv" data-k="3"><div class="ds-card ds-card--green ds-center">
+              <div class="bigop" style="font-size:44px">٨٥ × ٧٦ = <span class="res">٦٤٦٠</span></div></div></div>
+            <div class="rv" data-k="4"><div class="ds-card ds-center">
+              <div class="bigop" style="font-size:44px;color:var(--ds-muted)">٨٦ × ٧٥ = ٦٤٥٠</div></div></div>
+          </div>
+          <div class="ds-col" style="gap:14px;justify-content:center">
+            <div class="rv" data-k="3"><div class="ds-row ds-row--center" style="gap:20px">
+              <div class="ds-card ds-center" style="padding:18px 30px;font-size:64px;font-weight:900;
+                   font-family:'STIX Two Math','IBM Plex Sans Arabic',serif;color:var(--ds-primary-dark)">٨٥</div>
+              <span class="bigop" style="font-size:48px">×</span>
+              <div class="ds-card ds-center" style="padding:18px 30px;font-size:64px;font-weight:900;
+                   font-family:'STIX Two Math','IBM Plex Sans Arabic',serif;color:var(--ds-primary-dark)">٧٦</div>
+            </div></div>
+            <div class="rv" data-k="5"><div class="abox">أكبر ناتج ممكن: <span class="num">٦٤٦٠</span></div></div>
+            <div class="rv" data-k="6"><div class="ds-callout" style="font-size:var(--ds-text-sm)">
+              أتحقق: بمقارنة كل الترتيبات الممكنة — ٦٤٦٠ هو الأكبر فعلًا ✓
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الأول المتوسط</span>
+        <span>الدرس ١-١: الخطوات الأربع لحل المسألة</span>
+        <span class="ds-slide-footer__page ds-number">٤١</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+
+  /* ---- fit(): scale the fixed canvas to its container ---- */
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  /* ---- player protocol ---- */
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) { /* standalone preview */ }
+  }
+
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+
+  /* reveal elements without data-k (always visible) */
+  var orphan = document.querySelectorAll('.rv:not([data-k])');
+  for (var i = 0; i < orphan.length; i++) orphan[i].classList.add('on');
+
+  meta();
+  apply();
+})();
+
+</script>
+
+</body>
+</html>

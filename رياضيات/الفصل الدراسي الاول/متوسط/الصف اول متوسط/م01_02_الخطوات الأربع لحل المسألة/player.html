@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الاختبار — الخطوات الأربع لحل المسألة</title>
+<!--
+  نسخة اختبار من مشغّل الشرائح (وفق AGENT/protocols/slide-protocol.md v3).
+  تعرض شرائح هذا الدرس فقط، دون أي محتوى آخر. تُفتح الشرائح في iframe
+  نفس الأصل ويتم التحكم عبر postMessage (hello/next/prev/goto/reset).
+-->
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink);
+         font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif;
+         display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+            padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d; }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select { background:#22374e; color:var(--ink); border:1px solid #2f4a68;
+       border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox { position:relative; width:min(100%, calc((100vh - 130px) * 16 / 9));
+               aspect-ratio:16/9; background:#fff; border-radius:12px;
+               box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  footer { display:flex; align-items:center; gap:14px; padding:8px 18px;
+            background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC; }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الاختبار — درس ١-١: الخطوات الأربع لحل المسألة</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">▸ السابق</button>
+  <button id="nextBtn" class="primary">التالي ◂</button>
+</header>
+<div id="stage"><div id="frameBox"><iframe id="frame" title="slide"></iframe></div></div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">التنقل: <span>مسافة</span><span>→</span><span>←</span><span>Home</span><span>End</span></span>
+</footer>
+<script>
+(function () {
+  "use strict";
+  /* قائمة شرائح هذا الدرس فقط (تُقرأ من index.json عند التقديم عبر HTTP،
+     وتُستعمل القائمة المضمّنة أدناه عند الفتح مباشرة من الملف). */
+  var EMBEDDED = ["01_العنوان.html", "02_لماذا_نحتاج_خطوات.html", "03_الخطوات_الأربع.html", "04_الخطوة_الأولى_أفهم.html", "05_المعطيات_والمطلوب.html", "06_الخطوة_الثانية_أخطط.html", "07_تقدير_الإجابة.html", "08_الخطوة_الثالثة_أحل.html", "09_الخطوة_الرابعة_أتحقق.html", "10_ملخص_الخطوات.html", "11_مثال1_النفط_المسألة.html", "12_مثال1_أفهم.html", "13_مثال1_أخطط.html", "14_مثال1_أحل.html", "15_مثال1_أتحقق.html", "16_مثال2_الأقطار_المفهوم.html", "17_مثال2_أفهم.html", "18_مثال2_أخطط.html", "19_مثال2_أحل.html", "20_مثال2_التمثيل_والتحقق.html", "21_تأكد_الحوت_الأزرق.html", "22_تأكد_الأعداد_المثلثية.html", "23_الجزر_المسألة.html", "24_الجزر_الحل.html", "25_النمط_العددي_المسألة.html", "26_النمط_العددي_الحل.html", "27_مسألة3_الطيور.html", "28_مسألة3_الحل.html", "29_مسألة4_الرحلة.html", "30_مسألة4_الحل.html", "31_مسألة5_نمط_الأشكال.html", "32_مسألة5_الحل.html", "33_مسألة6_نمط_الأعداد.html", "34_مسألة6_الحل.html", "35_مسألتا_7_8_الحافلات.html", "36_مسألة7_الحل.html", "37_مسألة8_الحل.html", "38_مسألة9_إدارة_الوقت.html", "39_مسألة9_الحل.html", "40_مسألة10_التحدي.html", "41_مسألة10_الحل.html", "42_مسألة11_مفتوحة.html", "43_مسألة11_نموذج.html", "44_مسألة12_الكتابة.html", "45_مسألة13_الأدوات.html", "46_مسألة13_الحل.html", "47_مسألة14_سليمان.html", "48_مسألة14_الحل.html", "49_ملخص_الدرس.html", "50_استراتيجيات_الحل.html", "51_تطبيق_ختامي.html"];
+  var SLIDES = EMBEDDED;
+  var idx = 0, steps = 1, step = 0;
+
+  var frame = document.getElementById("frame");
+  var counterEl = document.getElementById("counter");
+  var barEl = document.getElementById("bar");
+  var jumpEl = document.getElementById("jump");
+  var nextBtn = document.getElementById("nextBtn");
+  var prevBtn = document.getElementById("prevBtn");
+
+  function post(verb, extra) {
+    var msg = Object.assign({ source: "mathslides-player", verb: verb }, extra || {});
+    frame.contentWindow.postMessage(msg, "*");
+  }
+  function load() {
+    frame.src = SLIDES[idx];
+    steps = 1; step = 0;
+  }
+  function update() {
+    counterEl.textContent = "شريحة " + (idx + 1) + " من " + SLIDES.length +
+      " — خطوة " + (step + 1) + " من " + steps;
+    var p = ((idx + (steps > 1 ? step / (steps - 1) : 0)) / SLIDES.length) * 100;
+    barEl.style.width = p + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step === steps - 1);
+  }
+  function next() {
+    if (step < steps - 1) post("next");
+    else if (idx < SLIDES.length - 1) { idx++; load(); }
+  }
+  function prev() {
+    if (step > 0) post("prev");
+    else if (idx > 0) { idx--; load(); }
+  }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") { steps = Math.max(1, d.steps | 0); if (step >= steps) step = steps - 1; update(); }
+    else if (d.type === "state") { step = d.step | 0; update(); }
+  });
+
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value; load(); });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+
+  /* عند التقديم عبر خادم: اجلب قائمة الشرائح من فهرس الدرس */
+  fetch("../index.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var item = j && j.chapters && j.chapters.reduce(function (acc, ch) {
+        return acc.concat(ch.items || []);
+      }, []).filter(function (it) { return it.folder === "م01_02_الخطوات الأربع لحل المسألة"; })[0];
+      if (item && item.slides && item.slides.length) {
+        SLIDES = item.slides; buildJump(); load();
+      }
+    })
+    .catch(function () { /* فتح مباشر من الملف — القائمة المضمّنة كافية */ });
+
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+
+  buildJump();
+  load();
+  update();
+})();
+</script>
+</body>
+</html>
