@@ -1,0 +1,1455 @@
+/* ==========================================================================
+   styles.css — the vanilla static site stylesheet (no build step).
+   ==========================================================================
+   Layering (mirrors the React app):
+     1. design-system.css  — the OFFICIAL slides design system, linked from
+        index.html as a sibling file at the site root. NOT part of vanilla/.
+     2. THIS file          — platform tokens + shared ds-* classes (ported
+        from styles/platform.css), page shells (globals.css) and the two
+        component stylesheets (vault-browser / lesson CSS modules) adapted
+        to plain, prefixed class names:
+          .vb-*  → VaultBrowser (home page)
+          .ls-*  → LessonView / SlidesPlayer / PdfPanel (lesson stage)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Platform tokens (ported from platform.css; next/font variables replaced
+   with system font stacks — no webfont loading, no CDN).
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* ---- Derived from the official palette ---- */
+  --ds-bg: var(--ds-canvas);
+  --ds-bg-soft: color-mix(in srgb, var(--ds-canvas) 55%, var(--ds-line));
+  --ds-surface: var(--ds-paper);
+  --ds-surface-alt: var(--ds-sky-soft);
+  --ds-surface-glass: rgba(255, 255, 255, 0.88);
+
+  --ds-primary-strong: var(--ds-primary-dark);
+  --ds-primary-soft: var(--ds-blue-soft);
+  --ds-primary-ink: var(--ds-blue-dark);
+
+  --ds-accent-strong: var(--ds-teal-dark);
+  --ds-accent-soft: var(--ds-teal-soft);
+
+  --ds-ink-faint: var(--ds-muted);
+  --ds-line-strong: color-mix(in srgb, var(--ds-line) 55%, var(--ds-ink-soft));
+
+  --ds-danger-soft: var(--ds-red-soft);
+  --ds-success-soft: var(--ds-green-soft);
+
+  /* Item-type chips — official palette mapping */
+  --ds-type-lesson: var(--ds-blue);       /* درس */
+  --ds-type-warmup: var(--ds-teal-dark);  /* تهيئة */
+  --ds-type-test: var(--ds-red);          /* اختبار */
+  --ds-type-lab: var(--ds-purple);        /* معمل */
+  --ds-type-explore: var(--ds-warning);   /* استكشاف */
+  --ds-type-extend: var(--ds-teal);       /* توسع */
+  --ds-type-review: var(--ds-green-dark); /* مراجعة / دليل */
+  --ds-type-reference: var(--ds-muted);   /* مقدمة / مرجع / فصل */
+
+  /* ---- Platform typography (system stacks — same families as the
+          official system: Cairo + IBM Plex Sans Arabic) ---- */
+  --ds-font-heading: "Cairo", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --ds-font-body: "IBM Plex Sans Arabic", "Cairo", "Segoe UI", Tahoma, sans-serif;
+
+  --ds-fs-xs: 0.75rem;    /* 12 */
+  --ds-fs-sm: 0.875rem;   /* 14 */
+  --ds-fs-md: 1rem;       /* 16 */
+  --ds-fs-lg: 1.25rem;    /* 20 */
+  --ds-fs-xl: 1.75rem;    /* 28 */
+  --ds-fs-2xl: 2.25rem;   /* 36 */
+  --ds-fs-3xl: 3rem;      /* 48 */
+
+  --ds-lh-tight: var(--ds-leading-tight);
+  --ds-lh-normal: var(--ds-leading);
+
+  /* ---- Platform spacing scale (4px base, app UI) ---- */
+  --ds-sp-1: 0.25rem;
+  --ds-sp-2: 0.5rem;
+  --ds-sp-3: 0.75rem;
+  --ds-sp-4: 1rem;
+  --ds-sp-5: 1.5rem;
+  --ds-sp-6: 2rem;
+  --ds-sp-7: 3rem;
+  --ds-sp-8: 4rem;
+
+  /* ---- Radii/shadows not covered by the official file ---- */
+  --ds-radius: var(--ds-radius-md);
+  --ds-shadow: var(--ds-shadow-md);
+  --ds-shadow-bar: 0 -6px 24px rgba(10, 27, 43, 0.35);
+
+  /* ---- Motion ---- */
+  --ds-dur-fast: 120ms;
+  --ds-dur: 220ms;
+  --ds-dur-slow: 420ms;
+  --ds-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* ---- Layout ---- */
+  --ds-header-h: 3.5rem;
+  --ds-bar-h: 3.25rem;
+  --ds-panel-header-h: 2.25rem;
+  --ds-splitter-w: 10px;
+  --ds-rail-w: 2.75rem;
+  --ds-stage-bg: #0d2035;
+  --ds-stage-bg-soft: #16324b;
+
+  /* ---- Z-index scale ---- */
+  --ds-z-panel-header: 5;
+  --ds-z-splitter: 20;
+  --ds-z-rail: 25;
+  --ds-z-bar: 40;
+  --ds-z-modal: 60;
+  --ds-z-toast: 80;
+}
+
+/* --------------------------------------------------------------------------
+   Base / reset (platform pages)
+   -------------------------------------------------------------------------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-fs-md);
+  line-height: var(--ds-lh-normal);
+  color: var(--ds-ink);
+  background: var(--ds-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--ds-font-heading);
+  line-height: var(--ds-lh-tight);
+  margin: 0;
+  color: var(--ds-ink);
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--ds-primary);
+  text-decoration: none;
+}
+a:hover { color: var(--ds-primary-strong); }
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Icons never swallow clicks meant for their button/link. */
+button > svg,
+a > svg {
+  pointer-events: none;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ds-primary) 45%, transparent);
+  outline-offset: 2px;
+  border-radius: var(--ds-radius-sm);
+}
+
+::selection {
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary-ink);
+}
+
+/* Scrollbars (webkit) — slim, unobtrusive */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--ds-line-strong);
+  border-radius: var(--ds-radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--ds-ink-faint); }
+
+/* --------------------------------------------------------------------------
+   Shared platform components (ds-* — app-chrome scoped set)
+   -------------------------------------------------------------------------- */
+
+/* --- Buttons --- */
+
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-sp-2);
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--ds-radius-sm);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  transition: background var(--ds-dur-fast) var(--ds-ease),
+    border-color var(--ds-dur-fast) var(--ds-ease),
+    color var(--ds-dur-fast) var(--ds-ease),
+    transform var(--ds-dur-fast) var(--ds-ease);
+  user-select: none;
+  white-space: nowrap;
+}
+.ds-btn:active { transform: translateY(1px); }
+.ds-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.ds-btn--primary {
+  background: var(--ds-primary);
+  color: #fff;
+  box-shadow: var(--ds-shadow-sm);
+}
+.ds-btn--primary:hover:not(:disabled) { background: var(--ds-primary-strong); }
+
+.ds-btn--ghost {
+  background: var(--ds-surface);
+  border-color: var(--ds-line-strong);
+  color: var(--ds-ink);
+}
+.ds-btn--ghost:hover:not(:disabled) {
+  border-color: var(--ds-primary);
+  color: var(--ds-primary-strong);
+}
+
+.ds-btn--soft {
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary-ink);
+}
+.ds-btn--soft:hover:not(:disabled) { background: var(--ds-primary); color: #fff; }
+
+/* --- Chips / badges --- */
+
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-sp-1);
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--ds-radius-pill);
+  font-size: var(--ds-fs-xs);
+  font-weight: 600;
+  line-height: 1.7;
+  background: var(--ds-bg-soft);
+  color: var(--ds-ink-soft);
+  white-space: nowrap;
+}
+
+.ds-chip--type {
+  background: color-mix(in srgb, var(--chip-color, var(--ds-type-reference)) 12%, transparent);
+  color: var(--chip-color, var(--ds-type-reference));
+}
+
+.ds-chip--slides {
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary-ink);
+}
+
+.ds-chip--count {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  color: var(--ds-ink-soft);
+}
+
+/* --- Cards (app UI scope: compact padding, no slide-scale) --- */
+
+.ds-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-sm);
+  padding: 0; /* neutralizes the official slide .ds-card padding on app pages */
+  transition: box-shadow var(--ds-dur) var(--ds-ease),
+    border-color var(--ds-dur) var(--ds-ease),
+    transform var(--ds-dur) var(--ds-ease);
+}
+
+.ds-card--hover:hover {
+  box-shadow: var(--ds-shadow);
+  border-color: color-mix(in srgb, var(--ds-primary) 40%, var(--ds-line));
+  transform: translateY(-2px);
+}
+
+.ds-card--disabled {
+  opacity: 0.62;
+  filter: saturate(0.4);
+}
+
+/* --- Breadcrumb --- */
+
+.ds-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ds-sp-1);
+  font-size: var(--ds-fs-sm);
+  color: var(--ds-ink-soft);
+  min-width: 0;
+}
+.ds-breadcrumb__item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 16rem;
+}
+.ds-breadcrumb__sep {
+  color: var(--ds-ink-faint);
+  flex: none;
+}
+.ds-breadcrumb__item--current {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+
+/* --- Empty state --- */
+
+.ds-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-sp-3);
+  text-align: center;
+  padding: var(--ds-sp-6);
+  color: var(--ds-ink-soft);
+}
+.ds-empty__title {
+  font-family: var(--ds-font-heading);
+  font-weight: 700;
+  font-size: var(--ds-fs-lg);
+  color: var(--ds-ink);
+}
+.ds-empty__hint {
+  font-size: var(--ds-fs-sm);
+  color: var(--ds-ink-faint);
+  max-width: 34rem;
+}
+
+/* --- Spinner --- */
+
+.ds-spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 3px solid var(--ds-line);
+  border-top-color: var(--ds-primary);
+  animation: ds-spin 0.8s linear infinite;
+}
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+/* --- Visually hidden (a11y) --- */
+
+.ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Direction helpers --- */
+
+.ds-rtl { direction: rtl; }
+.ds-ltr { direction: ltr; }
+
+/* --------------------------------------------------------------------------
+   Page shells (ported from globals.css)
+   -------------------------------------------------------------------------- */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-4);
+  height: var(--ds-header-h);
+  padding: 0 var(--ds-sp-5);
+  background: var(--ds-surface-glass);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-3);
+  color: var(--ds-ink);
+}
+
+.app-header__logo {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--ds-radius-sm);
+  background: linear-gradient(135deg, var(--ds-primary), var(--ds-primary-strong));
+  color: #fff;
+  font-family: var(--ds-font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.app-header__name {
+  font-family: var(--ds-font-heading);
+  font-weight: 700;
+  font-size: var(--ds-fs-lg);
+}
+
+.app-main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--ds-sp-5) var(--ds-sp-5) var(--ds-sp-8);
+}
+
+/* Fullscreen lesson stage (no app chrome) */
+.stage-root {
+  position: fixed;
+  inset: 0;
+  background: var(--ds-stage-bg);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   VaultBrowser — home page browsing styles (.vb-*).
+   Ported from vault-browser.module.css.
+   ========================================================================== */
+
+.vb-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sp-5);
+}
+
+/* ---- Hero ---- */
+
+.vb-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sp-4);
+  padding: var(--ds-sp-5);
+  border-radius: var(--ds-radius-xl);
+  background:
+    radial-gradient(60rem 24rem at 85% -20%, rgba(15, 118, 110, 0.16), transparent),
+    radial-gradient(40rem 20rem at 0% 130%, rgba(217, 119, 6, 0.12), transparent),
+    var(--ds-surface);
+  border: 1px solid var(--ds-line);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.vb-hero-title {
+  font-size: var(--ds-fs-3xl);
+  font-weight: 800;
+  color: var(--ds-primary-ink);
+}
+
+.vb-hero-sub {
+  margin-top: var(--ds-sp-2);
+  color: var(--ds-ink-soft);
+  font-size: var(--ds-fs-lg);
+  max-width: 42rem;
+}
+
+.vb-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-sp-2);
+}
+
+.vb-search-box {
+  position: relative;
+  max-width: 34rem;
+}
+
+.vb-search-icon {
+  position: absolute;
+  inset-inline-start: var(--ds-sp-4);
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--ds-ink-faint);
+  pointer-events: none;
+}
+
+.vb-search-input {
+  width: 100%;
+  padding: 0.75rem var(--ds-sp-5) 0.75rem 3rem;
+  border-radius: var(--ds-radius-pill);
+  border: 1.5px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  font-family: inherit;
+  font-size: var(--ds-fs-md);
+  color: var(--ds-ink);
+  transition: border-color var(--ds-dur) var(--ds-ease),
+    box-shadow var(--ds-dur) var(--ds-ease);
+}
+.vb-search-input:focus {
+  outline: none;
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+/* ---- Sections ---- */
+
+.vb-section-title {
+  font-size: var(--ds-fs-xl);
+  font-weight: 700;
+  margin-bottom: var(--ds-sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-2);
+}
+
+/* ---- Subject / group cards ---- */
+
+.vb-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--ds-sp-4);
+}
+
+.vb-subject-card,
+.vb-group-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sp-2);
+  padding: var(--ds-sp-5);
+  text-align: start;
+  width: 100%;
+  min-height: 9rem;
+  justify-content: center;
+}
+
+.vb-subject-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--ds-radius);
+  background: var(--ds-primary-soft);
+  color: var(--ds-primary-ink);
+}
+
+.vb-subject-name {
+  font-size: var(--ds-fs-xl);
+  font-weight: 800;
+}
+
+.vb-group-name {
+  font-size: var(--ds-fs-lg);
+  font-weight: 700;
+}
+
+.vb-subject-meta {
+  color: var(--ds-ink-soft);
+  font-size: var(--ds-fs-sm);
+}
+
+.vb-go-arrow {
+  position: absolute;
+  inset-inline-end: var(--ds-sp-4);
+  top: var(--ds-sp-4);
+  color: var(--ds-ink-faint);
+  transition: color var(--ds-dur) var(--ds-ease), translate var(--ds-dur) var(--ds-ease);
+}
+.vb-subject-card:hover .vb-go-arrow,
+.vb-group-card:hover .vb-go-arrow {
+  color: var(--ds-primary);
+  translate: -3px 0;
+}
+
+.vb-coming-soon {
+  position: absolute;
+  inset-block-start: var(--ds-sp-3);
+  inset-inline-end: var(--ds-sp-3);
+  font-size: var(--ds-fs-xs);
+  font-weight: 700;
+  color: var(--ds-accent-strong);
+  background: var(--ds-accent-soft);
+  border-radius: var(--ds-radius-pill);
+  padding: 0.1rem 0.65rem;
+}
+
+/* ---- Collection (grade book) ---- */
+
+.vb-collection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-sp-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--ds-sp-4);
+}
+
+.vb-collection-title {
+  font-size: var(--ds-fs-2xl);
+  font-weight: 800;
+}
+
+.vb-collection-sub {
+  color: var(--ds-ink-soft);
+  margin-top: var(--ds-sp-1);
+}
+
+.vb-chapter {
+  margin-bottom: var(--ds-sp-4);
+  overflow: hidden;
+}
+
+.vb-chapter-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-3);
+  width: 100%;
+  padding: var(--ds-sp-4) var(--ds-sp-5);
+  text-align: start;
+  transition: background var(--ds-dur-fast) var(--ds-ease);
+}
+.vb-chapter-head:hover { background: var(--ds-surface-alt); }
+
+.vb-chapter-chevron {
+  display: grid;
+  place-items: center;
+  color: var(--ds-ink-faint);
+  transition: rotate var(--ds-dur) var(--ds-ease);
+}
+.vb-chapter-chevron-open { rotate: 180deg; }
+
+.vb-chapter-title {
+  font-size: var(--ds-fs-lg);
+  font-weight: 700;
+  flex: 1;
+  min-width: 0;
+}
+
+.vb-chapter-body {
+  border-top: 1px solid var(--ds-line);
+  padding: var(--ds-sp-2) var(--ds-sp-3) var(--ds-sp-3);
+}
+
+/* ---- Lesson rows ---- */
+
+.vb-item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sp-1);
+}
+
+.vb-item-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-3);
+  padding: var(--ds-sp-2) var(--ds-sp-3);
+  border-radius: var(--ds-radius);
+  color: var(--ds-ink);
+  transition: background var(--ds-dur-fast) var(--ds-ease);
+}
+.vb-item-row:hover {
+  background: var(--ds-primary-soft);
+  color: var(--ds-ink);
+}
+
+.vb-item-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.35rem;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-bg-soft);
+  color: var(--ds-ink-soft);
+  font-weight: 700;
+  font-size: var(--ds-fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.vb-item-name {
+  flex: 1;
+  min-width: 12rem;
+  font-weight: 500;
+}
+
+.vb-item-path {
+  color: var(--ds-ink-faint);
+  font-size: var(--ds-fs-xs);
+  white-space: nowrap;
+}
+
+.vb-item-pages {
+  color: var(--ds-ink-faint);
+  font-size: var(--ds-fs-xs);
+  white-space: nowrap;
+}
+
+.vb-item-slides {
+  flex: none;
+}
+
+.vb-item-no-slides {
+  color: var(--ds-ink-faint);
+  font-size: var(--ds-fs-xs);
+  white-space: nowrap;
+}
+
+.vb-item-go {
+  color: var(--ds-ink-faint);
+  flex: none;
+}
+.vb-item-row:hover .vb-item-go { color: var(--ds-primary-strong); }
+
+/* ---- Responsive ---- */
+
+@media (max-width: 40rem) {
+  .vb-item-path,
+  .vb-item-pages {
+    display: none;
+  }
+  .vb-item-name { min-width: 6rem; }
+}
+
+/* ==========================================================================
+   LessonView + SlidesPlayer + PdfPanel — the presentation stage (.ls-*).
+   Dark immersive chrome. Ported from lesson.module.css.
+   ========================================================================== */
+
+.ls-stage {
+  display: flex;
+  color: #e2e8f0;
+}
+
+/* ---------- panels ---------- */
+
+.ls-panels {
+  position: relative;
+  display: flex;
+  flex-direction: row; /* dir="rtl" set inline: first child = right side */
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.ls-panel {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  background: var(--ds-stage-bg-soft);
+  overflow: hidden;
+}
+
+/* ---------- slides player stage ---------- */
+
+.ls-player-stage {
+  width: 100%;
+  height: 100%;
+  padding: var(--ds-sp-4);
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.ls-player-frame {
+  position: relative; /* anchors the fixed-canvas iframe below */
+  width: min(100cqw - 2rem, calc(100cqh * 16 / 9 - 2rem));
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  border-radius: var(--ds-radius);
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  background: #fff;
+}
+
+/* Slides are self-fitting: each slide is a fixed 1920×1080 canvas that
+   scales ITSELF (fit() inside the slide) to whatever box contains it —
+   the player iframe, a standalone browser window, or an overview tile.
+   The iframe therefore just fills the frame; no platform-side scaling. */
+.ls-player-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--ds-canvas, #eef3f6);
+}
+
+/* ---------- pdf stage ---------- */
+
+.ls-pdf-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #525659; /* neutral reader backdrop */
+}
+
+.ls-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ---------- splitter ---------- */
+
+.ls-splitter {
+  position: relative;
+  flex: none;
+  width: var(--ds-splitter-w);
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+  z-index: var(--ds-z-splitter);
+  transition: background var(--ds-dur-fast) var(--ds-ease);
+}
+
+.ls-splitter::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 1px);
+  width: 2px;
+  background: rgba(148, 163, 184, 0.28);
+  transition: background var(--ds-dur-fast) var(--ds-ease);
+}
+
+.ls-splitter::after {
+  /* grip dots */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 4px;
+  height: 34px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(203, 213, 225, 0.9) 0 4px,
+    transparent 4px 10px
+  );
+  opacity: 0.5;
+  transition: opacity var(--ds-dur-fast) var(--ds-ease);
+}
+
+.ls-splitter:hover,
+.ls-splitter:active {
+  background: color-mix(in srgb, var(--ds-primary) 22%, transparent);
+}
+.ls-splitter:hover::before,
+.ls-splitter:active::before {
+  background: var(--ds-primary);
+}
+.ls-splitter:hover::after,
+.ls-splitter:active::after {
+  opacity: 1;
+}
+
+/* ---------- rails (collapsed panels) ---------- */
+
+.ls-rail {
+  position: relative;
+  flex: none;
+  width: var(--ds-rail-w);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-sp-4);
+  background: rgba(30, 41, 59, 0.96);
+  color: #cbd5e1;
+  border: 0;
+  cursor: pointer;
+  transition: background var(--ds-dur-fast) var(--ds-ease),
+    color var(--ds-dur-fast) var(--ds-ease);
+  z-index: var(--ds-z-rail);
+}
+
+.ls-rail:hover {
+  background: var(--ds-primary-strong);
+  color: #fff;
+}
+
+.ls-rail-start {
+  box-shadow: inset -1px 0 0 rgba(148, 163, 184, 0.25);
+}
+
+.ls-rail-end {
+  box-shadow: inset 1px 0 0 rgba(148, 163, 184, 0.25);
+}
+
+.ls-rail-text {
+  writing-mode: vertical-rl;
+  font-size: var(--ds-fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ---------- floating panel corner actions ---------- */
+
+.ls-panel-corner {
+  position: absolute;
+  bottom: calc(var(--ds-bar-h) + 0.85rem);
+  display: flex;
+  gap: var(--ds-sp-1);
+  z-index: var(--ds-z-panel-header);
+}
+
+.ls-panel-corner-start {
+  inset-inline-start: 0.75rem;
+}
+
+.ls-panel-corner-end {
+  inset-inline-end: 0.75rem;
+}
+
+.ls-corner-btn {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--ds-radius-sm);
+  background: rgba(15, 23, 42, 0.78);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background var(--ds-dur-fast) var(--ds-ease),
+    color var(--ds-dur-fast) var(--ds-ease);
+}
+
+.ls-corner-btn:hover {
+  background: var(--ds-primary);
+  color: #fff;
+}
+
+/* ---------- empty states inside the dark stage ---------- */
+
+.ls-panel-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-sp-3);
+  padding: var(--ds-sp-6);
+  text-align: center;
+  color: #94a3b8;
+}
+
+.ls-panel-empty-title {
+  font-family: var(--ds-font-heading);
+  font-weight: 700;
+  font-size: var(--ds-fs-lg);
+  color: #e2e8f0;
+}
+
+.ls-panel-empty-hint {
+  font-size: var(--ds-fs-sm);
+  color: #94a3b8;
+  max-width: 30rem;
+  line-height: var(--ds-lh-normal);
+}
+
+/* ---------- loading / error ---------- */
+
+.ls-center-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-sp-4);
+}
+
+.ls-center-title {
+  font-family: var(--ds-font-heading);
+  font-size: var(--ds-fs-xl);
+  color: #e2e8f0;
+}
+
+/* ---------- control bars (manual show/hide toggle) ---------- */
+
+.ls-bar {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-2);
+  height: var(--ds-bar-h);
+  padding: 0 var(--ds-sp-3);
+  z-index: var(--ds-z-bar);
+  color: #e2e8f0;
+  transition: transform var(--ds-dur-slow) var(--ds-ease),
+    opacity var(--ds-dur-slow) var(--ds-ease);
+  pointer-events: auto;
+}
+
+.ls-bar-top {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 6, 23, 0.92),
+    rgba(2, 6, 23, 0.78) 60%,
+    transparent
+  );
+  backdrop-filter: blur(10px);
+}
+
+.ls-bar-bottom {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(2, 6, 23, 0.92),
+    rgba(2, 6, 23, 0.78) 60%,
+    transparent
+  );
+  backdrop-filter: blur(10px);
+  gap: var(--ds-sp-1);
+}
+
+/* Default (visible) state. */
+.ls-bars-visible {
+  --bars-visibility: visible;
+}
+
+.ls-bars-hidden .ls-bar-top {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ls-bars-hidden .ls-bar-bottom {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Floating pill that brings the bars back while they are hidden. */
+.ls-show-bars-fab {
+  position: absolute;
+  bottom: 1.1rem;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(2, 6, 23, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #cbd5e1;
+  font-size: var(--ds-fs-xs);
+  font-weight: 600;
+  z-index: calc(var(--ds-z-bar) + 1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity var(--ds-dur) var(--ds-ease),
+    transform var(--ds-dur) var(--ds-ease),
+    background var(--ds-dur-fast) var(--ds-ease),
+    color var(--ds-dur-fast) var(--ds-ease);
+}
+
+.ls-show-bars-fab:hover {
+  background: var(--ds-primary);
+  color: #fff;
+}
+
+.ls-bars-hidden .ls-show-bars-fab {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* --- top bar pieces --- */
+
+.ls-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-2);
+  color: #f1f5f9;
+  min-width: 0;
+  padding: var(--ds-sp-1) var(--ds-sp-2);
+  border-radius: var(--ds-radius-sm);
+}
+
+.ls-brand:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ls-brand-logo {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, var(--ds-teal), var(--ds-blue-dark));
+  color: #fff;
+  flex: none;
+}
+
+.ls-crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-2);
+  min-width: 0;
+  font-size: var(--ds-fs-sm);
+}
+
+.ls-crumb-grade {
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.ls-crumb-sep {
+  color: #64748b;
+}
+
+.ls-crumb-lesson {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-bar-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sp-1);
+}
+
+.ls-bar-btn {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--ds-radius-sm);
+  color: #cbd5e1;
+  transition: background var(--ds-dur-fast) var(--ds-ease),
+    color var(--ds-dur-fast) var(--ds-ease);
+  flex: none;
+}
+
+.ls-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.ls-bar-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.ls-bar-btn:disabled:hover {
+  background: transparent;
+  color: #cbd5e1;
+}
+
+.ls-bar-btn-active {
+  background: rgba(21, 154, 152, 0.25);
+  color: #8fd8d6;
+}
+.ls-bar-btn-active:hover {
+  background: rgba(21, 154, 152, 0.35);
+  color: #b7e9e7;
+}
+
+.ls-bar-btn-disabled {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  color: #475569;
+  flex: none;
+}
+
+.ls-bar-divider {
+  width: 1px;
+  height: 1.5rem;
+  background: rgba(148, 163, 184, 0.25);
+  margin: 0 var(--ds-sp-1);
+  flex: none;
+}
+
+/* --- bottom bar transport --- */
+
+.ls-transport-btn {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--ds-radius-sm);
+  color: #e2e8f0;
+  transition: background var(--ds-dur-fast) var(--ds-ease),
+    color var(--ds-dur-fast) var(--ds-ease);
+  flex: none;
+}
+
+.ls-transport-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.ls-transport-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.ls-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0 var(--ds-sp-2);
+  min-width: 7.5rem;
+  flex: none;
+}
+
+.ls-counter-main {
+  font-size: var(--ds-fs-sm);
+  font-weight: 600;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ls-counter-sub {
+  font-size: var(--ds-fs-xs);
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ls-progress {
+  position: relative;
+  flex: 1;
+  min-width: 4rem;
+  height: 0.9rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin: 0 var(--ds-sp-2);
+}
+
+.ls-progress::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 6px;
+  border-radius: var(--ds-radius-pill);
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+
+.ls-progress-fill {
+  position: absolute;
+  inset-inline-start: 0;
+  height: 6px;
+  border-radius: var(--ds-radius-pill);
+  background: linear-gradient(to left, #56b9b2, var(--ds-teal-dark)); /* RTL flow */
+  box-shadow: 0 0 12px rgba(21, 154, 152, 0.5);
+  transition: width var(--ds-dur) var(--ds-ease);
+}
+
+.ls-progress-tick {
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: rgba(2, 6, 23, 0.85);
+  border-radius: 1px;
+}
+
+.ls-progress:hover .ls-progress-fill {
+  background: linear-gradient(to left, #8fd8d6, #56b9b2);
+}
+
+/* ---------- dragging state ---------- */
+
+/* Corner actions hide together with the bars (immersion). */
+.ls-bars-hidden .ls-panel-corner {
+  opacity: 0;
+  pointer-events: none;
+}
+.ls-panel-corner {
+  transition: opacity var(--ds-dur-slow) var(--ds-ease);
+}
+
+.ls-dragging {
+  user-select: none;
+}
+
+.ls-dragging iframe {
+  pointer-events: none;
+}
+
+.ls-dragging .ls-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- modals ---------- */
+
+.ls-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: var(--ds-sp-6);
+  z-index: var(--ds-z-modal);
+}
+
+.ls-modal {
+  width: min(64rem, 100%);
+  max-height: min(80vh, 100%);
+  overflow: auto;
+  background: var(--ds-stage-bg);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-lg);
+  padding: var(--ds-sp-5);
+}
+
+.ls-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-sp-4);
+  margin-bottom: var(--ds-sp-4);
+}
+
+.ls-modal-title {
+  font-size: var(--ds-fs-xl);
+  color: #f1f5f9;
+}
+
+/* --- overview tiles --- */
+
+.ls-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 14rem); /* auto-fit collapses empty tracks → few tiles center */
+  gap: var(--ds-sp-4);
+  justify-content: center;
+}
+
+.ls-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sp-2);
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--ds-radius);
+  background: transparent;
+  transition: border-color var(--ds-dur-fast) var(--ds-ease);
+}
+
+.ls-tile:hover {
+  border-color: rgba(21, 154, 152, 0.65);
+}
+
+.ls-tile-current {
+  border-color: var(--ds-teal);
+}
+
+.ls-tile-frame {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--ds-radius) - 2px);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--ds-shadow);
+}
+
+/* Slide self-fits into the tile (fixed 1920×1080 canvas + internal fit()),
+   so the iframe just fills the tile frame. */
+.ls-tile-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ls-tile-num {
+  font-size: var(--ds-fs-sm);
+  font-weight: 700;
+  color: #94a3b8;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-tile:hover .ls-tile-num,
+.ls-tile-current .ls-tile-num {
+  color: #8fd8d6;
+}
+
+/* --- help --- */
+
+.ls-help-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-sp-4);
+}
+
+.ls-shortcut-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ls-shortcut-table td {
+  padding: var(--ds-sp-2) var(--ds-sp-3);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: var(--ds-fs-sm);
+}
+
+.ls-shortcut-keys {
+  color: #8fd8d6;
+  font-weight: 600;
+  white-space: nowrap;
+  width: 40%;
+}
+
+.ls-shortcut-desc {
+  color: #cbd5e1;
+}
+
+.ls-help-note {
+  color: #94a3b8;
+  font-size: var(--ds-fs-sm);
+  line-height: var(--ds-lh-normal);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 48rem) {
+  .ls-crumb-grade,
+  .ls-crumb-sep {
+    display: none;
+  }
+  .ls-counter {
+    min-width: auto;
+  }
+  .ls-counter-sub {
+    display: none;
+  }
+}
