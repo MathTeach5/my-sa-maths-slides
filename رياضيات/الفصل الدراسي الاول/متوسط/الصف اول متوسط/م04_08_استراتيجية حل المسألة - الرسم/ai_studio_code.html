@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مولّد حزمة ZIP — الدرس ٤ - ٦ : استراتيجيّة حلّ المسألة (الرّسم)</title>
+  <style>
+    body { font-family: "Cairo", Tahoma, sans-serif; background: #101B28; color: #EEF3F6; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; }
+    .box { max-width: 960px; background: #172536; border: 1px solid #2f4a68; border-radius: 20px; padding: 34px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    h1 { color: #56B9B2; margin-top: 0; font-size: 28px; }
+    p { line-height: 1.8; font-size: 18px; color: #cbd5e1; }
+    button { background: #56B9B2; color: #073D43; border: none; border-radius: 12px; padding: 16px 34px; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+    button:hover { filter: brightness(1.08); }
+    #log { margin-top: 16px; font-size: 16px; color: #93c5fd; }
+    .list { text-align: right; background: #101B28; border: 1px solid #24374d; border-radius: 12px; padding: 16px 22px; margin-top: 18px; font-size: 15px; color: #cbd5e1; columns: 2; column-gap: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>مولّد حزمة شرائح: الدرس ٤ - ٦ : استراتيجيّة حلّ المسألة (ص ١٦٧–١٦٨)</h1>
+    <p>يحتوي الملف المضغوط على ١١ شريحة متوافقة مع <code>design-system.css</code>، وملف <code>player.html</code>، و<code>slide-kit.css</code>، و<code>slide-kit.js</code>، و<code>index_entry.json</code>.</p>
+    <button id="dlBtn">تنزيل ملف ZIP للشرائح (١٥ ملفاً)</button>
+    <div id="log"></div>
+    <div class="list">
+      <div>• player.html</div>
+      <div>• slide-kit.css</div>
+      <div>• slide-kit.js</div>
+      <div>• index_entry.json</div>
+      <div>• 01_العنوان_ومحاور_الدرس.html</div>
+      <div>• 02_المثال_الرئيسي_ارتداد_الكرة.html</div>
+      <div>• 03_حلل_الاستراتيجية_1_و_2.html</div>
+      <div>• 04_مسائل_متنوعة_3_زيارة.html</div>
+      <div>• 05_مسائل_متنوعة_4_مسافة.html</div>
+      <div>• 06_مسائل_متنوعة_5_حجم_البركة.html</div>
+      <div>• 07_استراتيجيات_متنوعة_6_ألعاب.html</div>
+      <div>• 08_استراتيجيات_متنوعة_7_قياس.html</div>
+      <div>• 09_استراتيجيات_متنوعة_8_سباقات.html</div>
+      <div>• 10_استراتيجيات_متنوعة_9_كسور.html</div>
+      <div>• 11_ملخص_الاستراتيجيات_والختام.html</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  const FOLDER_NAME = "4-6 استراتيجية حل المسالة";
+
+  const SLIDE_FILES = [
+    "01_العنوان_ومحاور_الدرس.html",
+    "02_المثال_الرئيسي_ارتداد_الكرة.html",
+    "03_حلل_الاستراتيجية_1_و_2.html",
+    "04_مسائل_متنوعة_3_زيارة.html",
+    "05_مسائل_متنوعة_4_مسافة.html",
+    "06_مسائل_متنوعة_5_حجم_البركة.html",
+    "07_استراتيجيات_متنوعة_6_ألعاب.html",
+    "08_استراتيجيات_متنوعة_7_قياس.html",
+    "09_استراتيجيات_متنوعة_8_سباقات.html",
+    "10_استراتيجيات_متنوعة_9_كسور.html",
+    "11_ملخص_الاستراتيجيات_والختام.html"
+  ];
+
+  const SLIDE_KIT_CSS = `/* قواعد مكمّلة لـ design-system.css: مقاس 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 32px;
+  --ds-text-lg: 38px;
+  --ds-text-xl: 44px;
+  --ds-text-display: 64px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 34px 58px !important; gap: 14px; }
+.ds-slide-header { margin-bottom: 2px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 20px !important; min-height: 46px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note,
+.ds-definition, .ds-definition__term, .ds-example__heading, .ds-example__header,
+.ds-exercise__topic, .ds-exercise__number, .ds-solution__label, .ds-step__number,
+.ds-step__body, .ds-image-placeholder, .ds-visual-panel__caption,
+p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 42px !important; }
+.ds-title--display { font-size: 62px !important; }
+.ds-heading { font-size: 36px !important; }
+.ds-subtitle { font-size: 32px !important; }
+.ds-card { padding: 14px 22px !important; }
+.ds-exercise { padding: 14px 22px !important; }
+.ds-table th, .ds-table td { padding: 8px 14px !important; font-size: 30px !important; }
+
+/* الكسور العربية الاعتيادية */
+.ar-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-inline: 8px; line-height: 1.06; font-weight: 900; }
+.ar-frac > span:first-child { padding: 0 12px 4px; border-bottom: 3.5px solid currentColor; }
+.ar-frac > span:last-child { padding: 4px 12px 0; }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 10px 18px; font-size: 32px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.math-box.right { text-align: right; }
+.math-box.green { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+.math-box.teal { background: var(--ds-teal-soft); border-color: var(--ds-teal); color: var(--ds-teal-dark); }
+.math-box.cream { background: var(--ds-cream); border-color: #D8B95B; color: #6D571B; }
+
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* أشرطة الكسور والتمثيل */
+.bar-wrap { display: flex; width: 100%; min-height: 62px; border: 3px solid var(--ds-blue-dark); border-radius: 12px; overflow: hidden; direction: rtl; }
+.bar-part { flex: 1; border-left: 2.5px solid rgba(23,63,112,.45); background: #EAF2FA; display: grid; place-items: center; font-size: 30px !important; font-weight: 900; color: var(--ds-blue-dark); padding: 4px; }
+.bar-part:last-child { border-left: 0; }
+.bar-part.fill-teal { background: #56B9B2; color: #073D43; }
+.bar-part.fill-green { background: #9FD15D; color: #244507; }
+.bar-part.fill-gold { background: #F7DC6F; color: #5D4B09; }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+`;
+
+  const SLIDE_KIT_JS = `(function () {
+  "use strict";
+  var currentStep = 0;
+  var totalSteps = 1;
+  function fit() {
+    var slide = document.querySelector(".slide");
+    if (!slide) return;
+    slide.style.transform = "scale(" + Math.min(window.innerWidth / 1920, window.innerHeight / 1080) + ")";
+  }
+  function scanSteps() {
+    var nodes = document.querySelectorAll("[data-step]");
+    var max = 0;
+    nodes.forEach(function (el) { var n = parseInt(el.getAttribute("data-step"), 10) || 0; if (n > max) max = n; });
+    totalSteps = max + 1;
+    return nodes;
+  }
+  function send(type, payload) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({ source: "mathslides-slide", type: type }, payload), "*");
+    }
+  }
+  function applyStep() {
+    var nodes = scanSteps();
+    nodes.forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-step"), 10) || 0;
+      if (n <= currentStep) el.classList.remove("is-hidden");
+      else el.classList.add("is-hidden");
+    });
+    send("state", { step: currentStep });
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "next" && currentStep < totalSteps - 1) { currentStep++; applyStep(); }
+    else if (d.verb === "prev" && currentStep > 0) { currentStep--; applyStep(); }
+    else if (d.verb === "reset") { currentStep = 0; applyStep(); }
+    else if (d.verb === "goto") { currentStep = Math.max(0, Math.min(totalSteps - 1, d.step | 0)); applyStep(); }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); if (currentStep < totalSteps - 1) { currentStep++; applyStep(); } }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); if (currentStep > 0) { currentStep--; applyStep(); } }
+  });
+  window.addEventListener("resize", fit);
+  window.addEventListener("DOMContentLoaded", function () {
+    fit(); scanSteps();
+    var p = new URLSearchParams(window.location.search);
+    currentStep = p.get("step") === "all" ? totalSteps - 1 : 0;
+    send("meta", { steps: totalSteps });
+    applyStep();
+  });
+})();
+`;
+
+  function buildPlayerHtml() {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الدّرس — ٤ - ٦ : استراتيجيّة حلّ المسألة</title>
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif; display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d; }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select { background:#22374e; color:var(--ink); border:1px solid #2f4a68; border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox { position:relative; width:min(100%, calc((100vh - 130px) * 16 / 9)); aspect-ratio:16/9; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  footer { display:flex; align-items:center; gap:14px; padding:8px 18px; background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC; }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الدّرس — ٤ - ٦ : استراتيجيّة حلّ المسألة (الرّسم) (ص ١٦٧–١٦٨)</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">▸ السابق</button>
+  <button id="nextBtn" class="primary">التالي ◂</button>
+</header>
+<div id="stage"><div id="frameBox"><iframe id="frame" title="slide"></iframe></div></div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">التنقل: <span>مسافة</span><span>→</span><span>←</span><span>Home</span><span>End</span></span>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var EMBEDDED = ${JSON.stringify(SLIDE_FILES)};
+  var SLIDES = EMBEDDED;
+  var idx = 0, steps = 1, step = 0;
+  var frame = document.getElementById("frame"), counterEl = document.getElementById("counter"),
+      barEl = document.getElementById("bar"), jumpEl = document.getElementById("jump"),
+      nextBtn = document.getElementById("nextBtn"), prevBtn = document.getElementById("prevBtn");
+  function post(verb, extra) { frame.contentWindow.postMessage(Object.assign({ source: "mathslides-player", verb: verb }, extra || {}), "*"); }
+  function load() { frame.src = SLIDES[idx]; steps = 1; step = 0; }
+  function update() {
+    counterEl.textContent = "شريحة " + (idx + 1) + " من " + SLIDES.length + " — خطوة " + (step + 1) + " من " + steps;
+    barEl.style.width = (((idx + (steps > 1 ? step / (steps - 1) : 0)) / SLIDES.length) * 100) + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step === steps - 1);
+  }
+  function next() { if (step < steps - 1) post("next"); else if (idx < SLIDES.length - 1) { idx++; load(); } }
+  function prev() { if (step > 0) post("prev"); else if (idx > 0) { idx--; load(); } }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") { steps = Math.max(1, d.steps | 0); if (step >= steps) step = steps - 1; update(); }
+    else if (d.type === "state") { step = d.step | 0; update(); }
+  });
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value; load(); });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+  fetch("../index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var item = j && j.chapters && j.chapters.reduce(function (a, c) { return a.concat(c.items || []); }, [])
+      .filter(function (it) { return it.folder === ${JSON.stringify(FOLDER_NAME)}; })[0];
+    if (item && item.slides && item.slides.length) { SLIDES = item.slides; buildJump(); load(); }
+  }).catch(function () {});
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+  buildJump(); load(); update();
+})();
+<\/script>
+</body>
+</html>`;
+  }
+
+  function arNum(n) {
+    const map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+    return n.toString().replace(/\d/g, d => map[+d]);
+  }
+
+  // رسم ارتداد الكرة من اليمين إلى اليسار (بحد أدنى ٣٠px للنصوص)
+  function bounceSvg({ heights, labels }) {
+    const w = 880, h = 330, groundY = 265, topY = 48;
+    const scale = (groundY - topY) / 12;
+    const xs = [770, 630, 490, 350, 210, 70];
+    let paths = `<line x1="${xs[0]}" y1="${topY}" x2="${xs[0]}" y2="${groundY}" stroke="#173F70" stroke-width="4" stroke-dasharray="9 6" />`;
+    paths += `<circle cx="${xs[0]}" cy="${topY}" r="13" fill="#B45309" stroke="#172536" stroke-width="2.5" />`;
+    paths += `<text x="${xs[0] + 44}" y="${(topY + groundY) / 2}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">١٢ م</text>`;
+
+    for (let i = 0; i < 4; i++) {
+      const x1 = xs[i], x2 = xs[i + 1], xm = (x1 + x2) / 2;
+      const peakY = groundY - heights[i] * scale;
+      const ctrlY = groundY - 2 * heights[i] * scale;
+      paths += `<path d="M ${x1} ${groundY} Q ${xm} ${ctrlY.toFixed(1)} ${x2} ${groundY}" fill="none" stroke="#159A98" stroke-width="5" />`;
+      paths += `<circle cx="${xm}" cy="${peakY.toFixed(1)}" r="12" fill="#B45309" stroke="#172536" stroke-width="2.5" />`;
+      paths += `<text x="${xm}" y="${Math.max(32, peakY - 24).toFixed(1)}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#087B7D">${labels[i]}</text>`;
+      paths += `<text x="${x1}" y="${groundY + 38}" text-anchor="middle" font-size="30" font-weight="800" fill="#405266">${arNum(i + 1)}</text>`;
+    }
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="max-width:100%; height:auto;">
+      <line x1="40" y1="${groundY}" x2="840" y2="${groundY}" stroke="#172536" stroke-width="4.5" />
+      ${paths}
+    </svg>`;
+  }
+
+  // رسم شبكة ١٦ جزءاً للفطيرة (سؤال ٩)
+  function pieGrid16Svg() {
+    const size = 340, cell = 75, pad = 20;
+    // 4 سميّة (أحمر)، 3 هند (ذهبي)، 3 شيماء (أزرق)، 6 متبقي (أخضر)
+    const colors = [
+      "#FCA5A5", "#FCA5A5", "#FCA5A5", "#FCA5A5",
+      "#FDE68A", "#FDE68A", "#FDE68A",
+      "#93C5FD", "#93C5FD", "#93C5FD",
+      "#9FD15D", "#9FD15D", "#9FD15D", "#9FD15D", "#9FD15D", "#9FD15D"
+    ];
+    let rects = "";
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        const idx = r * 4 + c;
+        const x = pad + (3 - c) * cell;
+        const y = pad + r * cell;
+        rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${colors[idx]}" stroke="#172536" stroke-width="2.5" />`;
+      }
+    }
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="max-width:100%; height:auto;">${rects}</svg>`;
+  }
+
+  function wrapSlide(title, bodyHtml, slideMod = "slide--tint") {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="slide-kit.css" />
+  <script defer src="slide-kit.js"><\/script>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide ${slideMod}">
+    <div class="slide__top-band"></div>
+    <div class="slide__side-band"></div>
+    <div class="slide__content">
+      ${bodyHtml}
+    </div>
+  </section>
+</main>
+</body>
+</html>`;
+  }
+
+  function header(title, badgeText, badgeCls = "ds-pill--blue") {
+    return `<header class="ds-slide-header"><h1 class="ds-title">${title}</h1><span class="ds-pill ${badgeCls}">${badgeText}</span></header>`;
+  }
+
+  const SLIDES_CONTENT = [
+    // 01 — العنوان ومحاور الدرس
+    wrapSlide("٠١ — ٤ - ٦ : استراتيجيّة حلّ المسألة", `
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="align-items:center; gap:30px;">
+        <div class="ds-col" style="gap:16px;">
+          <div class="rtl-flow" style="justify-content:flex-start;">
+            <span class="ds-pill ds-pill--blue">الفصل ٤ : النّسبة والتّناسب</span>
+            <span class="ds-pill ds-pill--teal">صفحتا ١٦٧ – ١٦٨</span>
+          </div>
+          <h1 class="ds-title ds-title--display" style="font-size:56px !important;">٤ - ٦ : استراتيجيّة حلّ المسألة</h1>
+          <div class="ds-card ds-card--green" data-step="1">
+            <div class="ds-card__title">فكرة الدّرس</div>
+            <p class="ds-body">أحلّ المسائل باستعمال استراتيجيّة «الرّسم».</p>
+          </div>
+          <div class="ds-grid ds-grid--4" style="gap:12px;" data-step="2">
+            <div class="ds-card ds-card--soft ds-center"><div class="ds-card__title">١) افهم</div></div>
+            <div class="ds-card ds-card--teal ds-center"><div class="ds-card__title">٢) خطّط</div></div>
+            <div class="ds-card ds-card--cream ds-center"><div class="ds-card__title">٣) حُلّ</div></div>
+            <div class="ds-card ds-card--green ds-center"><div class="ds-card__title">٤) تحقّق</div></div>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="width:100%; min-height:380px;">
+          رابط الدّرس الرّقميّ (رمز QR)<br>www.ien.edu.sa
+        </div>
+      </div>`, "slide--blue-wash"),
+
+    // 02 — المثال الرئيسي: سالم وارتداد الكرة
+    wrapSlide("٠٢ — أرسم لأحلّ المسألة (سالم)", `
+      ${header("أرسم لأحلّ المسألة — سالم : ارتداد الكرة", "صفحة ١٦٧", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--sidebar" style="gap:20px; align-items:center;">
+        <div class="ds-col" style="gap:10px;">
+          <p class="ds-body">أُلقيت كرة من ارتفاع ١٢ م، وارتدّت كلّ مرّة إلى <strong>نصف الارتفاع السّابق</strong>. ما ارتفاعها في الارتداد الرّابع؟</p>
+          <div class="ds-grid ds-grid--2" style="gap:12px;" data-step="1">
+            <div class="ds-card ds-card--soft"><p class="ds-body"><strong>افهم:</strong> البداية ١٢ م، ترتدّ للنّصف كلّ مرّة.</p></div>
+            <div class="ds-card ds-card--teal"><p class="ds-body"><strong>خطّط:</strong> ارسم شكلاً يبيّن كلّ ارتداد.</p></div>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="min-height:160px;">صورة سالم</div>
+      </div>
+
+      <div class="ds-visual-panel ds-grow" style="padding:10px;" data-step="2">
+        ${bounceSvg({ heights: [6, 3, 1.5, 0.75], labels: ["٦ م", "٣ م", "١ ١/٢ م", "٣/٤ م ✓"] })}
+        <div class="math-box green ds-w-full" data-step="3">
+          <strong>تحقّق:</strong> ١٢ × <span class="ar-frac"><span>١</span><span>٢</span></span> × <span class="ar-frac"><span>١</span><span>٢</span></span> × <span class="ar-frac"><span>١</span><span>٢</span></span> × <span class="ar-frac"><span>١</span><span>٢</span></span> = <span class="ar-frac"><span>١٢</span><span>١٦</span></span> = <strong><span class="ar-frac"><span>٣</span><span>٤</span></span> م ✓</strong>
+        </div>
+      </div>`),
+
+    // 03 — حلّل الاستراتيجية (١ و ٢)
+    wrapSlide("٠٣ — حلّل الاستراتيجيّة (١ و ٢)", `
+      ${header("حلّل الاستراتيجيّة — السّؤالان ١ و ٢", "صفحة ١٦٧")}
+      <div class="ds-exercise ds-col" style="gap:10px;">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-body" style="font-weight:900;">إذا أُلقيت الكرة من ١٢ م وارتدّت إلى <span class="ar-frac"><span>٢</span><span>٣</span></span> الارتفاع السّابق كلّ مرّة، ما الارتفاع في الارتداد الرّابع؟</span></div>
+        <div class="ds-center" data-step="1">
+          ${bounceSvg({ heights: [8, 5.33, 3.55, 2.37], labels: ["٨ م", "٥ ١/٣ م", "٣ ٥/٩ م", "٢ ١٠/٢٧ م ✓"] })}
+        </div>
+        <div class="math-box green" data-step="1">
+          ١٢ ← ٨ ← ٥ <span class="ar-frac"><span>١</span><span>٣</span></span> ← ٣ <span class="ar-frac"><span>٥</span><span>٩</span></span> ← <strong>٢ <span class="ar-frac"><span>١٠</span><span>٢٧</span></span> م ✓</strong> &nbsp;(تحقّق: ١٢ × <span class="ar-frac"><span>١٦</span><span>٨١</span></span> = <span class="ar-frac"><span>٦٤</span><span>٢٧</span></span>)
+        </div>
+      </div>
+
+      <div class="ds-exercise ds-grow ds-col" style="justify-content:space-between;" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-body" style="font-weight:900;">اكتب مسألةً يمكن حلّها برسم شكل وحلّها:</span></div>
+        <div class="math-box teal right">
+          <strong>مسألة مقترحة:</strong> خزّان ماء مملوء إلى نصفه؛ أُضيف إليه ٣٠ لتراً فأصبح مملوءاً إلى ثلاثة أرباعه. ما سعة الخزّان؟<br>
+          <strong>الحلّ بالرّسم (٤ أرباع):</strong> الرّبع الواحد = ٣٠ لتراً ← سعة الخزّان = ٤ × ٣٠ = <strong>١٢٠ لتراً ✓</strong>
+        </div>
+      </div>`),
+
+    // 04 — مسائل متنوعة: ٣ (زيارة)
+    wrapSlide("٠٤ — مسائل متنوّعة : زيارة (٣)", `
+      ${header("مسائل متنوّعة — استعمل استراتيجيّة «الرّسم» : السّؤال ٣", "صفحة ١٦٨", "ds-pill--teal")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٣</span><span class="ds-body" style="font-weight:900;">زيارة: قطع عدنان مسافة ٦٠ م، والتي تمثّل <span class="ar-frac"><span>٢</span><span>٣</span></span> الطّريق إلى منزل شقيقه. فما المسافة المتبقّية ليصل إلى منزل شقيقه؟</span></div>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-card ds-card--soft" data-step="1"><p class="ds-body"><strong>افهم وخطّط:</strong> نقسّم الطّريق إلى ٣ أجزاء متساوية (أثلاث).</p></div>
+          <div class="ds-card ds-card--teal" data-step="2"><p class="ds-body"><strong>حُلّ:</strong> جزآن = ٦٠ م ← قيمة الجزء الواحد = ٦٠ ÷ ٢ = <strong>٣٠ م</strong>.</p></div>
+          <div class="math-box green" data-step="3">المسافة المتبقّية (<span class="ar-frac"><span>١</span><span>٣</span></span> الطّريق) = <strong>٣٠ م ✓</strong> &nbsp;(تحقّق: ٣٠+٣٠+٣٠ = ٩٠ م)</div>
+        </div>
+
+        <div class="ds-visual-panel" style="gap:18px;" data-step="2">
+          <div class="ds-card__title">تمثيل الطّريق الكامل (٣ أثلاث)</div>
+          <div class="bar-wrap">
+            <div class="bar-part fill-teal">٣٠ م (مقطوع)</div>
+            <div class="bar-part fill-teal">٣٠ م (مقطوع)</div>
+            <div class="bar-part fill-green">٣٠ م (متبقٍّ)</div>
+          </div>
+          <div class="math-box ds-w-full"><span class="ar-frac"><span>٢</span><span>٣</span></span> الطّريق = ٦٠ م &nbsp;|&nbsp; <span class="ar-frac"><span>١</span><span>٣</span></span> متبقٍّ = ٣٠ م</div>
+        </div>
+      </div>`),
+
+    // 05 — مسائل متنوعة: ٤ (مسافة)
+    wrapSlide("٠٥ — مسائل متنوّعة : مسافة (٤)", `
+      ${header("مسائل متنوّعة — استعمل استراتيجيّة «الرّسم» : السّؤال ٤", "صفحة ١٦٨")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٤</span><span class="ds-body" style="font-weight:900;">مسافة: يقود ماهر درّاجته للمدرسة. وبعد كيلومتر واحد كان قد قطع <span class="ar-frac"><span>٤</span><span>٥</span></span> الطّريق. فما المسافة التي عليه قطعها للوصول إلى المدرسة؟</span></div>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-card ds-card--soft" data-step="1"><p class="ds-body"><strong>خطّط:</strong> نقسّم الطّريق إلى ٥ أخماس متساوية.</p></div>
+          <div class="ds-card ds-card--teal" data-step="2"><p class="ds-body"><strong>حُلّ:</strong> ٤ أخماس = ١ كلم ← الخُمس الواحد = ١ ÷ ٤ = <strong><span class="ar-frac"><span>١</span><span>٤</span></span> كلم</strong> (٠,٢٥ كلم).</p></div>
+          <div class="math-box green" data-step="3">المسافة المتبقّية (<span class="ar-frac"><span>١</span><span>٥</span></span> الطّريق) = <strong><span class="ar-frac"><span>١</span><span>٤</span></span> كلم (٠,٢٥ كلم = ٢٥٠ م) ✓</strong><br>والمسافة الكلّيّة = ١ <span class="ar-frac"><span>١</span><span>٤</span></span> كلم</div>
+        </div>
+
+        <div class="ds-visual-panel" style="gap:18px;" data-step="2">
+          <div class="ds-card__title">تمثيل الطّريق (٥ أخماس)</div>
+          <div class="bar-wrap">
+            <div class="bar-part fill-teal">٠,٢٥</div>
+            <div class="bar-part fill-teal">٠,٢٥</div>
+            <div class="bar-part fill-teal">٠,٢٥</div>
+            <div class="bar-part fill-teal">٠,٢٥</div>
+            <div class="bar-part fill-green">٠,٢٥</div>
+          </div>
+          <div class="math-box ds-w-full">٤ أجزاء مقطوعة = ١ كلم &nbsp;|&nbsp; ١ جزء متبقٍّ = ٠,٢٥ كلم</div>
+        </div>
+      </div>`),
+
+    // 06 — مسائل متنوعة: ٥ (حجم البركة)
+    wrapSlide("٠٦ — مسائل متنوّعة : حجم البركة (٥)", `
+      ${header("مسائل متنوّعة — استعمل استراتيجيّة «الرّسم» : السّؤال ٥", "صفحة ١٦٨", "ds-pill--teal")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٥</span><span class="ds-body" style="font-weight:900;">حجم: بعد ٢٥ دقيقة تمّ ملء <span class="ar-frac"><span>١</span><span>٦</span></span> بركة السّباحة. فما الوقت اللّازم لإكمال ملء البركة كاملةً؟</span></div>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-card ds-card--soft" data-step="1"><p class="ds-body"><strong>خطّط:</strong> نقسّم البركة إلى ٦ أسداس؛ كلّ سدس يستغرق ٢٥ دقيقة.</p></div>
+          <div class="ds-card ds-card--teal" data-step="2"><p class="ds-body"><strong>حُلّ:</strong> تبقّى ٥ أسداس (<span class="ar-frac"><span>٥</span><span>٦</span></span>) لإكمال الملء: ٥ × ٢٥ = <strong>١٢٥ دقيقة</strong>.</p></div>
+          <div class="math-box green" data-step="3">الوقت لإكمال الملء = <strong>١٢٥ دقيقة (ساعتان و ٥ دقائق) ✓</strong><br>(والوقت الكلّيّ من البداية = ٦ × ٢٥ = ١٥٠ دقيقة)</div>
+        </div>
+
+        <div class="ds-visual-panel" style="gap:18px;" data-step="2">
+          <div class="ds-card__title">البركة = ٦ أجزاء متساوية (كلّ جزء = ٢٥ دقيقة)</div>
+          <div class="bar-wrap">
+            <div class="bar-part fill-teal">٢٥ د</div>
+            <div class="bar-part fill-green">٢٥ د</div>
+            <div class="bar-part fill-green">٢٥ د</div>
+            <div class="bar-part fill-green">٢٥ د</div>
+            <div class="bar-part fill-green">٢٥ د</div>
+            <div class="bar-part fill-green">٢٥ د</div>
+          </div>
+          <div class="math-box ds-w-full">١ ممتلئ (٢٥ د) + ٥ لإكمال الملء (١٢٥ د)</div>
+        </div>
+      </div>`),
+
+    // 07 — استراتيجيات متنوعة: ٦ (ألعاب)
+    wrapSlide("٠٧ — استراتيجيّات متنوّعة : ألعاب (٦)", `
+      ${header("استعمل الاستراتيجيّة المناسبة — السّؤال ٦ : ألعاب", "صفحة ١٦٨")}
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-exercise">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٦</span><span class="ds-body" style="font-weight:900;">يشارك ٨ طلاّب في تنس الطّاولة. يواجه كلّ لاعب سائر اللّاعبين الآخرين. ما عدد المباريات؟</span></div>
+          </div>
+          <div class="ds-card ds-card--soft" data-step="1">
+            <div class="ds-card__title">الاستراتيجيّة : إنشاء قائمة منظّمة</div>
+            <p class="ds-body">• اللّاعب ١ يواجه: ٧ لاعبين<br>• اللّاعب ٢ يواجه: ٦ لاعبين جدد<br>• اللّاعب ٣ ← ٥ ، ٤ ← ٤ ، ٥ ← ٣ ، ٦ ← ٢ ، ٧ ← ١</p>
+          </div>
+          <div class="math-box green" data-step="2">
+            عدد المباريات = ٧ + ٦ + ٥ + ٤ + ٣ + ٢ + ١ = <strong>٢٨ مباراة ✓</strong>
+          </div>
+        </div>
+
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-card ds-card--cream">
+            <div class="ds-card__title">من استراتيجيّات حلّ المسألة</div>
+            <p class="ds-body">• الحلّ عكسيّاً &nbsp;• إنشاء قائمة &nbsp;• الرّسم</p>
+          </div>
+          <div class="ds-image-placeholder ds-grow" style="min-height:220px;">صورة طاولة تنس الطّاولة</div>
+        </div>
+      </div>`),
+
+    // 08 — استراتيجيات متنوعة: ٧ (قياس الإطار)
+    wrapSlide("٠٨ — استراتيجيّات متنوّعة : قياس الإطار (٧)", `
+      ${header("استعمل الاستراتيجيّة المناسبة — السّؤال ٧ : قياس", "صفحة ١٦٨", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-exercise">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٧</span><span class="ds-body" style="font-weight:900;">إطار بزيادة ٢ سم إلى كلّ من الطّول والعرض. أيّ العبارات يمثّل مساحة الإطار المضاف؟</span></div>
+          </div>
+          <div class="ds-card ds-card--soft" data-step="1">
+            <p class="ds-body">• أبعاد اللّوحة الكاملة (بالزّيادة من الجهتين): <strong>(١٠ + ٤) × (٨ + ٤)</strong><br>• مساحة الصّورة الأصليّة: <strong>(١٠)(٨)</strong></p>
+          </div>
+          <div class="ds-grid ds-grid--2" style="gap:10px;" data-step="2">
+            <div class="ds-card"><p class="ds-body">أ) (١٠ + ٤)(٨ + ٤)</p></div>
+            <div class="ds-card ds-card--green"><p class="ds-body"><strong>ب) (١٠ + ٤)(٨ + ٤) − (١٠)(٨) ✓</strong></p></div>
+            <div class="ds-card"><p class="ds-body">جـ) (١٠ − ٤)(٨ − ٤)</p></div>
+            <div class="ds-card"><p class="ds-body">د) (١٠ − ٤)(٨ − ٤) − (١٠)(٨)</p></div>
+          </div>
+        </div>
+
+        <div class="ds-col" style="gap:14px; align-items:center;">
+          <svg width="460" height="310" viewBox="0 0 460 310" style="max-width:100%; height:auto;">
+            <rect x="40" y="25" width="380" height="240" rx="10" fill="#E2F4F2" stroke="#087B7D" stroke-width="4" />
+            <rect x="95" y="70" width="270" height="150" rx="6" fill="#EAF2FA" stroke="#245A91" stroke-width="3.5" />
+            <text x="230" y="152" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">الصّورة (١٠ × ٨)</text>
+            <text x="230" y="298" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#087B7D">الطّول الكلّيّ = ١٠ + ٢ + ٢ = ١٠ + ٤</text>
+            <text x="230" y="56" text-anchor="middle" direction="rtl" font-size="30" font-weight="800" fill="#D94D4D">إطار مضاف (٢ سم من كلّ جهة)</text>
+          </svg>
+          <div class="ds-image-placeholder" style="min-height:110px; width:100%; padding:8px;">صورة الطّريق والإطار في الكتاب</div>
+        </div>
+      </div>`),
+
+    // 09 — استراتيجيات متنوعة: ٨ (سباقات)
+    wrapSlide("٠٩ — استراتيجيّات متنوّعة : سباقات (٨)", `
+      ${header("استعمل الاستراتيجيّة المناسبة — السّؤال ٨ : سباقات", "صفحة ١٦٨")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٨</span><span class="ds-body" style="font-weight:900;">اشترك فهد ومحمّد وعمر ونوّاف في سباق: فهد أمام نوّاف، ونوّاف خلف محمّد، ومحمّد خلف عمر. استعمل جدولاً لترتيبهم.</span></div>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;" data-step="1">
+          <div class="ds-card ds-card--soft">
+            <div class="ds-card__title">تحليل الشّروط</div>
+            <p class="ds-body">١) محمّد خلف عمر ← <strong>عمر</strong> قبل <strong>محمّد</strong><br>٢) نوّاف خلف محمّد ← <strong>محمّد</strong> قبل <strong>نوّاف</strong><br>٣) فهد أمام نوّاف ← <strong>نوّاف في المركز الرّابع (الأخير)</strong> يقيناً.</p>
+          </div>
+          <div class="math-box green" data-step="2">
+            إذن التّرتيبات الممكنة (٣ حالات) حسب موقع فهد قبل نوّاف ✓
+          </div>
+        </div>
+
+        <div class="ds-table-wrap" data-step="2">
+          <table class="ds-table">
+            <thead><tr><th>الاحتمال</th><th>الأوّل</th><th>الثّاني</th><th>الثّالث</th><th>الرّابع</th></tr></thead>
+            <tbody>
+              <tr><td>١</td><td><strong>فهد</strong></td><td>عمر</td><td>محمّد</td><td>نوّاف</td></tr>
+              <tr><td>٢</td><td>عمر</td><td><strong>فهد</strong></td><td>محمّد</td><td>نوّاف</td></tr>
+              <tr><td>٣</td><td>عمر</td><td>محمّد</td><td><strong>فهد</strong></td><td>نوّاف</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`),
+
+    // 10 — استراتيجيات متنوعة: ٩ (كسور)
+    wrapSlide("١٠ — استراتيجيّات متنوّعة : كسور (٩)", `
+      ${header("استعمل الاستراتيجيّة المناسبة — السّؤال ٩ : كسور", "صفحة ١٦٨", "ds-pill--teal")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٩</span><span class="ds-body" style="font-weight:900;">أكلت سميّة <span class="ar-frac"><span>١</span><span>٤</span></span> الفطيرة، وأكلت هند <span class="ar-frac"><span>١</span><span>٤</span></span> ما تبقّى، ثمّ أكلت شيماء <span class="ar-frac"><span>١</span><span>٣</span></span> الباقي. ما الكسر المتبقّي؟</span></div>
+      </div>
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:12px;">
+          <div class="ds-card ds-card--soft" data-step="1"><p class="ds-body"><strong>١) سميّة:</strong> أكلت <span class="ar-frac"><span>١</span><span>٤</span></span> (٤ من ١٦) ← بقي <strong>١٢</strong> جزءاً</p></div>
+          <div class="ds-card ds-card--cream" data-step="2"><p class="ds-body"><strong>٢) هند:</strong> أكلت <span class="ar-frac"><span>١</span><span>٤</span></span> الـ ١٢ = ٣ أجزاء ← بقي <strong>٩</strong> أجزاء</p></div>
+          <div class="ds-card ds-card--teal" data-step="3"><p class="ds-body"><strong>٣) شيماء:</strong> أكلت <span class="ar-frac"><span>١</span><span>٣</span></span> الـ ٩ = ٣ أجزاء ← بقي <strong>٦</strong> أجزاء</p></div>
+          <div class="math-box green" data-step="4">الجزء المتبقّي = <span class="ar-frac"><span>٦</span><span>١٦</span></span> = <strong><span class="ar-frac"><span>٣</span><span>٨</span></span> الفطيرة ✓</strong></div>
+        </div>
+
+        <div class="ds-visual-panel" style="gap:14px;" data-step="1">
+          <div class="ds-card__title">تمثيل الفطيرة (١٦ جزءاً متساوياً)</div>
+          ${pieGrid16Svg()}
+          <div class="ds-visual-panel__caption" style="font-size:30px; color:var(--ds-ink);">أحمر: سميّة (٤) | أصفر: هند (٣) | أزرق: شيماء (٣) | <strong style="color:var(--ds-green-dark);">أخضر: متبقٍّ (٦)</strong></div>
+        </div>
+      </div>`),
+
+    // 11 — ملخص الاستراتيجيات والختام
+    wrapSlide("١١ — ملخّص الدّرس والختام", `
+      ${header("ملخّص حلول الدّرس ٤ - ٦ : استراتيجيّة حلّ المسألة", "صفحتا ١٦٧ – ١٦٨")}
+      <div class="ds-table-wrap" data-step="1">
+        <table class="ds-table">
+          <thead><tr><th>المسألة</th><th>الاستراتيجيّة</th><th>الإجابة النّهائيّة</th></tr></thead>
+          <tbody>
+            <tr><td>مثال الكرة و (١)</td><td>الرّسم</td><td>(المثال) <strong><span class="ar-frac"><span>٣</span><span>٤</span></span> م</strong> &nbsp;|&nbsp; (١) <strong>٢ <span class="ar-frac"><span>١٠</span><span>٢٧</span></span> م</strong></td></tr>
+            <tr><td>(٣) زيارة و (٤) مسافة</td><td>الرّسم الشّريطيّ</td><td>(٣) <strong>٣٠ م</strong> &nbsp;|&nbsp; (٤) <strong><span class="ar-frac"><span>١</span><span>٤</span></span> كلم</strong> (٠,٢٥ كلم)</td></tr>
+            <tr><td>(٥) بركة السّباحة</td><td>الرّسم الشّريطيّ</td><td><strong>١٢٥ دقيقة</strong> (ساعتان و ٥ دقائق)</td></tr>
+            <tr><td>(٦) تنس الطّاولة</td><td>إنشاء قائمة</td><td><strong>٢٨ مباراة</strong></td></tr>
+            <tr><td>(٧) إطار الصّورة</td><td>الرّسم الهندسيّ</td><td><strong>ب) (١٠ + ٤)(٨ + ٤) − (١٠)(٨)</strong></td></tr>
+            <tr><td>(٨) سباقات و (٩) كسور</td><td>جدول / رسم شبكيّ</td><td>(٨) <strong>٣ ترتيبات (نوّاف ٤)</strong> &nbsp;|&nbsp; (٩) <strong><span class="ar-frac"><span>٣</span><span>٨</span></span></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ds-card ds-card--green ds-center ds-grow" style="justify-content:center;" data-step="2">
+        <h2 class="ds-heading" style="color:var(--ds-green-dark);">الرّسم والتّمثيل البصريّ يحوّلان المسائل المركّبة إلى خطوات بسيطة وواضحة!</h2>
+      </div>`)
+  ];
+
+  // CRC32 + PKZIP Store Builder (يدعم أسماء الملفات العربية UTF-8 بدون مكتبات خارجية)
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function makeZip(entries) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const item of entries) {
+      const nameB = enc.encode(item.name);
+      const dataB = enc.encode(item.content);
+      const crc = crc32(dataB);
+
+      const lh = new ArrayBuffer(30 + nameB.length);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, dataB.length, true);
+      lv.setUint32(22, dataB.length, true);
+      lv.setUint16(26, nameB.length, true);
+      lv.setUint16(28, 0, true);
+      new Uint8Array(lh, 30).set(nameB);
+
+      const ch = new ArrayBuffer(46 + nameB.length);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, dataB.length, true);
+      cv.setUint32(24, dataB.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      new Uint8Array(ch, 46).set(nameB);
+
+      localParts.push(new Uint8Array(lh), dataB);
+      centralParts.push(new Uint8Array(ch));
+      offset += 30 + nameB.length + dataB.length;
+    }
+
+    const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: "application/zip" });
+  }
+
+  document.getElementById("dlBtn").addEventListener("click", () => {
+    const entries = [
+      { name: "player.html", content: buildPlayerHtml() },
+      { name: "slide-kit.css", content: SLIDE_KIT_CSS },
+      { name: "slide-kit.js", content: SLIDE_KIT_JS },
+      {
+        name: "index_entry.json",
+        content: JSON.stringify({
+          folder: FOLDER_NAME,
+          title: "٤ - ٦ : استراتيجيّة حلّ المسألة (الرّسم) (ص ١٦٧–١٦٨)",
+          slides: SLIDE_FILES
+        }, null, 2)
+      }
+    ];
+    SLIDE_FILES.forEach((fname, i) => entries.push({ name: fname, content: SLIDES_CONTENT[i] }));
+
+    const blob = makeZip(entries);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ch4_lesson6_problem_solving_drawing_p167_168_slides.zip";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    document.getElementById("log").textContent = "تم إنشاء وتنزيل الحزمة بنجاح (" + entries.length + " ملفاً).";
+  });
+})();
+</script>
+</body>
+</html>

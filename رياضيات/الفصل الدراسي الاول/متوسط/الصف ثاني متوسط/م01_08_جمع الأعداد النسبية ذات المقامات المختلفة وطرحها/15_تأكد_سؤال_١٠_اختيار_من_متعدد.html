@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأكد — سؤال ١٠ (اختيار من متعدد)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 50px; --ds-text-display: 70px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .slide__content { padding: 48px 72px 34px; }
+  .ds-slide-header { margin-bottom: 18px; }
+  .ds-slide-footer { font-size: 30px; padding-top: 12px; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 4px; font-weight: 800; }
+  .frac .n { padding: 0 6px 2px; border-bottom: 3px solid currentColor; }
+  .frac .d { padding: 2px 6px 0; }
+  .opt { padding: 18px 24px; border: 2.5px solid var(--ds-line); border-radius: 18px; background: #fff; font-size: 34px; font-weight: 800; text-align: center; }
+  .opt.correct { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+  .time-bar { display: flex; width: 100%; height: 76px; border-radius: 16px; overflow: hidden; border: 3px solid var(--ds-blue-dark); direction: rtl; font-size: 30px; font-weight: 900; }
+  .seg { display: flex; align-items: center; justify-content: center; color: #fff; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span style="color: var(--ds-teal-dark);">تأكد — المثال ٤ (ص ٤٣)</span></div>
+        <span class="ds-pill ds-pill--red" style="font-size: 30px; padding: 8px 26px;">سؤال ١٠</span>
+      </header>
+      <div class="ds-col" style="gap: 26px; flex: 1; justify-content: center;">
+        <div class="ds-card" style="padding: 28px 36px; font-size: 36px; line-height: 1.65;">
+          <strong>اختيار من متعدد:</strong> لعبت الجوهرة <strong>١ <span class="frac"><span class="n">١</span><span class="d">٤</span></span></strong> ساعة، ودرست <strong>٢ <span class="frac"><span class="n">١</span><span class="d">٤</span></span></strong> ساعة، وقامت ببعض الأعمال المنزلية لمدة <strong><span class="frac"><span class="n">١</span><span class="d">٢</span></span></strong> ساعة. كم ساعة قضتها الجوهرة في هذه المهام؟
+        </div>
+        <div class="ds-grid ds-grid--4" style="gap: 20px;">
+          <div class="opt">أ) ٢ <span class="frac"><span class="n">١</span><span class="d">٢</span></span> ساعة</div>
+          <div class="opt">ب) ٣ <span class="frac"><span class="n">١</span><span class="d">٤</span></span> ساعات</div>
+          <div class="opt correct">جـ) ٤ ساعات</div>
+          <div class="opt">د) ٤ <span class="frac"><span class="n">١</span><span class="d">٢</span></span> ساعات</div>
+        </div>
+        <div class="rv ds-col" data-k="1" style="gap: 14px;">
+          <div class="time-bar">
+            <div class="seg" style="width: 31.25%; background: #159A98;">لعب: ١ ١/٤ ساعة</div>
+            <div class="seg" style="width: 56.25%; background: #245A91;">دراسة: ٢ ١/٤ ساعة</div>
+            <div class="seg" style="width: 12.5%; background: #E6B84A; color: #3a2a00;">١/٢</div>
+          </div>
+          <p style="font-size: 30px; color: var(--ds-muted); text-align: center; font-weight: 700;">تمثيل الساعات من اليمين إلى اليسار (الأعمال المنزلية = ١/٢ ساعة)</p>
+        </div>
+        <div class="rv ds-card ds-card--green" data-k="2" style="padding: 24px 32px; font-size: 36px; font-weight: 800; text-align: center;">
+          ١ <span class="frac"><span class="n">١</span><span class="d">٤</span></span> + ٢ <span class="frac"><span class="n">١</span><span class="d">٤</span></span> + <span class="frac"><span class="n">١</span><span class="d">٢</span></span> = (١ + ٢) + (<span class="frac"><span class="n">١</span><span class="d">٤</span></span> + <span class="frac"><span class="n">١</span><span class="d">٤</span></span> + <span class="frac"><span class="n">٢</span><span class="d">٤</span></span>) = ٣ + <span class="frac"><span class="n">٤</span><span class="d">٤</span></span> = <strong>٤ ساعات</strong> ← الاختيار <strong>(جـ)</strong>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>تأكد — سؤال ١٠</span>
+        <span class="ds-slide-footer__page">١٥</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

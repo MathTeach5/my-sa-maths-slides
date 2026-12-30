@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مثال ٤ — من واقع الحياة (حيوانات)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide { position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px; width: 1920px; height: 1080px; aspect-ratio: auto; font-size: 30px; --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px; --ds-text-lg: 38px; --ds-text-xl: 50px; transform-origin: center center; }
+  .slide__content { padding: 44px 74px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .fr { display:inline-grid; grid-template-rows:auto 3px auto; justify-items:center; align-items:center; vertical-align:middle; padding-inline:6px; line-height:1.12; font-weight:700; min-width:1.3em; font-size:36px; }
+  .fr .bar { width:100%; height:3px; background:currentColor; margin:2px 0; }
+  .mx { display:inline-flex; align-items:center; gap:5px; vertical-align:middle; }
+  .v-calc { display:grid; grid-template-columns: auto auto auto; align-items:center; justify-content:center; gap:14px 20px; font-size:44px; font-weight:800; background:#fff; padding:24px 36px; border-radius:20px; border:2px solid #E7D89F; }
+  .v-line { grid-column: 1 / -1; height: 4px; background: #172536; border-radius: 2px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--cream">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:18px;">
+        <div class="ds-slide-header__section"><span class="ds-pill ds-pill--blue" style="font-size:32px; padding:10px 26px;">مثال ٤ من واقع الحياة</span><span style="font-size:34px;">حيوانات (إعادة التجميع قبل الطرح)</span></div>
+        <span class="ds-pill ds-pill--teal" style="font-size:30px;">ص ٣٧</span>
+      </header>
+      <div class="ds-grid" style="grid-template-columns: 1.38fr 0.62fr; gap:28px; flex:1; align-items:start;">
+        <div class="ds-col" style="gap:18px;">
+          <div class="ds-card" style="padding:22px 28px;">
+            <p class="ds-body" style="font-size:32px;">يُقاس طول الحصان بوحدة الشبر. كم يزيد طول حصان طوله <span class="mx"><span>١٤</span><span class="fr"><span>١</span><span class="bar"></span><span>٤</span></span></span> شبراً على حصان طوله <span class="mx"><span>١٢</span><span class="fr"><span>٣</span><span class="bar"></span><span>٤</span></span></span> شبراً؟</p>
+          </div>
+          <div class="rv" data-k="1">
+            <p class="ds-body" style="font-size:30px; color:#6D571B; font-weight:700; margin-bottom:10px;">نعيد التجميع لأن <span class="fr" style="font-size:30px;"><span>١</span><span class="bar"></span><span>٤</span></span> أصغر من <span class="fr" style="font-size:30px;"><span>٣</span><span class="bar"></span><span>٤</span></span> : &nbsp; <span class="mx"><span>١٤</span><span class="fr" style="font-size:30px;"><span>١</span><span class="bar"></span><span>٤</span></span></span> = ١٣ + <span class="fr" style="font-size:30px;"><span>٤</span><span class="bar"></span><span>٤</span></span> + <span class="fr" style="font-size:30px;"><span>١</span><span class="bar"></span><span>٤</span></span> = <span class="mx"><span>١٣</span><span class="fr" style="font-size:30px;"><span>٥</span><span class="bar"></span><span>٤</span></span></span></p>
+          </div>
+          <div class="rv v-calc" data-k="2">
+            <span></span><span>١٣</span><span class="fr"><span>٥</span><span class="bar"></span><span>٤</span></span>
+            <span style="color:var(--ds-red);">−</span><span>١٢</span><span class="fr"><span>٣</span><span class="bar"></span><span>٤</span></span>
+            <div class="v-line"></div>
+            <span class="rv" data-k="3"></span>
+            <span class="rv" data-k="3" style="color:var(--ds-green-dark);">١</span>
+            <span class="rv" data-k="3" style="color:var(--ds-green-dark);"><span class="fr"><span>٢</span><span class="bar"></span><span>٤</span></span></span>
+          </div>
+          <div class="rv ds-rule" data-k="3" style="padding:18px 26px;">
+            <p class="ds-body" style="font-size:32px; font-weight:800; color:#365D1C;">إذن الحصان الأول أطول بمقدار <span class="mx"><span>١</span><span class="fr"><span>٢</span><span class="bar"></span><span>٤</span></span></span> = <span class="mx"><span>١</span><span class="fr"><span>١</span><span class="bar"></span><span>٢</span></span></span> شبر.</p>
+          </div>
+        </div>
+        <div class="ds-col" style="gap:18px;">
+          <div class="ds-image-placeholder" style="min-height:220px; font-size:30px;">صورة قياس الشبر باليد</div>
+          <div class="ds-card ds-card--soft" style="padding:22px 24px;">
+            <h3 class="ds-card__title" style="font-size:32px; margin-bottom:8px;">الربط بالحياة</h3>
+            <p class="ds-body" style="font-size:30px; line-height:1.5;">الشبر من المقاييس القديمة، ومسافته من نهاية الإبهام إلى نهاية الخنصر عند فتح الأصابع.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>جمع الأعداد النسبية ذات المقامات المتشابهة وطرحها</span>
+        <span class="ds-slide-footer__page" style="font-size:30px;">١٠</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){ "use strict"; var W=1920,H=1080,sEl=document.querySelector(".slide"); function fit(){ sEl.style.transform="scale("+Math.min(window.innerWidth/W,window.innerHeight/H)+")"; } window.addEventListener("resize",fit); fit(); function send(m){ try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},m),"*");}catch(e){} } var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]")), maxK=els.reduce(function(m,e){return Math.max(m,Number(e.dataset.k)||0);},0), step=0; function apply(){ els.forEach(function(e){e.classList.toggle("on",(Number(e.dataset.k)||0)<=step);}); send({type:"state",step:step}); } function meta(){ send({type:"meta",steps:maxK+1,title:document.title}); } window.addEventListener("message",function(e){ var d=e.data; if(!d||d.source!=="mathslides-player") return; if(d.verb==="hello"){meta();apply();} else if(d.verb==="next"){if(step<maxK){step++;apply();}} else if(d.verb==="prev"){if(step>0){step--;apply();}} else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();} else if(d.verb==="reset"){step=0;apply();} }); meta(); apply(); })();
+</script>
+</body>
+</html>

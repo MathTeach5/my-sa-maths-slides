@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مثال ٤ والأسئلة ١٠ و ١١ — القوى والأسس</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px; --ds-text-display: 74px;
+    --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px; }
+    .ds-card { padding: 26px 30px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .num { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; direction: ltr; unicode-bidi: isolate; font-weight: 700; display: inline-block; }
+  .ds-pill { padding: 8px 24px; min-height: 52px; }
+  .ds-exercise__number { flex: 0 0 50px; height: 50px; font-size: 30px; }
+  .ds-equation { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; font-size: 48px; font-weight: 800; justify-content: center; }
+  /* ضبط حجم الأس ليكون ٣٠ بكسل فأكثر دائماً */
+  sup { font-size: 32px; line-height: 0; vertical-align: 0.45em; font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header" style="margin-bottom: 18px;">
+        <div class="ds-slide-header__section">
+          <span>مراجعة سريعة + اختبار سريع — المهارة ٣</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">مثال ٤ والأسئلة ١٠ – ١١</span>
+      </header>
+
+      <div class="ds-col ds-grow" style="gap: 22px;">
+        <h1 class="ds-title">القوى والأسس: كتابة القوة على صورة ضرب العامل في نفسه</h1>
+
+        <!-- مثال ٤ -->
+        <article class="ds-example">
+          <div class="ds-example__header">
+            <span class="ds-example__heading">مثال ٤ (مراجعة سريعة): اكتب <span class="num" style="font-size: 40px;">٧<sup>٤</sup></span> على صورة ضرب العامل في نفسه.</span>
+            <span class="ds-pill">ص ١١</span>
+          </div>
+          <div class="ds-example__body" style="padding: 20px 28px;">
+            <div class="ds-grid ds-grid--2" style="gap: 28px; align-items: center;">
+              <div class="ds-card ds-card--soft" style="padding: 18px 24px; text-align: center;">
+                <p class="ds-body"><strong>الأساس = <span class="num">٧</span></strong> (العامل المتكرر)</p>
+                <p class="ds-body"><strong>الأس = <span class="num">٤</span></strong> (عدد مرات الضرب)</p>
+              </div>
+              <div class="rv" data-k="1" style="text-align: center;">
+                <p class="ds-body">استعمل العدد سبعة عاملاً أربع مرات:</p>
+                <div class="ds-equation ds-equation__result" style="font-size: 50px; margin-top: 6px;">
+                  <span>٧<sup>٤</sup> = ٧ × ٧ × ٧ × ٧</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- اختبار سريع: ١٠ و ١١ -->
+        <div class="ds-col" style="gap: 14px;">
+          <h2 class="ds-heading">اختبار سريع: اكتب كلّ قوة على صورة ضرب العامل في نفسه: <span style="color: var(--ds-red); font-size: 30px;">(مهارة سابقة)</span></h2>
+
+          <div class="ds-grid ds-grid--2" style="gap: 26px;">
+            <!-- سؤال ١٠ -->
+            <article class="ds-exercise" style="padding: 22px 28px;">
+              <div class="ds-exercise__header">
+                <span class="ds-exercise__number">١٠</span>
+                <span class="ds-exercise__topic">الأساس ١٠، والأس ٥</span>
+              </div>
+              <div class="ds-equation" style="font-size: 56px;"><span>١٠<sup>٥</sup></span></div>
+              <div class="ds-solution rv" data-k="2">
+                <div class="ds-solution__label">الحل (استعمل العدد ١٠ عاملاً ٥ مرات):</div>
+                <div class="ds-equation ds-equation__result" style="font-size: 42px; margin-top: 6px;">
+                  <span>١٠<sup>٥</sup> = ١٠ × ١٠ × ١٠ × ١٠ × ١٠</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- سؤال ١١ -->
+            <article class="ds-exercise" style="padding: 22px 28px;">
+              <div class="ds-exercise__header">
+                <span class="ds-exercise__number">١١</span>
+                <span class="ds-exercise__topic">الأساس ٦، والأس ٣</span>
+              </div>
+              <div class="ds-equation" style="font-size: 56px;"><span>٦<sup>٣</sup></span></div>
+              <div class="ds-solution rv" data-k="3">
+                <div class="ds-solution__label">الحل (استعمل العدد ٦ عاملاً ٣ مرات):</div>
+                <div class="ds-equation ds-equation__result" style="font-size: 46px; margin-top: 6px;">
+                  <span>٦<sup>٣</sup> = ٦ × ٦ × ٦</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل ١: الأعداد النسبية — التهيئة</span>
+        <span class="ds-slide-footer__page ds-number">٧</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

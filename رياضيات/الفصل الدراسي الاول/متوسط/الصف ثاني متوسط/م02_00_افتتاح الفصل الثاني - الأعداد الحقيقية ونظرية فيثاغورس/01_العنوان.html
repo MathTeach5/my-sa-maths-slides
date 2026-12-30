@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل ٢: الأعداد الحقيقية ونظرية فيثاغورس — العنوان</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 56px; --ds-text-display: 76px;
+    --ds-slide-gutter-x: 96px; --ds-slide-gutter-y: 68px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 96px; --ds-slide-gutter-y: 68px; }
+    .ds-card { padding: 30px 34px; }
+    .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--2, .ds-grid--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ds-grid--sidebar { grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); }
+    .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .slide__content--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .chapter-badge {
+    display: inline-flex; align-items: center; gap: 16px;
+    padding: 12px 28px; border-radius: 999px;
+    background: linear-gradient(135deg, #B52626, #D94D4D);
+    color: #fff; font-size: 34px; font-weight: 900;
+    width: fit-content; box-shadow: 0 8px 20px rgba(181, 38, 38, .25);
+  }
+  .ds-pill { font-size: 30px; min-height: 52px; padding: 8px 24px; }
+  .ds-slide-footer { font-size: 30px; padding-top: 16px; }
+  .ds-image-placeholder { font-size: 30px; min-height: 540px; }
+  .ds-image-placeholder::before { width: 72px; height: 72px; font-size: 42px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>الصف الثاني المتوسط — كتاب الطالب</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">صفحة ٦٠</span>
+      </header>
+
+      <div class="ds-grid ds-grid--visual ds-grow ds-gap-6" style="align-items:center;">
+        <div class="ds-col ds-gap-4">
+          <div class="chapter-badge">الفصل ٢</div>
+          <h1 class="ds-title ds-title--display" style="color:var(--ds-blue-dark);">الأعداد الحقيقية ونظرية فيثاغورس</h1>
+          <p class="ds-subtitle">تهيئة وافتتاح الفصل الثاني</p>
+
+          <div class="rv" data-k="1">
+            <div class="ds-callout">
+              <div style="font-weight:900; color:var(--ds-teal-dark); margin-bottom:8px; font-size:32px;">الفكرة العامة</div>
+              <div style="font-size:32px;">أُطبّق نظرية فيثاغورس لإيجاد الأبعاد في المستوى الإحداثي وحل المسائل.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-col ds-h-full" style="justify-content:center;">
+          <div class="ds-image-placeholder ds-image-placeholder--wide">
+            صورة افتتاح الفصل: بناية وقف الملك عبد العزيز في مكة المكرمة (ص ٦٠)
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل ٢: الأعداد الحقيقية ونظرية فيثاغورس</span>
+        <span class="ds-slide-footer__page">٦٠</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta();
+  apply();
+})();
+</script>
+</body>
+</html>

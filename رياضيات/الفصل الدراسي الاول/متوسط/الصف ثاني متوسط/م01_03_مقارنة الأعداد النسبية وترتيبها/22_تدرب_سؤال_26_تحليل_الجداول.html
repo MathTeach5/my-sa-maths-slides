@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تدرب — سؤال ٢٦ (تحليل الجداول)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 46px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-table th, .ds-table td { font-size: 32px; padding: 14px 18px; }
+  tr.best td { background: var(--ds-green-soft) !important; font-weight: 900; color: var(--ds-green-dark); }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:50px 74px;">
+      <header class="ds-slide-header" style="margin-bottom:18px;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill ds-pill--red" style="font-size:32px;padding:10px 28px;">تدرب — سؤال ٢٦</span>
+          <h1 class="ds-title" style="font-size:44px;">تحليل الجداول: إنجازات الفرق الرياضية</h1>
+        </div>
+        <span class="ds-pill ds-pill--blue" style="font-size:30px;padding:10px 26px;">ص ٢١</span>
+      </header>
+      <div class="ds-callout" style="font-size:31px;margin-bottom:20px;">
+        يبيّن الجدول سجلاً بإنجازات خمس فرق رياضية. أيّ هذه الفرق أفضل إنجازاً؟ (إرشاد: اقسم عدد مرات الفوز على عدد المباريات التي لُعبت).
+      </div>
+      <div class="ds-grid" style="grid-template-columns:1.35fr 0.65fr;gap:30px;align-items:start;flex:1;">
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead><tr><th>الفريق</th><th>مرات الفوز</th><th>المباريات</th><th>نسبة الفوز (عشري)</th></tr></thead>
+            <tbody>
+              <tr><td>أ</td><td>١٣</td><td>٢٠</td><td class="rv" data-k="1">٠٫٦٥٠</td></tr>
+              <tr><td>ب</td><td>١٤</td><td>٢٠</td><td class="rv" data-k="2">٠٫٧٠٠</td></tr>
+              <tr><td>جـ</td><td>١٦</td><td>٢١</td><td class="rv" data-k="3">≈ ٠٫٧٦٢</td></tr>
+              <tr class="best"><td>د</td><td>١٥</td><td>١٨</td><td class="rv" data-k="4">≈ ٠٫٨٣٣ ★</td></tr>
+              <tr><td>هـ</td><td>١٢</td><td>١٧</td><td class="rv" data-k="5">≈ ٠٫٧٠٦</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-col" style="gap:20px;">
+          <div class="ds-image-placeholder" style="min-height:220px;font-size:30px;">
+            صورة لاعب كرة قدم
+          </div>
+          <div class="rv ds-rule" data-k="6" style="font-size:34px;font-weight:900;text-align:center;">
+            أفضل الفرق إنجازاً:<br><span style="color:var(--ds-green-dark);font-size:40px;">الفريق (د)</span>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>تدرب — سؤال ٢٦</span>
+        <span class="ds-slide-footer__page">٢٢</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

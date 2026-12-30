@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار سريع — الأسئلة ١ إلى ٤</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 31px;
+    --ds-text-lg: 36px; --ds-text-xl: 46px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill { font-size: 30px; padding: 8px 22px; }
+  .mx{display:inline-flex;direction:rtl;align-items:center;white-space:nowrap;gap:2px}
+  .mx-num{direction:ltr;unicode-bidi:isolate}
+  .mx-frac{display:inline-flex;flex-direction:column;align-items:center}
+  .mx-frac>span:last-child{align-self:stretch;text-align:center;border-top:4px solid currentColor}
+  .mx-rep{text-decoration:overline;text-decoration-thickness:4px}
+  .mx sup{align-self:flex-start;font-size:max(30px,.65em);line-height:1}
+  .q-card { padding: 14px 20px; border-radius: 16px; background: #fff; border: 2px solid #D8E1E8; display: flex; flex-direction: column; gap: 6px; }
+  .q-head { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 31px; }
+  .q-num { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--ds-red); color: #fff; font-size: 30px; flex-shrink: 0; }
+  svg text { font-family: "Cairo", sans-serif; font-size: 30px; font-weight: 800; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding: 60px 88px;">
+      <header class="ds-slide-header" style="margin-bottom: 22px;">
+        <div class="ds-slide-header__section">
+          <span>اختبار سريع — مهارة سابقة</span>
+        </div>
+        <span class="ds-pill ds-pill--red">الأسئلة ١ – ٤ (ص ٦١)</span>
+      </header>
+
+      <div class="ds-grid ds-grid--visual ds-grow" style="grid-template-columns: 1.12fr 0.88fr; gap: 36px; align-items: start;">
+        <div class="ds-col ds-gap-2">
+          <h2 class="ds-heading" style="font-size: 36px;">عيّن كل نقطة مما يأتي في المستوى الإحداثي:</h2>
+
+          <div class="q-card">
+            <div class="q-head">
+              <span class="q-num">١</span>
+              <span>أ (<span class="mx"><span>−</span><span class="mx-num">١</span></span> ، <span class="mx-num">٣</span>)</span>
+            </div>
+            <div class="rv" data-k="1">
+              <span class="ds-teal" style="font-weight: 700;">ابدأ من الأصل: وحدة واحدة يساراً، ثم ٣ وحدات لأعلى.</span>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head">
+              <span class="q-num">٢</span>
+              <span>ب (<span class="mx-num">٢</span> ، <span class="mx"><span>−</span><span class="mx-num">٤</span></span>)</span>
+            </div>
+            <div class="rv" data-k="2">
+              <span class="ds-teal" style="font-weight: 700;">ابدأ من الأصل: وحدتان يميناً، ثم ٤ وحدات لأسفل.</span>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head">
+              <span class="q-num">٣</span>
+              <span>جـ (<span class="mx"><span>−</span><span class="mx-num">٢</span></span> ، <span class="mx"><span>−</span><span class="mx-num">٣</span></span>)</span>
+            </div>
+            <div class="rv" data-k="3">
+              <span class="ds-teal" style="font-weight: 700;">ابدأ من الأصل: وحدتان يساراً، ثم ٣ وحدات لأسفل.</span>
+            </div>
+          </div>
+
+          <div class="q-card">
+            <div class="q-head">
+              <span class="q-num">٤</span>
+              <span>د (<span class="mx"><span>−</span><span class="mx-num">٤</span></span> ، <span class="mx-num">٠</span>)</span>
+            </div>
+            <div class="rv" data-k="4">
+              <span class="ds-teal" style="font-weight: 700;">ابدأ من الأصل: ٤ وحدات يساراً على محور س (لا حركة رأسية).</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-visual-panel" style="padding: 16px; min-height: 670px;">
+          <svg viewBox="0 0 640 640" width="640" height="640" aria-label="المستوى الإحداثي للأسئلة ١ إلى ٤">
+            <g stroke="#D8E1E8" stroke-width="2">
+              <line x1="64" y1="64" x2="64" y2="576"/><line x1="128" y1="64" x2="128" y2="576"/>
+              <line x1="192" y1="64" x2="192" y2="576"/><line x1="256" y1="64" x2="256" y2="576"/>
+              <line x1="384" y1="64" x2="384" y2="576"/><line x1="448" y1="64" x2="448" y2="576"/>
+              <line x1="512" y1="64" x2="512" y2="576"/><line x1="576" y1="64" x2="576" y2="576"/>
+              <line x1="64" y1="64" x2="576" y2="64"/><line x1="64" y1="128" x2="576" y2="128"/>
+              <line x1="64" y1="192" x2="576" y2="192"/><line x1="64" y1="256" x2="576" y2="256"/>
+              <line x1="64" y1="384" x2="576" y2="384"/><line x1="64" y1="448" x2="576" y2="448"/>
+              <line x1="64" y1="512" x2="576" y2="512"/><line x1="64" y1="576" x2="576" y2="576"/>
+            </g>
+            <line x1="34" y1="320" x2="606" y2="320" stroke="#173F70" stroke-width="4"/>
+            <line x1="320" y1="34" x2="320" y2="606" stroke="#173F70" stroke-width="4"/>
+            <polygon points="612,320 596,310 596,330" fill="#173F70"/>
+            <polygon points="28,320 44,310 44,330" fill="#173F70"/>
+            <polygon points="320,28 310,44 330,44" fill="#173F70"/>
+            <polygon points="320,612 310,596 330,596" fill="#173F70"/>
+            <text x="622" y="330" fill="#173F70" text-anchor="middle">س</text>
+            <text x="346" y="38" fill="#173F70" text-anchor="middle">ص</text>
+            <text x="448" y="354" fill="#405266" text-anchor="middle">٢</text>
+            <text x="576" y="354" fill="#405266" text-anchor="middle">٤</text>
+            <text x="192" y="354" fill="#405266" text-anchor="middle">٢−</text>
+            <text x="64" y="354" fill="#405266" text-anchor="middle">٤−</text>
+            <text x="304" y="202" fill="#405266" text-anchor="end">٢</text>
+            <text x="304" y="74" fill="#405266" text-anchor="end">٤</text>
+            <text x="304" y="458" fill="#405266" text-anchor="end">٢−</text>
+            <text x="304" y="586" fill="#405266" text-anchor="end">٤−</text>
+            <!-- أ (-1, 3) -->
+            <g class="rv" data-k="1">
+              <circle cx="256" cy="128" r="11" fill="#D94D4D" stroke="#fff" stroke-width="3"/>
+              <text x="234" y="136" fill="#D94D4D" text-anchor="end">أ</text>
+            </g>
+            <!-- ب (2, -4) -->
+            <g class="rv" data-k="2">
+              <circle cx="448" cy="576" r="11" fill="#159A98" stroke="#fff" stroke-width="3"/>
+              <text x="472" y="584" fill="#087B7D" text-anchor="start">ب</text>
+            </g>
+            <!-- جـ (-2, -3) -->
+            <g class="rv" data-k="3">
+              <circle cx="192" cy="512" r="11" fill="#245A91" stroke="#fff" stroke-width="3"/>
+              <text x="168" y="522" fill="#245A91" text-anchor="end">جـ</text>
+            </g>
+            <!-- د (-4, 0) -->
+            <g class="rv" data-k="4">
+              <circle cx="64" cy="320" r="11" fill="#75A92D" stroke="#fff" stroke-width="3"/>
+              <text x="64" y="294" fill="#4F7F20" text-anchor="middle">د</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer" style="padding-top: 12px;">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل الثاني: التهيئة (ص ٦١)</span>
+        <span class="ds-slide-footer__page ds-number">٣</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

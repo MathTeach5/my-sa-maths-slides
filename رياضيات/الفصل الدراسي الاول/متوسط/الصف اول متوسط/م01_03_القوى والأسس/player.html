@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الاختبار — القوى والأسس</title>
+<!--
+  نسخة اختبار من مشغّل الشرائح (وفق AGENT/protocols/slide-protocol.md v3).
+  تعرض شرائح هذا الدرس فقط، دون أي محتوى آخر. تُفتح الشرائح في iframe
+  نفس الأصل ويتم التحكم عبر postMessage (hello/next/prev/goto/reset).
+-->
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink);
+         font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif;
+         display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+            padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d; }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select { background:#22374e; color:var(--ink); border:1px solid #2f4a68;
+       border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox { position:relative; width:min(100%, calc((100vh - 130px) * 16 / 9));
+               aspect-ratio:16/9; background:#fff; border-radius:12px;
+               box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  footer { display:flex; align-items:center; gap:14px; padding:8px 18px;
+            background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC; }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الاختبار — درس ١-٢: القوى والأسس</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">▸ السابق</button>
+  <button id="nextBtn" class="primary">التالي ◂</button>
+</header>
+<div id="stage"><div id="frameBox"><iframe id="frame" title="slide"></iframe></div></div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">التنقل: <span>مسافة</span><span>→</span><span>←</span><span>Home</span><span>End</span></span>
+</footer>
+<script>
+(function () {
+  "use strict";
+  /* قائمة شرائح هذا الدرس فقط (تُقرأ من index.json عند التقديم عبر HTTP،
+     وتُستعمل القائمة المضمّنة أدناه عند الفتح مباشرة من الملف). */
+  var EMBEDDED = ["01_العنوان.html", "02_فكرة_الدرس_والمفردات.html", "03_تهيئة_الرسائل.html", "04_تهيئة_جدول_الرسائل.html", "05_العوامل_والأساس_والأس.html", "06_قراءة_القوى.html", "07_الصيغتان.html", "08_تمثيل_بصري_للقوى.html", "09_مثال1_ا_كتابة_القوة_ضرب.html", "10_مثال1_ب_وتحقق.html", "11_تمثيل_٣٣_بصريا.html", "12_مثال2_ا_٢٥.html", "13_مثال2_ب_وتحقق.html", "14_تمثيل_٤٣_بصريا.html", "15_مثال3_الصيغة_الأسية.html", "16_مثال3_تحقق.html", "17_تأكد_1.html", "18_تأكد_2.html", "19_تأكد_3_طلاب.html", "20_تأكد_4.html", "21_تدرب_11.html", "22_تدرب_12.html", "23_تدرب_13_موصلات.html", "24_تدرب_14_بناء.html", "25_تدرب_15.html", "26_تدرب_16.html", "27_تدرب_17_أعداد.html", "28_تدرب_18_تقنية.html", "29_تدرب_19_رتب.html", "30_تدرب_20_رتب.html", "31_تدرب_21_رتب.html", "32_مسألة_مفتوحة_٣٢.html", "33_تحدٍّ_٣٣.html", "34_اكتشف_المختلف_٣٤.html", "35_نمط_القوى_٢٥.html", "36_تدرب_على_اختبار_٢٦.html", "37_مسايفات_٢٧.html", "38_حلوي_٢٨.html", "39_استعداد_للدرس_اللاحق.html", "40_ملخص_الدرس.html"];
+  var SLIDES = EMBEDDED;
+  var idx = 0, steps = 1, step = 0;
+
+  var frame = document.getElementById("frame");
+  var counterEl = document.getElementById("counter");
+  var barEl = document.getElementById("bar");
+  var jumpEl = document.getElementById("jump");
+  var nextBtn = document.getElementById("nextBtn");
+  var prevBtn = document.getElementById("prevBtn");
+
+  function post(verb, extra) {
+    var msg = Object.assign({ source: "mathslides-player", verb: verb }, extra || {});
+    frame.contentWindow.postMessage(msg, "*");
+  }
+  function load() {
+    frame.src = SLIDES[idx];
+    steps = 1; step = 0;
+  }
+  function update() {
+    counterEl.textContent = "شريحة " + (idx + 1) + " من " + SLIDES.length +
+      " — خطوة " + (step + 1) + " من " + steps;
+    var p = ((idx + (steps > 1 ? step / (steps - 1) : 0)) / SLIDES.length) * 100;
+    barEl.style.width = p + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step === steps - 1);
+  }
+  function next() {
+    if (step < steps - 1) post("next");
+    else if (idx < SLIDES.length - 1) { idx++; load(); }
+  }
+  function prev() {
+    if (step > 0) post("prev");
+    else if (idx > 0) { idx--; load(); }
+  }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") { steps = Math.max(1, d.steps | 0); if (step >= steps) step = steps - 1; update(); }
+    else if (d.type === "state") { step = d.step | 0; update(); }
+  });
+
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value; load(); });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+
+  /* عند التقديم عبر خادم: اجلب قائمة الشرائح من فهرس الدرس */
+  fetch("../index.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var item = j && j.chapters && j.chapters.reduce(function (acc, ch) {
+        return acc.concat(ch.items || []);
+      }, []).filter(function (it) { return it.folder === "م01_03_القوى والأسس"; })[0];
+      if (item && item.slides && item.slides.length) {
+        SLIDES = item.slides; buildJump(); load();
+      }
+    })
+    .catch(function () { /* فتح مباشر من الملف — القائمة المضمّنة كافية */ });
+
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+
+  buildJump();
+  load();
+  update();
+})();
+</script>
+</body>
+</html>

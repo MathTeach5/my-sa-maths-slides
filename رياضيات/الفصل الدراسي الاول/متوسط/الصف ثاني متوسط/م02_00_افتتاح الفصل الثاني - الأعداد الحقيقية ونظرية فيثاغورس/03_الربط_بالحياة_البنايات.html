@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الربط بالحياة — البنايات</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 52px; --ds-text-display: 74px;
+    --ds-slide-gutter-x: 96px; --ds-slide-gutter-y: 64px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 96px; --ds-slide-gutter-y: 64px; }
+    .ds-card { padding: 28px 32px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill { font-size: 30px; min-height: 50px; padding: 6px 24px; }
+  .ds-slide-footer { font-size: 30px; padding-top: 14px; }
+  .ds-image-placeholder { font-size: 30px; min-height: 560px; }
+  .ds-image-placeholder::before { width: 72px; height: 72px; font-size: 42px; }
+  .mx { display: inline-flex; direction: rtl; align-items: center; white-space: nowrap; font-weight: 800; }
+  .mx-num { direction: ltr; unicode-bidi: isolate; }
+  .mx sup { align-self: flex-start; font-size: max(30px, .65em); line-height: 1; }
+  .mx-sqrt { display: inline-flex; align-items: stretch; direction: ltr; margin-inline: 4px; }
+  .mx-sqrt__rad { font-size: 1.15em; line-height: 1; padding-inline-end: 2px; font-weight: 900; }
+  .mx-sqrt__body { border-top: 4px solid currentColor; padding: 2px 6px 0; line-height: 1.15; }
+  .formula-box {
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    padding: 20px 28px; border-radius: 18px;
+    background: var(--ds-blue-soft); border: 2px solid #C2DAEF;
+    font-size: 40px; color: var(--ds-blue-dark);
+  }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header" style="margin-bottom:24px;">
+        <div class="ds-slide-header__section">
+          <span>الفصل ٢: الأعداد الحقيقية ونظرية فيثاغورس</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">الربط بالحياة</span>
+      </header>
+
+      <div class="ds-grid ds-grid--visual ds-grow ds-gap-6" style="align-items:center;">
+        <div class="ds-col ds-gap-4">
+          <h1 class="ds-title">البنايات: وقف الملك عبد العزيز</h1>
+
+          <div class="ds-card">
+            <p class="ds-body" style="font-size:32px;">
+              يبلغ ارتفاع بناية وقف الملك عبد العزيز في مكة المكرمة حوالي <strong class="ds-primary">٦٠١ متر</strong> عن سطح الأرض.
+            </p>
+          </div>
+
+          <div class="rv" data-k="1">
+            <div class="ds-card ds-card--cream">
+              <p class="ds-body" style="font-size:32px; margin-bottom:14px;">
+                ويمكن أن يكون مدى الرؤية الأفقية أعلى البناية تقريباً:
+              </p>
+              <div class="formula-box">
+                <span class="mx">
+                  <span class="mx-num">٣٫٥٧</span>
+                  <span class="mx-sqrt"><span class="mx-sqrt__rad">√</span><span class="mx-sqrt__body mx-num">٦٠١</span></span>
+                </span>
+                <span>كيلومتر</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rv" data-k="2">
+            <div class="ds-rule">
+              <span class="ds-rule__label" style="font-size:30px;">تقدير القيمة</span>
+              <p class="ds-body" style="font-size:30px;">
+                بما أن
+                <span class="mx"><span class="mx-num">٢٤</span><sup class="mx-num">٢</sup></span> = <span class="mx-num">٥٧٦</span>
+                و
+                <span class="mx"><span class="mx-num">٢٥</span><sup class="mx-num">٢</sup></span> = <span class="mx-num">٦٢٥</span>،
+                فإن
+                <span class="mx"><span class="mx-sqrt"><span class="mx-sqrt__rad">√</span><span class="mx-sqrt__body mx-num">٦٠١</span></span></span> ≈ <span class="mx-num">٢٤٫٥</span>،
+                ويكون مدى الرؤية ≈ <span class="mx-num">٨٧٫٥</span> كم تقريباً.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-col">
+          <div class="ds-image-placeholder ds-image-placeholder--wide">
+            صورة بناية وقف الملك عبد العزيز في مكة المكرمة (ص ٦٠)
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الربط بالحياة: البنايات</span>
+        <span class="ds-slide-footer__page">٦٠</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta();
+  apply();
+})();
+</script>
+</body>
+</html>

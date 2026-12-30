@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>١٠ — اختبار سريع: سؤال ١٠ درجة الحرارة</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="slide-kit.css" />
+  <script defer src="slide-kit.js"></script>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__side-band"></div>
+    <div class="slide__content">
+      
+      <header class="ds-slide-header"><h1 class="ds-title">السؤال ١٠ — درجة الحرارة (مهارة سابقة)</h1><span class="ds-pill ds-pill--teal">٢٥° س</span></header>
+      <div class="ds-exercise">
+        <div class="ds-exercise__header">
+          <span class="ds-exercise__number">١٠</span>
+          <span class="ds-exercise__topic">درجة الحرارة</span>
+        </div>
+        <p class="ds-body">بلغت درجة الحرارة في السّاعة الثّامنة صباحاً <strong>١٦° س</strong>، ثمّ ارتفعت <strong>٩ درجات</strong> بعد الظّهر. كم أصبحت درجة الحرارة بعد الظّهر؟</p>
+      </div>
+      <div class="ds-grid ds-grid--visual ds-grow" style="align-items:center;">
+        <div class="calc-wrapper" data-step="1">
+          <div class="ds-card__title">الجمع العمودي للخانات:</div>
+          <div class="digit-grid" style="grid-template-columns: repeat(3, 60px);">
+            <div></div><div class="digit-cell carry">١</div><div></div>
+            <div></div><div class="digit-cell">١</div><div class="digit-cell">٦</div>
+            <div class="digit-cell op">+</div><div></div><div class="digit-cell">٩</div>
+            <div class="digit-line"></div>
+            <div></div><div class="digit-cell hl-green">٢</div><div class="digit-cell hl-green">٥</div>
+          </div>
+        </div>
+        <div class="ds-col" data-step="2">
+          <div class="ds-visual-panel" style="min-height:210px;">
+            <div class="ds-card__title">خطّ الأعداد (البداية من اليمين والزيادة لليسار):</div>
+            <svg width="820" height="150" viewBox="0 0 820 150">
+              <!-- البداية ١٦ على اليمين (x=660) والنهاية ٢٥ على اليسار (x=160) -->
+              <line x1="80" y1="95" x2="740" y2="95" stroke="#173F70" stroke-width="5"/>
+              <polygon points="80,95 102,84 102,106" fill="#173F70"/>
+              <line x1="660" y1="78" x2="660" y2="112" stroke="#173F70" stroke-width="4"/>
+              <circle cx="660" cy="95" r="10" fill="#245A91"/>
+              <text x="660" y="142" text-anchor="middle" font-size="30" font-weight="800" fill="#172536">١٦° س</text>
+
+              <path d="M 660 80 Q 410 5 160 80" fill="none" stroke="#159A98" stroke-width="5" stroke-dasharray="10 6"/>
+              <polygon points="160,80 183,70 176,92" fill="#159A98"/>
+              <text x="410" y="34" text-anchor="middle" font-size="32" font-weight="900" fill="#087B7D">+ ٩ درجات</text>
+
+              <line x1="160" y1="78" x2="160" y2="112" stroke="#4F7F20" stroke-width="4"/>
+              <circle cx="160" cy="95" r="11" fill="#75A92D"/>
+              <text x="160" y="142" text-anchor="middle" font-size="30" font-weight="900" fill="#4F7F20">٢٥° س</text>
+            </svg>
+          </div>
+          <div class="math-box green" data-step="3">درجة الحرارة بعد الظّهر = ١٦ + ٩ = ٢٥° س ✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

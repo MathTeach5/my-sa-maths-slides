@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>١-٤ قسمة الأعداد النسبية</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 52px; --ds-text-display: 78px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 60px 84px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill, .ds-slide-header__section, .ds-slide-footer { font-size: 30px !important; }
+  .ds-pill { min-height: 50px; padding: 8px 28px; }
+  .ds-image-placeholder { min-height: 220px; font-size: 30px !important; padding: 20px; }
+  .ds-image-placeholder::before { font-size: 38px; width: 64px; height: 64px; margin-bottom: 8px; }
+  .hero-badge { display: inline-flex; align-items: center; justify-content: center; background: var(--ds-red); color: #fff; font-size: 56px; font-weight: 900; padding: 14px 48px; border-radius: 999px; box-shadow: 0 12px 28px rgba(217,77,77,.28); }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__side-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+      <div class="ds-row ds-row--between" style="margin-bottom:24px;">
+        <span class="ds-pill ds-pill--blue">الفصل الأول: الجبر — الأعداد النسبية</span>
+        <div class="ds-image-placeholder" style="width:240px;min-height:140px;padding:12px;">رمز QR<br>رابط الدرس الرقمي</div>
+      </div>
+      <div class="ds-grow ds-grid ds-grid--sidebar" style="align-items:center;gap:48px;">
+        <div class="ds-col" style="gap:28px;align-items:flex-start;">
+          <span class="hero-badge">١ - ٤</span>
+          <h1 class="ds-title ds-title--display" style="color:var(--ds-blue-dark);">قسمة الأعداد النسبية</h1>
+          <p class="ds-subtitle" style="font-size:36px;">الصف الثاني المتوسط — الفصل الدراسي الأول</p>
+        </div>
+        <div class="rv" data-k="1">
+          <div class="ds-card ds-card--green" style="border-width:3px;padding:40px;">
+            <h3 class="ds-card__title" style="color:var(--ds-green-dark);font-size:38px;">فكرة الدرس</h3>
+            <p class="ds-body" style="font-size:34px;font-weight:700;margin-bottom:28px;">أقسم أعداداً نسبية.</p>
+            <h3 class="ds-card__title" style="color:var(--ds-green-dark);font-size:38px;">المفردات</h3>
+            <ul class="ds-bullet-list" style="font-size:32px;font-weight:700;">
+              <li>النظير الضربي</li>
+              <li>مقلوب العدد</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span class="ds-slide-footer__page">ص ٢٩</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){"use strict";var STEP_MS=200,W=1920,H=1080;var slideEl=document.querySelector(".slide");function fit(){var s=Math.min(window.innerWidth/W,window.innerHeight/H);slideEl.style.transform="scale("+s+")";}window.addEventListener("resize",fit);fit();function send(msg){try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},msg),"*");}catch(e){}}var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]"));var maxK=els.reduce(function(m,el){return Math.max(m,Number(el.dataset.k)||0);},0);var step=0;function apply(){els.forEach(function(el){el.classList.toggle("on",(Number(el.dataset.k)||0)<=step);});send({type:"state",step:step});}function meta(){send({type:"meta",steps:maxK+1,title:document.title});}window.addEventListener("message",function(e){var d=e.data;if(!d||d.source!=="mathslides-player")return;if(d.verb==="hello"){meta();apply();}else if(d.verb==="next"){if(step<maxK){step++;apply();}}else if(d.verb==="prev"){if(step>0){step--;apply();}}else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();}else if(d.verb==="reset"){step=0;apply();}});var last=0;function activity(){var n=Date.now();if(n-last<STEP_MS)return;last=n;send({type:"activity"});}["mousemove","pointerdown","keydown","wheel","touchstart"].forEach(function(ev){window.addEventListener(ev,activity,{passive:true});});meta();apply();})();
+</script>
+</body>
+</html>

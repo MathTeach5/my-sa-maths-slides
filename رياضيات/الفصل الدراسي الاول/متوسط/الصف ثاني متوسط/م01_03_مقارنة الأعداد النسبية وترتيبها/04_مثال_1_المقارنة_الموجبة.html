@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مثال ١ — المقارنة بين الأعداد النسبية الموجبة</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-grid; grid-template-rows: auto 4px auto; align-items: center; text-align: center; line-height: 1.08; min-width: 1.4em; vertical-align: middle; font-weight: 900; }
+  .frac > span:nth-child(2) { height: 4px; background: currentColor; margin: 4px 0; }
+  .circle-op { display: inline-grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; border: 4px solid var(--ds-blue); background: #fff; font-size: 44px; font-weight: 900; color: var(--ds-red); }
+  .bar-row { display: flex; align-items: center; gap: 20px; width: 100%; }
+  .bar-label { width: 110px; text-align: center; font-size: 36px; font-weight: 900; }
+  .bar-wrap { flex: 1; display: grid; grid-template-columns: repeat(8, 1fr); border: 4px solid var(--ds-blue-dark); border-radius: 12px; overflow: hidden; height: 84px; }
+  .cell { border-inline-start: 2px solid var(--ds-blue-dark); background: #EAF2FA; }
+  .cell:first-child { border-inline-start: none; }
+  .cell.f1 { background: #56B9B2; }
+  .cell.f2 { background: #E6B84A; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--cream">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:56px 80px;">
+      <header class="ds-slide-header" style="margin-bottom:24px;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill" style="font-size:32px;padding:10px 28px;">مثال ١</span>
+          <h1 class="ds-title" style="font-size:46px;color:#6D571B;">المقارنة بين الأعداد النسبية الموجبة</h1>
+        </div>
+        <span class="ds-pill ds-pill--blue" style="font-size:30px;padding:10px 26px;">ص ١٨</span>
+      </header>
+      <div class="ds-example" style="flex:1;display:flex;flex-direction:column;">
+        <div class="ds-example__body" style="gap:28px;flex:1;">
+          <div class="ds-row ds-row--center" style="gap:26px;font-size:40px;font-weight:800;">
+            <span>ضع إشارة &gt; أو &lt; أو = لتصبح الجملة الآتية صحيحة:</span>
+            <span class="frac"><span>٥</span><span></span><span>٨</span></span>
+            <span class="circle-op">؟</span>
+            <span class="frac"><span>٣</span><span></span><span>٤</span></span>
+          </div>
+          <div class="rv ds-callout" data-k="1" style="font-size:34px;text-align:center;">
+            الخطوة ١: أعد كتابة الكسرين باستعمال المضاعف المشترك الأصغر لمقاميهما. <strong>م.م.أ للعددين ٨ و ٤ هو ٨</strong>.
+          </div>
+          <div class="rv ds-grid ds-grid--2" data-k="2" style="gap:30px;">
+            <div class="ds-card ds-center" style="font-size:42px;font-weight:900;padding:24px;">
+              <span class="frac"><span>٥</span><span></span><span>٨</span></span>
+              <span> = </span>
+              <span class="frac"><span>٥ × ١</span><span></span><span>٨ × ١</span></span>
+              <span> = </span>
+              <span class="frac" style="color:var(--ds-teal-dark);"><span>٥</span><span></span><span>٨</span></span>
+            </div>
+            <div class="ds-card ds-center" style="font-size:42px;font-weight:900;padding:24px;">
+              <span class="frac"><span>٣</span><span></span><span>٤</span></span>
+              <span> = </span>
+              <span class="frac"><span>٣ × ٢</span><span></span><span>٤ × ٢</span></span>
+              <span> = </span>
+              <span class="frac" style="color:#9A6A0B;"><span>٦</span><span></span><span>٨</span></span>
+            </div>
+          </div>
+          <div class="rv ds-col" data-k="3" style="gap:18px;background:#fff;padding:26px 32px;border-radius:20px;border:2px solid var(--ds-line);">
+            <div class="bar-row">
+              <div class="bar-label" style="color:var(--ds-teal-dark);">٥ / ٨</div>
+              <div class="bar-wrap"><div class="cell f1"></div><div class="cell f1"></div><div class="cell f1"></div><div class="cell f1"></div><div class="cell f1"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label" style="color:#9A6A0B;">٦ / ٨</div>
+              <div class="bar-wrap"><div class="cell f2"></div><div class="cell f2"></div><div class="cell f2"></div><div class="cell f2"></div><div class="cell f2"></div><div class="cell f2"></div><div class="cell"></div><div class="cell"></div></div>
+            </div>
+          </div>
+          <div class="rv ds-rule ds-row ds-row--center" data-k="4" style="gap:28px;font-size:42px;font-weight:900;">
+            <span>بما أن</span>
+            <span class="frac"><span>٥</span><span></span><span>٨</span></span>
+            <span style="color:var(--ds-red);">&lt;</span>
+            <span class="frac"><span>٦</span><span></span><span>٨</span></span>
+            <span>، فإن</span>
+            <span class="frac"><span>٥</span><span></span><span>٨</span></span>
+            <span class="circle-op">&lt;</span>
+            <span class="frac"><span>٣</span><span></span><span>٤</span></span>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>مثال ١</span>
+        <span class="ds-slide-footer__page">٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

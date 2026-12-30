@@ -1,0 +1,69 @@
+/* قواعد مكملة لـ design-system.css: تحجيم 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 32px;
+  --ds-text-lg: 38px;
+  --ds-text-xl: 44px;
+  --ds-text-display: 62px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 42px 66px !important; gap: 18px; }
+.ds-slide-header { margin-bottom: 4px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 22px !important; min-height: 48px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note,
+.ds-definition, .ds-definition__term, .ds-example__heading, .ds-exercise__topic,
+.ds-exercise__number, .ds-image-placeholder, p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 44px !important; }
+.ds-title--display { font-size: 62px !important; }
+.ds-heading { font-size: 38px !important; }
+.ds-card { padding: 18px 24px !important; }
+.ds-exercise { padding: 18px 24px !important; }
+.ds-example__header { padding: 12px 24px !important; }
+.ds-example__body { padding: 18px 24px !important; gap: 14px !important; }
+.ds-table th, .ds-table td { padding: 8px 12px !important; font-size: 30px !important; }
+.row-ok td { background: var(--ds-green-soft) !important; color: var(--ds-green-dark) !important; font-weight: 800; }
+.cell-hl { background: var(--ds-gold-soft) !important; color: #172536 !important; font-weight: 900; border: 3px solid var(--ds-gold) !important; }
+.cell-hl-red { background: var(--ds-red-soft) !important; color: var(--ds-red) !important; font-weight: 900; border: 3px solid var(--ds-red) !important; }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 12px 22px; font-size: 34px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.math-box.right { text-align: right; }
+.math-box.green { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+.math-box.teal { background: var(--ds-teal-soft); border-color: var(--ds-teal); color: var(--ds-teal-dark); }
+.math-box.red { background: var(--ds-red-soft); border-color: var(--ds-red); color: var(--ds-red); }
+
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
+.sign-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 50px; padding: 0 14px; border-radius: 12px; background: var(--ds-gold-soft); border: 3px solid var(--ds-gold); color: var(--ds-ink); font-size: 34px !important; font-weight: 900; margin-inline: 6px; }
+.sign-badge.ok { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }

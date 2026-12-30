@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المطويّات: منظّم أفكار — الفصل الأول</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 50px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 80px; --ds-slide-gutter-y: 48px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: 48px 80px; }
+    .ds-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .slide__content { padding: 48px 80px; }
+  .ds-slide-header { margin-bottom: 16px; }
+  .ds-slide-header__section, .ds-pill, .ds-eyebrow, .ds-small, .ds-slide-footer { font-size: 30px; }
+  .ds-body { font-size: 30px; line-height: 1.42; }
+  sup { font-size: 30px; line-height: 1; vertical-align: super; }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .fold-card {
+    padding: 20px 24px;
+    border-radius: 22px;
+    background: #fff;
+    border: 2.5px solid #E1B7B7;
+    box-shadow: var(--ds-shadow-sm);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    gap: 20px;
+    align-items: center;
+    height: 100%;
+  }
+  .fold-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .fold-num {
+    flex: 0 0 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ds-red);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    font-weight: 900;
+  }
+  .fold-svg-box {
+    width: 210px;
+    height: 220px;
+    background: #F8FBFD;
+    border: 2px solid #D8E4EC;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    padding: 8px;
+  }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--cream">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        </div>
+        <span class="ds-pill ds-pill--red">المطويّات — منظّم أفكار</span>
+      </header>
+
+      <h1 class="ds-title" style="margin-bottom: 10px;">المطويّات: منظّم أفكار (الأعداد النسبية)</h1>
+      <p class="ds-body" style="margin-bottom: 20px; color: var(--ds-ink-soft); font-weight: 700;">
+        اعمل هذه المطوية لتساعدك على تنظيم ملاحظاتك. ابدأ بخمس أوراق قياس A4 كما يأتي:
+      </p>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap: 22px;">
+        <div class="rv" data-k="1">
+          <div class="fold-card">
+            <div class="fold-step">
+              <span class="fold-num">١</span>
+              <p class="ds-body">ضع الأوراق الخمس بعضها فوق بعض بحيث تعلو كل ورقة الورقة التي أمامها مسافة ٢ سم تقريبًا.</p>
+            </div>
+            <div class="fold-svg-box">
+              <svg viewBox="0 0 190 200" width="190" height="200" role="img" aria-label="ترتيب خمس أوراق فوق بعضها">
+                <rect x="30" y="16" width="120" height="120" rx="4" fill="#E3EDF5" stroke="#537A9C" stroke-width="2.5"/>
+                <rect x="30" y="30" width="120" height="120" rx="4" fill="#ECF4FA" stroke="#537A9C" stroke-width="2.5"/>
+                <rect x="30" y="44" width="120" height="120" rx="4" fill="#F3F8FC" stroke="#537A9C" stroke-width="2.5"/>
+                <rect x="30" y="58" width="120" height="120" rx="4" fill="#F9FCFE" stroke="#537A9C" stroke-width="2.5"/>
+                <rect x="30" y="72" width="120" height="118" rx="4" fill="#FFFFFF" stroke="#245A91" stroke-width="3"/>
+                <text x="168" y="52" text-anchor="middle" fill="#D94D4D" font-size="30" font-weight="900" font-family="Cairo, sans-serif">٢</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="2">
+          <div class="fold-card">
+            <div class="fold-step">
+              <span class="fold-num">٢</span>
+              <p class="ds-body">لُفَّ الأوراق بحيث يكون لحوافها الظاهرة العرض نفسه.</p>
+            </div>
+            <div class="fold-svg-box">
+              <svg viewBox="0 0 190 200" width="190" height="200" role="img" aria-label="لف الأوراق لعرض متساوٍ">
+                <path d="M30,75 C30,30 160,30 160,75 L160,165 C160,130 30,130 30,165 Z" fill="#E3EDF5" stroke="#537A9C" stroke-width="2.5"/>
+                <path d="M30,90 C30,50 160,50 160,90 L160,165 C160,135 30,135 30,165 Z" fill="#F3F8FC" stroke="#537A9C" stroke-width="2.5"/>
+                <path d="M30,108 C30,72 160,72 160,108 L160,175 C160,145 30,145 30,175 Z" fill="#FFFFFF" stroke="#245A91" stroke-width="3"/>
+                <line x1="38" y1="162" x2="152" y2="162" stroke="#159A98" stroke-width="3"/>
+                <line x1="38" y1="148" x2="152" y2="148" stroke="#159A98" stroke-width="3"/>
+                <line x1="38" y1="134" x2="152" y2="134" stroke="#159A98" stroke-width="3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="3">
+          <div class="fold-card">
+            <div class="fold-step">
+              <span class="fold-num">٣</span>
+              <p class="ds-body">اثنِ الأوراق جيدًا بعد التأكد من تساوي المسافات بين حوافها، ثم ثبّتها على طول خط الطي المتكون.</p>
+            </div>
+            <div class="fold-svg-box">
+              <svg viewBox="0 0 190 200" width="190" height="200" role="img" aria-label="ثني الأوراق وتثبيتها على خط الطي">
+                <rect x="26" y="24" width="138" height="58" rx="4" fill="#FFFFFF" stroke="#245A91" stroke-width="3"/>
+                <line x1="26" y1="24" x2="164" y2="24" stroke="#D94D4D" stroke-width="5" stroke-dasharray="10 6"/>
+                <rect x="50" y="20" width="24" height="8" rx="3" fill="#405266"/>
+                <rect x="116" y="20" width="24" height="8" rx="3" fill="#405266"/>
+                <rect x="26" y="82" width="138" height="18" fill="#F4F9FC" stroke="#537A9C" stroke-width="2"/>
+                <rect x="26" y="100" width="138" height="18" fill="#ECF4FA" stroke="#537A9C" stroke-width="2"/>
+                <rect x="26" y="118" width="138" height="18" fill="#E3EDF5" stroke="#537A9C" stroke-width="2"/>
+                <rect x="26" y="136" width="138" height="18" fill="#D8E6F2" stroke="#537A9C" stroke-width="2"/>
+                <rect x="26" y="154" width="138" height="18" fill="#CDDDF0" stroke="#537A91" stroke-width="2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="4">
+          <div class="fold-card">
+            <div class="fold-step">
+              <span class="fold-num">٤</span>
+              <p class="ds-body">اكتب عنوان الفصل في المقدمة، واكتب رقم الدرس على كل شريط كما في الشكل.</p>
+            </div>
+            <div class="fold-svg-box">
+              <svg viewBox="0 0 190 200" width="190" height="200" role="img" aria-label="كتابة العنوان وأرقام الدروس">
+                <rect x="26" y="16" width="138" height="64" rx="4" fill="#FFFBEF" stroke="#245A91" stroke-width="3"/>
+                <text x="95" y="56" text-anchor="middle" fill="#173F70" font-size="30" font-weight="900" font-family="Cairo, sans-serif">الفصل ١</text>
+                <rect x="26" y="80" width="138" height="22" fill="#F4F9FC" stroke="#537A9C" stroke-width="1.8"/>
+                <rect x="26" y="102" width="138" height="22" fill="#ECF4FA" stroke="#537A9C" stroke-width="1.8"/>
+                <rect x="26" y="124" width="138" height="22" fill="#E3EDF5" stroke="#537A9C" stroke-width="1.8"/>
+                <rect x="26" y="146" width="138" height="22" fill="#D8E6F2" stroke="#537A9C" stroke-width="1.8"/>
+                <rect x="26" y="168" width="138" height="22" fill="#CDDDF0" stroke="#537A9C" stroke-width="1.8"/>
+                <text x="122" y="187" text-anchor="middle" fill="#172536" font-size="30" font-weight="800" font-family="Cairo, sans-serif">١-٩</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        <span>المطويّات — منظّم أفكار</span>
+        <span class="ds-slide-footer__page">ص ١٠</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta();
+  apply();
+})();
+</script>
+</body>
+</html>

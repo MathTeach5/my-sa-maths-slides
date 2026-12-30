@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الاختبار — ترتيب العمليات</title>
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body {
+    background:var(--bg); color:var(--ink);
+    font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif;
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  header {
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d;
+  }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select {
+    background:#22374e; color:var(--ink); border:1px solid #2f4a68;
+    border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer;
+  }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox {
+    position:relative;
+    width:min(100%, calc((100vh - 130px) * 16 / 9));
+    aspect-ratio:16/9; background:#fff; border-radius:12px;
+    box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden;
+  }
+  iframe { width:100%; height:100%; border:0; display:block; background:#fff; }
+  footer {
+    display:flex; align-items:center; gap:14px; padding:8px 18px;
+    background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC;
+  }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الاختبار — درس ١-٣: ترتيب العمليات</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">السابق</button>
+  <button id="nextBtn" class="primary">التالي</button>
+</header>
+<div id="stage">
+  <div id="frameBox">
+    <iframe id="frame" title="slide"></iframe>
+  </div>
+</div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">
+    تنقل:
+    <span>←</span> <span>→</span> أو <span>مسافة</span>
+  </span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var SLIDES = [
+    "01_العنوان.html",
+    "02_لماذا_ترتيب_العمليات.html",
+    "03_مسألة_سعيد.html",
+    "04_من_كان_صحيحًا.html",
+    "05_الخطوة_الأولى.html",
+    "06_قواعد_ترتيب_العمليات.html",
+    "07_مثال1_الأقواس.html",
+    "08_مثال2_الضرب_والجمع.html",
+    "09_تحقق_أ.html",
+    "10_تحقق_ب.html",
+    "11_الأقواس_كضرب.html",
+    "12_مثال3.html",
+    "13_مثال4_القوى.html",
+    "14_تحقق_ج.html",
+    "15_تحقق_د.html",
+    "16_تحقق_هـ.html",
+    "17_مثال5_ليلى_المسألة.html",
+    "18_مثال5_ليلى_الحل.html",
+    "19_تحقق_و.html",
+    "20_تأكد_مقدمة.html",
+    "21_تأكد_1.html",
+    "22_تأكد_2.html",
+    "23_تأكد_3.html",
+    "24_تأكد_4.html",
+    "25_تأكد_5.html",
+    "26_تأكد_6.html",
+    "27_مسألة_سلمى.html",
+    "28_حل_سلمى.html",
+    "29_تدريب_8.html",
+    "30_تدريب_9.html",
+    "31_تدريب_10.html",
+    "32_تدريب_11.html",
+    "33_تدريب_12.html",
+    "34_تدريب_13.html",
+    "35_مسألة_سعاد.html",
+    "36_حل_سعاد.html",
+    "37_تدريب_15.html",
+    "38_تدريب_16.html",
+    "39_أدخل_الأقواس_17.html",
+    "40_أدخل_الأقواس_18.html",
+    "41_أدخل_الأقواس_19.html",
+    "42_اكتشف_الخطأ.html",
+    "43_تدريب_اختبار_22.html",
+    "44_تدريب_اختبار_23.html",
+    "45_تدريب_اختبار_24.html",
+    "46_ملخص_الدرس.html"
+  ];
+
+  var idx = 0, steps = 1, step = 0;
+
+  var frame = document.getElementById("frame");
+  var counterEl = document.getElementById("counter");
+  var barEl = document.getElementById("bar");
+  var jumpEl = document.getElementById("jump");
+  var nextBtn = document.getElementById("nextBtn");
+  var prevBtn = document.getElementById("prevBtn");
+
+  function post(verb, extra) {
+    try {
+      var msg = Object.assign({ source: "mathslides-player", verb: verb }, extra || {});
+      if (frame.contentWindow) frame.contentWindow.postMessage(msg, "*");
+    } catch (e) {}
+  }
+
+  function load() {
+    frame.src = SLIDES[idx];
+    steps = 1;
+    step = 0;
+    update();
+    frame.onload = function () {
+      post("hello");
+      setTimeout(function () { post("hello"); }, 80);
+    };
+  }
+
+  function update() {
+    counterEl.textContent =
+      "شريحة " + (idx + 1) + " من " + SLIDES.length +
+      " — خطوة " + (step + 1) + " من " + steps;
+    var p = ((idx + (steps > 1 ? step / Math.max(steps - 1, 1) : 0)) / SLIDES.length) * 100;
+    barEl.style.width = p + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step >= steps - 1);
+  }
+
+  function next() {
+    if (step < steps - 1) post("next");
+    else if (idx < SLIDES.length - 1) { idx++; load(); }
+  }
+  function prev() {
+    if (step > 0) post("prev");
+    else if (idx > 0) { idx--; load(); }
+  }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") {
+      steps = Math.max(1, d.steps | 0);
+      if (step >= steps) step = steps - 1;
+      update();
+    } else if (d.type === "state") {
+      step = d.step | 0;
+      update();
+    }
+  });
+
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value || 0; load(); });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") {
+      e.preventDefault(); next();
+    } else if (e.key === "ArrowRight" || e.key === "PageUp") {
+      e.preventDefault(); prev();
+    } else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+
+  buildJump();
+  load();
+  update();
+})();
+</script>
+</body>
+</html>

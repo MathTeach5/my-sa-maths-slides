@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار منتصف الفصل — الفصل الأول</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 56px; --ds-text-display: 82px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .title-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 42px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); border: 3px solid rgba(255,255,255,0.45);
+    color: #FFFFFF; font-size: 34px; font-weight: 800;
+  }
+  .lesson-chip {
+    background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 24px; padding: 24px 30px; text-align: center; color: #FFFFFF;
+  }
+  .lesson-chip strong { display: block; font-size: 34px; color: #F7D97E; margin-bottom: 6px; }
+  .lesson-chip span { font-size: 30px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--dark">
+    <div class="slide__corner-mark slide__corner-mark--top" style="border-color:rgba(255,255,255,0.08)"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom" style="border-color:rgba(255,255,255,0.08)"></div>
+    <div class="slide__content slide__content--center" style="gap:42px; padding: 80px 110px;">
+      <div class="title-badge">الفصل الأول — الجبر: الأعداد النسبية</div>
+      <h1 class="ds-title ds-title--display" style="color:#FFFFFF; margin:0;">اختبار منتصف الفصل</h1>
+      <p style="font-size:38px; color:#D6F1F1; font-weight:700; margin:0;">الدروس من ١-١ إلى ١-٤ &nbsp;|&nbsp; صفحة ٣٥</p>
+      <div class="rv ds-grid ds-grid--4 ds-w-full" data-k="1" style="gap:26px; margin-top:20px;">
+        <div class="lesson-chip"><strong>الدرس ١-١</strong><span>الأعداد النسبية</span></div>
+        <div class="lesson-chip"><strong>الدرس ١-٢</strong><span>مقارنة وترتيب الأعداد</span></div>
+        <div class="lesson-chip"><strong>الدرس ١-٣</strong><span>ضرب الأعداد النسبية</span></div>
+        <div class="lesson-chip"><strong>الدرس ١-٤</strong><span>قسمة الأعداد النسبية</span></div>
+      </div>
+      <div class="ds-slide-footer" style="width:100%; border-top-color:rgba(255,255,255,0.22); color:#C6E4E7; font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>حل شامل ومفصل للتمارين ١ إلى ١٤</span>
+        <span class="ds-slide-footer__page" style="color:#F7D97E;">١</span>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

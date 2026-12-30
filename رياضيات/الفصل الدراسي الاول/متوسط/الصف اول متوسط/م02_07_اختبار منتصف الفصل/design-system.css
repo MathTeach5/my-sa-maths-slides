@@ -1,0 +1,879 @@
+/* ==========================================================================
+   MATH TEACHING SLIDES — DESIGN SYSTEM
+   Based on the uploaded Saudi mathematics textbooks:
+   middle-school volumes (teal/blue, green strategy labels, red exercise markers,
+   cream worked-example panels) and secondary mathematics volumes (blue/teal).
+
+   Usage:
+     <link rel="stylesheet" href="design-system.css">
+     <main class="deck" dir="rtl">
+       <section class="slide">
+         <div class="slide__content">...</div>
+       </section>
+     </main>
+
+   Canvas: 16:9. Main authoring target: 1920 × 1080.
+   No JavaScript dependency. All class names are prefixed or component-scoped.
+   ========================================================================== */
+
+/* 01 — Fonts and design tokens ------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=STIX+Two+Math:wght@400;500;600&display=swap');
+
+:root {
+  /* Core palette sampled/inferred from the textbooks' covers and lesson pages */
+  --ds-ink:             #172536;
+  --ds-ink-soft:        #405266;
+  --ds-muted:           #718096;
+  --ds-paper:           #FFFFFF;
+  --ds-canvas:          #EEF3F6;
+  --ds-line:            #D8E1E8;
+
+  --ds-teal:            #159A98;
+  --ds-teal-dark:       #087B7D;
+  --ds-teal-soft:       #E2F4F2;
+  --ds-sky:             #BFE8F5;
+  --ds-sky-soft:        #EFF9FC;
+  --ds-blue:            #245A91;
+  --ds-blue-dark:       #173F70;
+  --ds-blue-soft:       #EAF2FA;
+
+  --ds-green:           #75A92D;
+  --ds-green-dark:      #4F7F20;
+  --ds-green-soft:      #EFF6E5;
+  --ds-red:             #D94D4D;
+  --ds-red-soft:        #FCECEC;
+  --ds-gold:            #E6B84A;
+  --ds-gold-soft:       #FFF6D9;
+  --ds-cream:           #FFFBEF;
+  --ds-purple:          #805A7C;
+
+  /* Semantic colors */
+  --ds-primary:         var(--ds-blue);
+  --ds-primary-dark:    var(--ds-blue-dark);
+  --ds-accent:          var(--ds-teal);
+  --ds-success:         var(--ds-green-dark);
+  --ds-warning:         #9A6A0B;
+  --ds-danger:          var(--ds-red);
+
+  /* Typography */
+  --ds-font-ar:         "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-font-math:       "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+  --ds-text-xs:         clamp(12px, .72vw, 18px);
+  --ds-text-sm:         clamp(15px, .92vw, 22px);
+  --ds-text-md:         clamp(19px, 1.18vw, 28px);
+  --ds-text-lg:         clamp(25px, 1.65vw, 39px);
+  --ds-text-xl:         clamp(34px, 2.35vw, 56px);
+  --ds-text-display:    clamp(48px, 3.6vw, 86px);
+  --ds-leading:         1.65;
+  --ds-leading-tight:   1.25;
+
+  /* Spacing scale (1 unit = 8px at 1920×1080 reference size) */
+  --ds-space-1: 8px;
+  --ds-space-2: 16px;
+  --ds-space-3: 24px;
+  --ds-space-4: 32px;
+  --ds-space-5: 40px;
+  --ds-space-6: 48px;
+  --ds-space-8: 64px;
+  --ds-space-10: 80px;
+  --ds-space-12: 96px;
+
+  /* Shape, depth and slide geometry */
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 18px;
+  --ds-radius-lg: 28px;
+  --ds-radius-xl: 36px;
+  --ds-radius-pill: 999px;
+  --ds-shadow-sm: 0 5px 16px rgba(23, 53, 77, .08);
+  --ds-shadow-md: 0 14px 36px rgba(23, 53, 77, .12);
+  --ds-shadow-lg: 0 24px 64px rgba(23, 53, 77, .16);
+  --ds-slide-width: 1920px;
+  --ds-slide-height: 1080px;
+  --ds-slide-gutter-x: 104px;
+  --ds-slide-gutter-y: 76px;
+}
+
+/* Optional color themes */
+.theme-teal {
+  --ds-primary: var(--ds-teal-dark);
+  --ds-primary-dark: #075F63;
+  --ds-accent: var(--ds-teal);
+}
+.theme-blue {
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: #36A9C7;
+}
+.theme-green {
+  --ds-primary: var(--ds-green-dark);
+  --ds-primary-dark: #365D1C;
+  --ds-accent: var(--ds-green);
+}
+
+/* 02 — Reset and presentation stage -------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--ds-canvas);
+  color: var(--ds-ink);
+  font-family: var(--ds-font-ar);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 28px;
+  padding: 28px;
+  direction: rtl;
+}
+
+.slide {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--ds-slide-width));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ds-paper);
+  box-shadow: var(--ds-shadow-lg);
+  container-type: inline-size;
+  direction: rtl;
+  color: var(--ds-ink);
+  font-family: var(--ds-font-ar);
+}
+
+.slide__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.slide__content--compact { padding: 58px 82px; }
+.slide__content--wide { padding-inline: 72px; }
+.slide__content--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.slide__content--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 52px;
+  align-items: center;
+}
+
+/* Background decorations — restrained echoes of the books' curved bands */
+.slide--tint { background: linear-gradient(145deg, #fff 0%, #F5FBFC 100%); }
+.slide--blue-wash { background: linear-gradient(135deg, #F7FBFE, #EAF4FA); }
+.slide--cream { background: var(--ds-cream); }
+.slide--dark {
+  background: linear-gradient(135deg, #123B65, #087F82);
+  color: #fff;
+}
+.slide__top-band {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: 13%;
+  background: var(--ds-sky);
+  clip-path: ellipse(75% 75% at 50% 0%);
+}
+.slide__side-band {
+  position: absolute;
+  z-index: 0;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3.2%;
+  background: linear-gradient(180deg, var(--ds-teal), var(--ds-blue-dark));
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
+}
+.slide__corner-mark {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 24px solid rgba(21, 154, 152, .08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.slide__corner-mark--top { top: -115px; inset-inline-end: -70px; }
+.slide__corner-mark--bottom { bottom: -130px; inset-inline-start: -70px; }
+
+/* 03 — Type hierarchy ----------------------------------------------------- */
+h1, h2, h3, h4, p { margin: 0; }
+.ds-eyebrow {
+  color: var(--ds-accent);
+  font-size: var(--ds-text-sm);
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.ds-title {
+  color: var(--ds-primary-dark);
+  font-size: var(--ds-text-xl);
+  line-height: var(--ds-leading-tight);
+  font-weight: 900;
+}
+.ds-title--display {
+  font-size: var(--ds-text-display);
+  line-height: 1.12;
+}
+.ds-subtitle {
+  color: var(--ds-ink-soft);
+  font-size: var(--ds-text-lg);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.ds-heading {
+  color: var(--ds-primary);
+  font-size: var(--ds-text-lg);
+  font-weight: 900;
+  line-height: 1.35;
+}
+.ds-body {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading);
+  font-weight: 500;
+}
+.ds-small {
+  color: var(--ds-muted);
+  font-size: var(--ds-text-sm);
+  line-height: 1.5;
+}
+.ds-emphasis { color: var(--ds-primary-dark); font-weight: 900; }
+.ds-highlight {
+  background: linear-gradient(transparent 55%, rgba(230,184,74,.42) 55%);
+  padding-inline: .12em;
+}
+.ds-math {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--ds-font-math);
+  font-size: 1.18em;
+  font-weight: 600;
+  letter-spacing: .015em;
+}
+.ds-math--large { font-size: clamp(34px, 2.6vw, 62px); }
+.ds-number {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 04 — Layout primitives: compose slides as a layout tree ---------------- */
+.ds-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-width: 0;
+}
+.ds-row--top { align-items: flex-start; }
+.ds-row--between { justify-content: space-between; }
+.ds-row--center { justify-content: center; }
+.ds-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  min-width: 0;
+}
+.ds-col--center { justify-content: center; }
+.ds-col--stretch { align-items: stretch; }
+.ds-grid {
+  display: grid;
+  gap: var(--ds-space-3);
+  min-width: 0;
+}
+.ds-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ds-grid--sidebar { grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); }
+.ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.ds-grid--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-stack { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+.ds-grow { flex: 1 1 0; min-width: 0; }
+.ds-shrink-0 { flex-shrink: 0; }
+.ds-center { display: grid; place-items: center; text-align: center; }
+.ds-start { align-items: flex-start; text-align: start; }
+.ds-end { align-items: flex-end; text-align: end; }
+.ds-gap-1 { gap: var(--ds-space-1); }
+.ds-gap-2 { gap: var(--ds-space-2); }
+.ds-gap-4 { gap: var(--ds-space-4); }
+.ds-gap-6 { gap: var(--ds-space-6); }
+.ds-mt-auto { margin-top: auto; }
+.ds-w-full { width: 100%; }
+.ds-h-full { height: 100%; }
+.ds-divider { height: 1px; width: 100%; background: var(--ds-line); }
+.ds-divider--vertical { width: 1px; height: 100%; }
+
+/* 05 — Reusable content blocks ------------------------------------------- */
+.ds-card {
+  min-width: 0;
+  padding: 30px 34px;
+  border: 1.5px solid var(--ds-line);
+  border-radius: var(--ds-radius-lg);
+  background: #fff;
+  box-shadow: var(--ds-shadow-sm);
+}
+.ds-card--soft { background: var(--ds-blue-soft); border-color: #D5E5F3; }
+.ds-card--teal { background: var(--ds-teal-soft); border-color: #B9E2DE; }
+.ds-card--green { background: var(--ds-green-soft); border-color: #D9E8C5; }
+.ds-card--cream { background: var(--ds-cream); border-color: #F0E2B9; }
+.ds-card--outlined { box-shadow: none; border-width: 2px; }
+.ds-card--accent {
+  border-inline-start: 8px solid var(--ds-accent);
+}
+.ds-card__title {
+  color: var(--ds-primary-dark);
+  font-size: var(--ds-text-md);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.ds-callout {
+  padding: 22px 28px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-sky-soft);
+  border-inline-start: 7px solid var(--ds-teal);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading);
+}
+.ds-definition {
+  padding: 26px 30px;
+  border: 2px solid #B8D9EA;
+  border-radius: var(--ds-radius-lg);
+  background: #F5FBFE;
+}
+.ds-definition__term {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--ds-blue-dark);
+  font-size: var(--ds-text-lg);
+  font-weight: 900;
+}
+.ds-rule {
+  padding: 24px 30px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-green-soft);
+  border: 1.5px solid #D4E6B8;
+}
+.ds-rule__label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ds-green-dark);
+  font-weight: 900;
+  font-size: var(--ds-text-sm);
+}
+.ds-warning {
+  padding: 20px 26px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-gold-soft);
+  border-inline-start: 7px solid var(--ds-gold);
+}
+.ds-note {
+  padding: 18px 22px;
+  border-radius: var(--ds-radius-md);
+  background: #F4F1F5;
+  border: 1px solid #E4D9E4;
+  color: #654B65;
+}
+
+/* 06 — Lesson markers and sequence --------------------------------------- */
+.ds-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 38px;
+  padding: 6px 20px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-green);
+  color: #fff;
+  font-size: var(--ds-text-sm);
+  font-weight: 900;
+}
+.ds-pill--blue { background: var(--ds-blue); }
+.ds-pill--teal { background: var(--ds-teal-dark); }
+.ds-pill--red { background: var(--ds-red); }
+.ds-pill--outline {
+  background: transparent;
+  color: var(--ds-primary);
+  border: 2px solid currentColor;
+}
+.ds-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.ds-step__number {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ds-red);
+  color: #fff;
+  font-weight: 900;
+  font-size: var(--ds-text-md);
+  box-shadow: 0 4px 10px rgba(217,77,77,.2);
+}
+.ds-step__body {
+  padding-top: 3px;
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading);
+}
+.ds-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.ds-bullet-list li {
+  position: relative;
+  padding-inline-start: 30px;
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading);
+}
+.ds-bullet-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 4px;
+  top: .72em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ds-teal);
+}
+
+/* 07 — Worked examples and exercises ------------------------------------- */
+.ds-example {
+  overflow: hidden;
+  border: 2px solid #E7D89F;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-cream);
+  box-shadow: var(--ds-shadow-sm);
+}
+.ds-example__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 26px;
+  background: #F5E9B9;
+  border-bottom: 1px solid #E7D89F;
+}
+.ds-example__heading {
+  color: #6D571B;
+  font-size: var(--ds-text-md);
+  font-weight: 900;
+}
+.ds-example__body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px 32px;
+}
+.ds-exercise {
+  padding: 26px 30px;
+  border: 2px solid #DCE6EE;
+  border-radius: var(--ds-radius-lg);
+  background: #fff;
+}
+.ds-exercise__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.ds-exercise__number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ds-red);
+  color: white;
+  font-weight: 900;
+}
+.ds-exercise__topic {
+  color: var(--ds-blue);
+  font-size: var(--ds-text-sm);
+  font-weight: 900;
+}
+.ds-solution {
+  border-top: 1px dashed #C7D3DD;
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.ds-solution__label {
+  color: var(--ds-green-dark);
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+/* 08 — Mathematical notation and operations ------------------------------ */
+.ds-equation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--ds-font-math);
+  font-size: clamp(30px, 2.4vw, 58px);
+  color: var(--ds-ink);
+}
+.ds-equation__result {
+  color: var(--ds-teal-dark);
+  font-weight: 800;
+}
+.ds-fraction {
+  display: inline-grid;
+  grid-template-rows: auto 2px auto;
+  justify-items: stretch;
+  align-items: center;
+  min-width: 1.5em;
+  vertical-align: middle;
+  text-align: center;
+  direction: ltr;
+  font-family: var(--ds-font-math);
+  line-height: 1.2;
+}
+.ds-fraction__bar { height: 2px; background: currentColor; margin: 3px 0; }
+.ds-operation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  direction: ltr;
+}
+.ds-operation__line { height: 2px; background: var(--ds-line); }
+.ds-operation__symbol { font: 700 1.4em var(--ds-font-math); }
+.ds-workspace {
+  min-height: 180px;
+  padding: 26px;
+  border: 2px dashed #B8C9D6;
+  border-radius: var(--ds-radius-md);
+  background-color: #FCFDFE;
+  background-image: linear-gradient(rgba(36,90,145,.055) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(36,90,145,.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* 09 — Visual mathematics: fraction bars, objects, number lines ----------- */
+.ds-visual-panel {
+  min-width: 0;
+  min-height: 250px;
+  padding: 24px;
+  border-radius: var(--ds-radius-lg);
+  border: 1.5px solid var(--ds-line);
+  background: #FBFDFE;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+}
+.ds-visual-panel__caption {
+  color: var(--ds-muted);
+  font-size: var(--ds-text-sm);
+  font-weight: 700;
+  text-align: center;
+}
+.ds-fraction-bar {
+  display: flex;
+  width: min(100%, 680px);
+  min-height: 72px;
+  overflow: hidden;
+  border: 3px solid var(--ds-blue-dark);
+  border-radius: 10px;
+  direction: ltr;
+}
+.ds-fraction-bar__part {
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  border-inline-end: 2px solid rgba(23,63,112,.45);
+  background: #EAF2FA;
+  color: var(--ds-blue-dark);
+  font-size: var(--ds-text-md);
+  font-weight: 900;
+}
+.ds-fraction-bar__part:last-child { border-inline-end: 0; }
+.ds-fraction-bar__part.is-filled { background: #56B9B2; color: #073D43; }
+.ds-fraction-bar__part.is-highlighted { background: #F2CE69; color: #5B4510; }
+
+.ds-object-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: 14px;
+  min-height: 130px;
+  padding: 22px;
+  border: 2px dashed #C7D6DF;
+  border-radius: var(--ds-radius-md);
+  background: #FBFDFE;
+}
+.ds-object {
+  display: inline-block;
+  background: #78B9D2;
+  border: 2px solid #397F9D;
+}
+.ds-object--book { width: 76px; height: 100px; border-radius: 5px; }
+.ds-object--pencil { width: 13px; height: 112px; border-radius: 8px; background: #E9C45F; border-color: #B18B2D; }
+.ds-object--ball { width: 58px; aspect-ratio: 1; border-radius: 50%; background: #E9A0A0; border-color: #B95D5D; }
+.ds-object--apple { width: 62px; height: 58px; border-radius: 48% 48% 44% 44%; background: #D96B62; border-color: #A9413B; }
+
+.ds-number-line {
+  position: relative;
+  width: min(100%, 900px);
+  height: 100px;
+  margin: 10px auto;
+  direction: ltr;
+}
+.ds-number-line__axis {
+  position: absolute;
+  inset-inline: 3%;
+  top: 48px;
+  height: 4px;
+  background: var(--ds-blue-dark);
+}
+.ds-number-line__tick {
+  position: absolute;
+  top: 36px;
+  width: 3px;
+  height: 28px;
+  background: var(--ds-blue-dark);
+  transform: translateX(-50%);
+}
+.ds-number-line__label {
+  position: absolute;
+  top: 68px;
+  transform: translateX(-50%);
+  color: var(--ds-ink-soft);
+  font: 700 var(--ds-text-sm) var(--ds-font-math);
+}
+.ds-number-line__point {
+  position: absolute;
+  top: 38px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ds-red);
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--ds-red);
+  transform: translate(-50%, -50%);
+}
+
+/* 10 — Tables, chart frames and image placeholders ----------------------- */
+.ds-table-wrap {
+  width: 100%;
+  overflow: hidden;
+  border: 1.5px solid #B9CBD8;
+  border-radius: var(--ds-radius-md);
+  background: #fff;
+}
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-text-sm);
+  text-align: center;
+}
+.ds-table th {
+  padding: 15px 18px;
+  color: #fff;
+  background: var(--ds-blue);
+  font-weight: 900;
+}
+.ds-table td {
+  padding: 13px 18px;
+  border: 1px solid #D9E3EA;
+  color: var(--ds-ink);
+}
+.ds-table tr:nth-child(even) td { background: #F1F7FA; }
+.ds-table--green th { background: var(--ds-green-dark); }
+
+.ds-chart-frame {
+  position: relative;
+  min-width: 0;
+  min-height: 300px;
+  padding: 20px;
+  border: 2px solid #D6E3EA;
+  border-radius: var(--ds-radius-lg);
+  background: #fff;
+}
+.ds-chart-frame__mount {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+}
+/* Use this mount for Apache ECharts, Chart.js, or another chart library. */
+
+.ds-image-placeholder {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 260px;
+  padding: 24px;
+  border: 3px dashed #AFC4D1;
+  border-radius: var(--ds-radius-lg);
+  background: repeating-linear-gradient(
+    -45deg, #F8FBFC, #F8FBFC 14px, #F0F6F8 14px, #F0F6F8 28px
+  );
+  color: #718B9A;
+  text-align: center;
+  font-size: var(--ds-text-sm);
+  font-weight: 800;
+}
+.ds-image-placeholder::before {
+  content: "＋";
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 34px;
+  font-weight: 400;
+}
+.ds-image-placeholder--wide { min-height: 360px; }
+.ds-image-placeholder--square { aspect-ratio: 1; min-height: 0; }
+
+/* 11 — Slide headers, footers and title slides ---------------------------- */
+.ds-slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+.ds-slide-header__section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ds-teal-dark);
+  font-size: var(--ds-text-sm);
+  font-weight: 900;
+}
+.ds-slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #8A9AA7;
+  font-size: var(--ds-text-xs);
+  border-top: 1px solid rgba(120,145,160,.2);
+}
+.ds-slide-footer__page {
+  color: var(--ds-primary);
+  font-weight: 900;
+  direction: ltr;
+}
+.ds-title-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  gap: 26px;
+}
+.ds-title-slide__subject {
+  color: var(--ds-ink);
+  font-size: clamp(62px, 5vw, 112px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.ds-title-slide__lesson {
+  color: var(--ds-primary-dark);
+  font-size: var(--ds-text-xl);
+  font-weight: 800;
+}
+.ds-title-slide__meta {
+  color: var(--ds-muted);
+  font-size: var(--ds-text-md);
+}
+
+/* 12 — Utility states ----------------------------------------------------- */
+.ds-muted { color: var(--ds-muted); }
+.ds-primary { color: var(--ds-primary); }
+.ds-teal { color: var(--ds-teal-dark); }
+.ds-green { color: var(--ds-green-dark); }
+.ds-red { color: var(--ds-red); }
+.ds-bg-blue { background: var(--ds-blue-soft); }
+.ds-bg-teal { background: var(--ds-teal-soft); }
+.ds-bg-green { background: var(--ds-green-soft); }
+.ds-bg-cream { background: var(--ds-cream); }
+.ds-rounded { border-radius: var(--ds-radius-lg); }
+.ds-shadow { box-shadow: var(--ds-shadow-md); }
+.ds-text-center { text-align: center; }
+.ds-text-start { text-align: start; }
+.ds-text-end { text-align: end; }
+.ds-nowrap { white-space: nowrap; }
+.ds-overflow-hidden { overflow: hidden; }
+
+/* 13 — Responsive authoring preview -------------------------------------- */
+@media (max-width: 1100px) {
+  :root {
+    --ds-slide-gutter-x: 5.4%;
+    --ds-slide-gutter-y: 5%;
+  }
+  .ds-card { padding: 2.2cqw; }
+  .ds-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .deck { padding: 0; gap: 12px; }
+  .slide { box-shadow: none; }
+  .slide__content { padding: 5%; }
+  .ds-grid--2, .ds-grid--3, .ds-grid--sidebar, .ds-grid--visual,
+  .slide__content--split { grid-template-columns: 1fr; }
+  .ds-row { flex-wrap: wrap; }
+}
+
+/* 14 — Projection and print ---------------------------------------------- */
+@media (min-width: 1101px) {
+  .slide { font-size: 1cqw; }
+}
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  html, body { background: #fff !important; }
+  .deck { display: block; padding: 0; gap: 0; }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    aspect-ratio: auto;
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* 15 — Accessibility and motion preferences ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

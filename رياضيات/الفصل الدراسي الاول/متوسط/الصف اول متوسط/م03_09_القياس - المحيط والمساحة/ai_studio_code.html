@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مولّد حزمة ZIP — الدرس ٣-٦ : القياس: المحيط والمساحة</title>
+  <style>
+    body { font-family: "Cairo", Tahoma, sans-serif; background: #101B28; color: #EEF3F6; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; }
+    .box { max-width: 940px; background: #172536; border: 1px solid #2f4a68; border-radius: 20px; padding: 34px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    h1 { color: #56B9B2; margin-top: 0; font-size: 28px; }
+    p { line-height: 1.8; font-size: 18px; color: #cbd5e1; }
+    button { background: #56B9B2; color: #073D43; border: none; border-radius: 12px; padding: 16px 34px; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+    button:hover { filter: brightness(1.08); }
+    #log { margin-top: 16px; font-size: 16px; color: #93c5fd; }
+    .list { text-align: right; background: #101B28; border: 1px solid #24374d; border-radius: 12px; padding: 16px 22px; margin-top: 18px; font-size: 14px; color: #cbd5e1; columns: 2; column-gap: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>مولّد حزمة شرائح: الدرس ٣ - ٦ القياس: المحيط والمساحة (ص ١٢٢–١٢٧)</h1>
+    <p>يحتوي الملف المضغوط على ٢١ شريحة متوافقة مع <code>design-system.css</code>، وملف <code>player.html</code>، و<code>slide-kit.css</code>، و<code>slide-kit.js</code>، و<code>index_entry.json</code>.</p>
+    <button id="dlBtn">تنزيل ملف ZIP للشرائح (٢٥ ملفاً)</button>
+    <div id="log"></div>
+    <div class="list">
+      <div>• player.html</div>
+      <div>• slide-kit.css</div>
+      <div>• slide-kit.js</div>
+      <div>• index_entry.json</div>
+      <div>• 01_العنوان_وفكرة_الدرس.html</div>
+      <div>• 02_استعد_قياس_الصالة_الرياضية.html</div>
+      <div>• 03_مفهوم_المحيط_ومثال_1_وتحقق_أ.html</div>
+      <div>• 04_مثال_2_حدائق_وتحقق_ب_إطار.html</div>
+      <div>• 05_مفهوم_المساحة_وإرشادات_الوحدات.html</div>
+      <div>• 06_مثال_3_ألعاب_وتحقق_ج_رخام.html</div>
+      <div>• 07_مثال_4_وتحقق_د.html</div>
+      <div>• 08_تأكد_1_إلى_3_المحيط.html</div>
+      <div>• 09_تأكد_4_إلى_6_المساحة.html</div>
+      <div>• 10_تدرب_7_إلى_12_المحيط.html</div>
+      <div>• 11_تدرب_13_إلى_17_المساحة.html</div>
+      <div>• 12_تدرب_18_و_19_القياس_المجهول.html</div>
+      <div>• 13_تحليل_جداول_20_و_21.html</div>
+      <div>• 14_تدرب_22_إلى_25_المحيط_أم_المساحة.html</div>
+      <div>• 15_مهارات_التفكير_العليا_26_إلى_28.html</div>
+      <div>• 16_مهارات_التفكير_العليا_29_و_30.html</div>
+      <div>• 17_تدريب_على_اختبار_31_و_32.html</div>
+      <div>• 18_مراجعة_تراكمية_33_إلى_36.html</div>
+      <div>• 19_مراجعة_تراكمية_37_إلى_40.html</div>
+      <div>• 20_الاستعداد_للقادم_41_إلى_44.html</div>
+      <div>• 21_ملخص_الدرس_والختام.html</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  const FOLDER_NAME = "٣ - ٦ القياس المحيط والمساحة";
+
+  const SLIDE_FILES = [
+    "01_العنوان_وفكرة_الدرس.html",
+    "02_استعد_قياس_الصالة_الرياضية.html",
+    "03_مفهوم_المحيط_ومثال_1_وتحقق_أ.html",
+    "04_مثال_2_حدائق_وتحقق_ب_إطار.html",
+    "05_مفهوم_المساحة_وإرشادات_الوحدات.html",
+    "06_مثال_3_ألعاب_وتحقق_ج_رخام.html",
+    "07_مثال_4_وتحقق_د.html",
+    "08_تأكد_1_إلى_3_المحيط.html",
+    "09_تأكد_4_إلى_6_المساحة.html",
+    "10_تدرب_7_إلى_12_المحيط.html",
+    "11_تدرب_13_إلى_17_المساحة.html",
+    "12_تدرب_18_و_19_القياس_المجهول.html",
+    "13_تحليل_جداول_20_و_21.html",
+    "14_تدرب_22_إلى_25_المحيط_أم_المساحة.html",
+    "15_مهارات_التفكير_العليا_26_إلى_28.html",
+    "16_مهارات_التفكير_العليا_29_و_30.html",
+    "17_تدريب_على_اختبار_31_و_32.html",
+    "18_مراجعة_تراكمية_33_إلى_36.html",
+    "19_مراجعة_تراكمية_37_إلى_40.html",
+    "20_الاستعداد_للقادم_41_إلى_44.html",
+    "21_ملخص_الدرس_والختام.html"
+  ];
+
+  const SLIDE_KIT_CSS = `/* قواعد مكمّلة لـ design-system.css: مقاس 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 32px;
+  --ds-text-lg: 38px;
+  --ds-text-xl: 44px;
+  --ds-text-display: 64px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 38px 64px !important; gap: 14px; }
+.ds-slide-header { margin-bottom: 2px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 20px !important; min-height: 46px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note,
+.ds-definition, .ds-definition__term, .ds-example__heading, .ds-example__header,
+.ds-exercise__topic, .ds-exercise__number, .ds-solution__label, .ds-step__number,
+.ds-step__body, .ds-image-placeholder, .ds-visual-panel__caption,
+p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 42px !important; }
+.ds-title--display { font-size: 62px !important; }
+.ds-heading { font-size: 36px !important; }
+.ds-subtitle { font-size: 32px !important; }
+.ds-card { padding: 15px 22px !important; }
+.ds-exercise { padding: 15px 22px !important; }
+.ds-example__body { padding: 16px 24px !important; gap: 12px !important; }
+.ds-table th, .ds-table td { padding: 8px 12px !important; font-size: 30px !important; }
+
+/* الأسس والوحدات المربعة بالاتجاه العربي وبحجم >= 30px */
+.pow { display: inline-flex; direction: rtl; align-items: flex-start; font-weight: 800; margin-inline: 2px; }
+.pow sup { font-size: 30px !important; line-height: 1; margin-top: -8px; margin-right: 2px; font-weight: 900; }
+
+/* كسر عربي واضح */
+.ar-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-inline: 8px; line-height: 1.05; font-weight: 900; }
+.ar-frac > span:first-child { padding: 0 10px 4px; border-bottom: 3px solid currentColor; }
+.ar-frac > span:last-child { padding: 4px 10px 0; }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 10px 18px; font-size: 32px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.math-box.right { text-align: right; }
+.math-box.green { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+.math-box.teal { background: var(--ds-teal-soft); border-color: var(--ds-teal); color: var(--ds-teal-dark); }
+.math-box.red { background: var(--ds-red-soft); border-color: var(--ds-red); color: var(--ds-red); }
+
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.flow-arrow { font-size: 36px !important; font-weight: 900; color: var(--ds-teal-dark); }
+
+/* تمثيل الخانات العمودي */
+.calc-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid var(--ds-line); border-radius: 22px; padding: 10px 16px; gap: 6px; }
+.digit-grid { display: grid; direction: ltr; gap: 4px 6px; align-items: center; justify-items: center; }
+.digit-cell { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 38px !important; font-weight: 800; border-radius: 10px; }
+.digit-cell.op { color: var(--ds-red); font-size: 38px !important; }
+.digit-cell.carry { height: 32px; font-size: 30px !important; color: var(--ds-red); background: var(--ds-red-soft); border-radius: 12px; min-width: 34px; }
+.digit-cell.hl-green { background: var(--ds-green-soft); border: 2px solid var(--ds-green); color: var(--ds-green-dark); }
+.digit-cell.hl-blue { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); color: var(--ds-blue-dark); }
+.digit-cell.comma { width: 18px; color: var(--ds-red); }
+.digit-cell.div-top { border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-cell.div-left { border-left: 4px solid var(--ds-ink); border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-line { grid-column: 1 / -1; width: 100%; height: 4px; background: var(--ds-ink); margin: 3px 0; }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+`;
+
+  const SLIDE_KIT_JS = `(function () {
+  "use strict";
+  var currentStep = 0;
+  var totalSteps = 1;
+  function fit() {
+    var slide = document.querySelector(".slide");
+    if (!slide) return;
+    slide.style.transform = "scale(" + Math.min(window.innerWidth / 1920, window.innerHeight / 1080) + ")";
+  }
+  function scanSteps() {
+    var nodes = document.querySelectorAll("[data-step]");
+    var max = 0;
+    nodes.forEach(function (el) { var n = parseInt(el.getAttribute("data-step"), 10) || 0; if (n > max) max = n; });
+    totalSteps = max + 1;
+    return nodes;
+  }
+  function send(type, payload) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({ source: "mathslides-slide", type: type }, payload), "*");
+    }
+  }
+  function applyStep() {
+    var nodes = scanSteps();
+    nodes.forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-step"), 10) || 0;
+      if (n <= currentStep) el.classList.remove("is-hidden");
+      else el.classList.add("is-hidden");
+    });
+    send("state", { step: currentStep });
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "next" && currentStep < totalSteps - 1) { currentStep++; applyStep(); }
+    else if (d.verb === "prev" && currentStep > 0) { currentStep--; applyStep(); }
+    else if (d.verb === "reset") { currentStep = 0; applyStep(); }
+    else if (d.verb === "goto") { currentStep = Math.max(0, Math.min(totalSteps - 1, d.step | 0)); applyStep(); }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); if (currentStep < totalSteps - 1) { currentStep++; applyStep(); } }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); if (currentStep > 0) { currentStep--; applyStep(); } }
+  });
+  window.addEventListener("resize", fit);
+  window.addEventListener("DOMContentLoaded", function () {
+    fit(); scanSteps();
+    var p = new URLSearchParams(window.location.search);
+    currentStep = p.get("step") === "all" ? totalSteps - 1 : 0;
+    send("meta", { steps: totalSteps });
+    applyStep();
+  });
+})();
+`;
+
+  function buildPlayerHtml() {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الدرس — ٣ - ٦ القياس: المحيط والمساحة</title>
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif; display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d; }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select { background:#22374e; color:var(--ink); border:1px solid #2f4a68; border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox { position:relative; width:min(100%, calc((100vh - 130px) * 16 / 9)); aspect-ratio:16/9; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  footer { display:flex; align-items:center; gap:14px; padding:8px 18px; background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC; }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الدرس — ٣ - ٦ : القياس: المحيط والمساحة (ص ١٢٢–١٢٧)</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">▸ السابق</button>
+  <button id="nextBtn" class="primary">التالي ◂</button>
+</header>
+<div id="stage"><div id="frameBox"><iframe id="frame" title="slide"></iframe></div></div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">التنقل: <span>مسافة</span><span>→</span><span>←</span><span>Home</span><span>End</span></span>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var EMBEDDED = ${JSON.stringify(SLIDE_FILES)};
+  var SLIDES = EMBEDDED;
+  var idx = 0, steps = 1, step = 0;
+  var frame = document.getElementById("frame"), counterEl = document.getElementById("counter"),
+      barEl = document.getElementById("bar"), jumpEl = document.getElementById("jump"),
+      nextBtn = document.getElementById("nextBtn"), prevBtn = document.getElementById("prevBtn");
+  function post(verb, extra) { frame.contentWindow.postMessage(Object.assign({ source: "mathslides-player", verb: verb }, extra || {}), "*"); }
+  function load() { frame.src = SLIDES[idx]; steps = 1; step = 0; }
+  function update() {
+    counterEl.textContent = "شريحة " + (idx + 1) + " من " + SLIDES.length + " — خطوة " + (step + 1) + " من " + steps;
+    barEl.style.width = (((idx + (steps > 1 ? step / (steps - 1) : 0)) / SLIDES.length) * 100) + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step === steps - 1);
+  }
+  function next() { if (step < steps - 1) post("next"); else if (idx < SLIDES.length - 1) { idx++; load(); } }
+  function prev() { if (step > 0) post("prev"); else if (idx > 0) { idx--; load(); } }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") { steps = Math.max(1, d.steps | 0); if (step >= steps) step = steps - 1; update(); }
+    else if (d.type === "state") { step = d.step | 0; update(); }
+  });
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value; load(); });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+  fetch("../index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var item = j && j.chapters && j.chapters.reduce(function (a, c) { return a.concat(c.items || []); }, [])
+      .filter(function (it) { return it.folder === ${JSON.stringify(FOLDER_NAME)}; })[0];
+    if (item && item.slides && item.slides.length) { SLIDES = item.slides; buildJump(); load(); }
+  }).catch(function () {});
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+  buildJump(); load(); update();
+})();
+<\/script>
+</body>
+</html>`;
+  }
+
+  function pow2(base) {
+    return `<span class="pow">${base}<sup>٢</sup></span>`;
+  }
+
+  function arNum(n) {
+    const map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+    const abs = Math.abs(n).toString().replace(/\d/g, d => map[+d]);
+    return n < 0 ? "−" + abs : abs;
+  }
+
+  // رسم مستطيل بأبعاده
+  function rectSvg({ rw = 220, rh = 110, bottomLabel = "", sideLabel = "", fill = "rgba(36,90,145,0.12)", stroke = "#245A91", width = 440, height = 185 }) {
+    const rx = (width - rw) / 2 - 25, ry = (height - rh) / 2 - 14;
+    return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="max-width:100%; height:auto;">
+      <rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${fill}" stroke="${stroke}" stroke-width="4" />
+      ${bottomLabel ? `<text x="${rx + rw / 2}" y="${ry + rh + 36}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">${bottomLabel}</text>` : ""}
+      ${sideLabel ? `<text x="${rx + rw + 16}" y="${ry + rh / 2 + 10}" text-anchor="start" direction="rtl" font-size="30" font-weight="900" fill="#173F70">${sideLabel}</text>` : ""}
+    </svg>`;
+  }
+
+  // شبكة ٢×٣ لوحدات المساحة
+  function unitGridSvg() {
+    let cells = "";
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 3; c++) {
+        cells += `<rect x="${90 + c * 62}" y="${22 + r * 62}" width="62" height="62" fill="#BFE8F5" stroke="#245A91" stroke-width="3" />`;
+      }
+    }
+    return `<svg width="400" height="190" viewBox="0 0 400 190" style="max-width:100%; height:auto;">
+      ${cells}
+      <text x="183" y="180" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">٣ سم</text>
+      <text x="292" y="92" text-anchor="start" direction="rtl" font-size="30" font-weight="900" fill="#173F70">٢ سم</text>
+    </svg>`;
+  }
+
+  // رسم ٣ مستطيلات مساحتها ٢٤ سم² (سؤال ٢٦)
+  function threeRects24Svg() {
+    return `<svg width="1120" height="175" viewBox="0 0 1120 175" style="max-width:100%; height:auto;">
+      <rect x="780" y="34" width="280" height="64" fill="#EAF2FA" stroke="#245A91" stroke-width="4" />
+      <text x="920" y="138" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#245A91">١٢ سم × ٢ سم</text>
+
+      <rect x="440" y="22" width="220" height="84" fill="#E2F4F2" stroke="#159A98" stroke-width="4" />
+      <text x="550" y="144" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#087B7D">٨ سم × ٣ سم</text>
+
+      <rect x="110" y="14" width="180" height="108" fill="#EFF6E5" stroke="#75A92D" stroke-width="4" />
+      <text x="200" y="156" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#4F7F20">٦ سم × ٤ سم</text>
+    </svg>`;
+  }
+
+  // رسم حديقة وبداخلها مربعان (سؤال ٣١)
+  function gardenTwoSquaresSvg() {
+    return `<svg width="520" height="225" viewBox="0 0 520 225" style="max-width:100%; height:auto;">
+      <rect x="80" y="20" width="300" height="150" fill="#FFFFFF" stroke="#172536" stroke-width="4" />
+      <rect x="115" y="48" width="95" height="95" fill="#94A3B8" stroke="#405266" stroke-width="3" />
+      <rect x="245" y="48" width="95" height="95" fill="#94A3B8" stroke="#405266" stroke-width="3" />
+      <text x="230" y="206" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">٨ م</text>
+      <text x="396" y="106" text-anchor="start" direction="rtl" font-size="30" font-weight="900" fill="#173F70">٥ م</text>
+      <text x="162" y="106" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#FFFFFF">س م</text>
+    </svg>`;
+  }
+
+  // المستوى الإحداثي (الاستعداد ٤١ - ٤٤)
+  function coordPlaneSvg({ range = 5, labelStep = 2, size = 610, points = [] }) {
+    const pad = 54, inner = size - 2 * pad, cells = range * 2 + 2, stepPx = inner / cells, cx = size / 2, cy = size / 2;
+    const px = (x) => cx + x * stepPx, py = (y) => cy - y * stepPx;
+    let grid = "";
+    for (let i = -range - 1; i <= range + 1; i++) {
+      grid += `<line x1="${px(i).toFixed(1)}" y1="${pad}" x2="${px(i).toFixed(1)}" y2="${size - pad}" stroke="#CBD5E1" stroke-width="1.8" />`;
+      grid += `<line x1="${pad}" y1="${py(i).toFixed(1)}" x2="${size - pad}" y2="${py(i).toFixed(1)}" stroke="#CBD5E1" stroke-width="1.8" />`;
+    }
+    let ticks = "";
+    for (let i = -range; i <= range; i++) {
+      if (i !== 0 && i % labelStep === 0) {
+        ticks += `<text x="${px(i).toFixed(1)}" y="${(cy + 34).toFixed(1)}" text-anchor="middle" direction="rtl" font-size="30" font-weight="800" fill="#405266">${arNum(i)}</text>`;
+        ticks += `<text x="${(cx - 12).toFixed(1)}" y="${(py(i) + 10).toFixed(1)}" text-anchor="end" direction="rtl" font-size="30" font-weight="800" fill="#405266">${arNum(i)}</text>`;
+      }
+    }
+    let ptsSvg = "";
+    points.forEach((pt) => {
+      const x = px(pt.x), y = py(pt.y), c = pt.color || "#245A91";
+      ptsSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${c}" stroke="#fff" stroke-width="3.5" />`;
+      ptsSvg += `<text x="${(x + (pt.dx || 0)).toFixed(1)}" y="${(y + (pt.dy !== undefined ? pt.dy : -20)).toFixed(1)}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="${c}">${pt.label}</text>`;
+    });
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="max-height:100%; max-width:100%; width:auto;">
+      <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" fill="#ffffff" stroke="#94A3B8" stroke-width="2" />
+      ${grid}
+      <line x1="${pad - 12}" y1="${cy}" x2="${size - pad + 12}" y2="${cy}" stroke="#172536" stroke-width="4.5" />
+      <text x="${size - pad + 22}" y="${cy - 14}" text-anchor="end" font-size="32" font-weight="900" fill="#173F70">س</text>
+      <line x1="${cx}" y1="${pad - 12}" x2="${cx}" y2="${size - pad + 12}" stroke="#172536" stroke-width="4.5" />
+      <text x="${cx + 22}" y="${pad - 10}" text-anchor="start" font-size="32" font-weight="900" fill="#173F70">ص</text>
+      <text x="${cx + 16}" y="${cy + 34}" text-anchor="start" font-size="30" font-weight="900" fill="#172536">٠</text>
+      ${ticks}${ptsSvg}
+    </svg>`;
+  }
+
+  function wrapSlide(title, bodyHtml, slideMod = "slide--tint") {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="slide-kit.css" />
+  <script defer src="slide-kit.js"><\/script>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide ${slideMod}">
+    <div class="slide__top-band"></div>
+    <div class="slide__side-band"></div>
+    <div class="slide__content">
+      ${bodyHtml}
+    </div>
+  </section>
+</main>
+</body>
+</html>`;
+  }
+
+  function header(title, badgeText, badgeCls = "ds-pill--blue") {
+    return `<header class="ds-slide-header"><h1 class="ds-title">${title}</h1><span class="ds-pill ${badgeCls}">${badgeText}</span></header>`;
+  }
+
+  const SLIDES_CONTENT = [
+    // 01 — العنوان وفكرة الدرس
+    wrapSlide("٠١ — ٣-٦ القياس: المحيط والمساحة", `
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="align-items:center; gap:36px;">
+        <div class="ds-col" style="gap:20px;">
+          <div class="rtl-flow" style="justify-content:flex-start;">
+            <span class="ds-pill ds-pill--red">٣ - ٦</span>
+            <span class="ds-pill ds-pill--blue">الفصل ٣ : المعادلات الخطّيّة والدّوال</span>
+            <span class="ds-pill ds-pill--teal">صفحات ١٢٢ – ١٢٧</span>
+          </div>
+          <h1 class="ds-title ds-title--display">القياس : المحيط والمساحة</h1>
+          <div class="ds-card ds-card--green" data-step="1">
+            <div class="ds-card__title" style="color:var(--ds-green-dark);">فكرة الدّرس</div>
+            <p class="ds-body">أجِدُ مساحة مستطيل ومحيطه، وأستعملهما في حلّ معادلات لإيجاد القياس المجهول.</p>
+          </div>
+          <div class="ds-card ds-card--cream" data-step="2">
+            <div class="ds-card__title" style="color:var(--ds-warning);">المفردات</div>
+            <p class="ds-body"><strong>المحيط</strong> &nbsp;|&nbsp; <strong>المساحة</strong></p>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="width:100%; min-height:280px;">
+          رابط الدّرس الرّقميّ (رمز QR)<br>www.ien.edu.sa
+        </div>
+      </div>`, "slide--blue-wash"),
+
+    // 02 — استعدّ: قياس الصالة الرياضية
+    wrapSlide("٠٢ — استعدّ : الصّالة الرّياضيّة", `
+      ${header("استعدّ — قياس (الصّالة الرّياضيّة)", "صفحة ١٢٢", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--visual" style="gap:22px; align-items:center;">
+        <div class="ds-callout">
+          في بداية حصّة الرّياضة، طلب المعلّم من الطّلّاب الرّكض حول الصّالة الرّياضيّة المستطيلة (<strong>طولها ٣٣ م، وعرضها ٢٨ م</strong>).
+        </div>
+        <div class="ds-image-placeholder" style="min-height:175px;">صورة الصّالة الرّياضيّة ٣٣ م × ٢٨ م (ص ١٢٢)</div>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:22px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-body" style="font-weight:900;">إذا ركض طالب حول الصّالة ٥ مرّات، فما المسافة التي قطعها؟</span></div>
+          <p class="ds-body">المسافة في الدّورة الواحدة = ٣٣ + ٢٨ + ٣٣ + ٢٨ = <strong>١٢٢ م</strong></p>
+          <div class="ds-row ds-row--center" style="gap:16px;">
+            <div class="calc-wrapper" style="padding:8px 14px;">
+              <div class="digit-grid" style="grid-template-columns: repeat(4, 38px);">
+                <div></div><div></div><div class="digit-cell carry">١</div><div></div>
+                <div></div><div class="digit-cell">١</div><div class="digit-cell">٢</div><div class="digit-cell">٢</div>
+                <div class="digit-cell op">×</div><div></div><div></div><div class="digit-cell">٥</div>
+                <div class="digit-line"></div>
+                <div></div><div class="digit-cell hl-green">٦</div><div class="digit-cell hl-green">١</div><div class="digit-cell hl-green">٠</div>
+              </div>
+            </div>
+            <div class="math-box green" style="flex:1;">٥ × ١٢٢ = ٦١٠ أمتار ✓</div>
+          </div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-body" style="font-weight:900;">اشرح كيف تستعمل الضّرب والجمع لإيجاد هذه المسافة؟</span></div>
+          <div class="ds-card ds-card--soft">
+            <p class="ds-body">• محيط الصّالة = ٢(٣٣) + ٢(٢٨) = ٦٦ + ٥٦ = <strong>١٢٢ م</strong></p>
+            <p class="ds-body">• ثمّ نضرب في ٥ دورات: ٥ × ١٢٢ = <strong>٦١٠ أمتار</strong></p>
+          </div>
+          <div class="math-box teal">٥ × ( ٢ × ٣٣ + ٢ × ٢٨ ) = ٦١٠ م ✓</div>
+        </div>
+      </div>`),
+
+    // 03 — مفهوم المحيط ومثال ١ وتحقق (أ)
+    wrapSlide("٠٣ — محيط المستطيل ومثال ١ وتحقّق (أ)", `
+      ${header("محيط المستطيل — مثال ١ وتحقّق (أ)", "صفحة ١٢٢")}
+      <div class="ds-definition">
+        <div class="ds-grid ds-grid--visual" style="align-items:center; gap:20px;">
+          <div>
+            <span class="ds-definition__term">محيط المستطيل:</span>
+            <p class="ds-body">المسافة حول شكل هندسيّ تُسمّى <strong>المحيط</strong>. ومحيط المستطيل (<strong>مح</strong>) هو مِثْلا مجموع الطّول (<strong>ل</strong>) والعرض (<strong>ض</strong>):</p>
+            <div class="math-box" style="margin-top:8px;">مح = ٢ ل + ٢ ض &nbsp;=&nbsp; ٢ ( ل + ض )</div>
+          </div>
+          <div class="ds-visual-panel" style="min-height:165px; padding:10px;">
+            ${rectSvg({ rw: 180, rh: 100, bottomLabel: "ض", sideLabel: "ل", height: 155 })}
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:20px; align-items:stretch;">
+        <div class="ds-example ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ١</span><span class="ds-body" style="font-weight:900;">مستطيل طوله ١٥ سم وعرضه ٤ سم.</span></div>
+          <div class="ds-example__body">
+            <p class="ds-body">مح = ٢(١٥) + ٢(٤) = ٣٠ + ٨</p>
+            <div class="math-box green">مح = ٣٨ سم ✓</div>
+          </div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-pill">تحقّق — أ</span><span class="ds-body" style="font-weight:900;">مستطيل طوله ١٤,٥ سم، وعرضه ١٢,٥ سم.</span></div>
+          <p class="ds-body">مح = ٢(١٤,٥) + ٢(١٢,٥) = ٢٩ + ٢٥</p>
+          <div class="math-box green">مح = ٥٤ سم ✓</div>
+        </div>
+      </div>`),
+
+    // 04 — مثال ٢ (حدائق) وتحقق (ب — إطار)
+    wrapSlide("٠٤ — مثال ٢ (حدائق) وتحقّق (ب — إطار)", `
+      ${header("استعمال المحيط لإيجاد المجهول — مثال ٢ وتحقّق (ب)", "صفحة ١٢٣", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-example ds-col" style="justify-content:space-between;">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ٢ : حدائق</span></div>
+          <div class="ds-example__body">
+            <p class="ds-body">حديقة مستطيلة عرضها <strong>٨ م</strong>، ولدى حامد سياج طوله <strong>٤٠ م</strong>. ما أكبر طول ممكن للحديقة (ل)؟</p>
+            <div class="ds-card ds-card--soft" data-step="1">
+              <p class="ds-body">مح = ٢ ل + ٢ ض ← ٤٠ = ٢ ل + ٢(٨)</p>
+              <p class="ds-body">٤٠ = ٢ ل + ١٦ ← نطرح ١٦: ٢٤ = ٢ ل</p>
+            </div>
+            <div class="math-box green" data-step="2">نقسم على ٢ ← ل = ١٢ م ✓</div>
+          </div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-pill">تحقّق — ب</span><span class="ds-exercise__topic">إطار</span></div>
+          <p class="ds-body">اشترى سالم إطاراً للوحة فنّيّة عرضه <strong>٩٠ سم</strong>، ومحيطه <strong>٤٠٠ سم</strong>. فما طوله (ل)؟</p>
+          <div class="ds-card ds-card--teal" data-step="3">
+            <p class="ds-body">مح = ٢ ل + ٢ ض ← ٤٠٠ = ٢ ل + ٢(٩٠)</p>
+            <p class="ds-body">٤٠٠ = ٢ ل + ١٨٠ ← نطرح ١٨٠: ٢٢٠ = ٢ ل</p>
+          </div>
+          <div class="math-box green" data-step="4">نقسم على ٢ ← ل = ١١٠ سم ✓</div>
+        </div>
+      </div>`),
+
+    // 05 — مفهوم المساحة وإرشادات وحدات المساحة
+    wrapSlide("٠٥ — مفهوم مساحة المستطيل ووحدات المساحة", `
+      ${header("مفهوم أساسيّ : مساحة المستطيل ووحداتها", "صفحة ١٢٣")}
+      <div class="ds-definition">
+        <div class="ds-grid ds-grid--visual" style="align-items:center; gap:20px;">
+          <div>
+            <span class="ds-definition__term">مساحة المستطيل:</span>
+            <p class="ds-body">قياس المنطقة المحصورة داخل المستطيل هي <strong>مساحته</strong>، وتساوي ناتج ضرب طوله (<strong>ل</strong>) في عرضه (<strong>ض</strong>):</p>
+            <div class="math-box green" style="margin-top:10px;">م = ل × ض</div>
+          </div>
+          <div class="ds-visual-panel" style="min-height:175px; padding:10px;">
+            ${rectSvg({ rw: 220, rh: 110, bottomLabel: "ل", sideLabel: "ض", fill: "#93C5FD", height: 165 })}
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-card ds-card--cream ds-grow" style="display:flex; flex-direction:column; justify-content:center;" data-step="1">
+        <div class="ds-card__title" style="color:var(--ds-warning);">إرشادات للدّراسة — وحدات المساحة (تُعطى بالوحدات المربّعة)</div>
+        <div class="ds-grid ds-grid--2" style="align-items:center; gap:20px;">
+          <div>
+            <p class="ds-body">عند إيجاد المساحة فإنّ الوحدات تُضرب أيضاً:</p>
+            <p class="ds-body">م = ٢ سم × ٣ سم = (٢ × ٣) (سم × سم) = <strong>٦ ${pow2("سم")} ✓</strong></p>
+          </div>
+          <div class="ds-visual-panel" style="min-height:195px; padding:8px;">${unitGridSvg()}</div>
+        </div>
+      </div>`),
+
+    // 06 — مثال ٣ (ألعاب) وتحقق (جـ — رخام)
+    wrapSlide("٠٦ — مثال ٣ (ألعاب) وتحقّق (جـ — رخام)", `
+      ${header("إيجاد مساحة المستطيل — مثال ٣ وتحقّق (جـ)", "صفحة ١٢٣", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--sidebar" style="gap:20px; align-items:center;">
+        <div class="ds-example">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ٣ : ألعاب (طاولة لعبة القطار)</span></div>
+          <div class="ds-example__body">
+            <p class="ds-body">أوجِد مساحة طاولة أبعادها <strong>١٢٤ سم</strong> و<strong>٨٩ سم</strong>.</p>
+            <div class="ds-row ds-row--center" style="gap:18px;" data-step="1">
+              <div class="calc-wrapper" style="padding:8px 14px;">
+                <div class="digit-grid" style="grid-template-columns: repeat(6, 36px); gap:2px 4px;">
+                  <div></div><div></div><div></div><div class="digit-cell" style="height:36px;">١</div><div class="digit-cell" style="height:36px;">٢</div><div class="digit-cell" style="height:36px;">٤</div>
+                  <div class="digit-cell op" style="height:36px;">×</div><div></div><div></div><div></div><div class="digit-cell" style="height:36px;">٨</div><div class="digit-cell" style="height:36px;">٩</div>
+                  <div class="digit-line"></div>
+                  <div></div><div></div><div class="digit-cell" style="height:36px;">١</div><div class="digit-cell" style="height:36px;">١</div><div class="digit-cell" style="height:36px;">١</div><div class="digit-cell" style="height:36px;">٦</div>
+                  <div class="digit-cell op" style="height:36px;">+</div><div class="digit-cell" style="height:36px;">٩</div><div class="digit-cell" style="height:36px;">٩</div><div class="digit-cell" style="height:36px;">٢</div><div class="digit-cell" style="height:36px;">٠</div><div></div>
+                  <div class="digit-line"></div>
+                  <div></div><div class="digit-cell hl-green" style="height:36px;">١</div><div class="digit-cell hl-green" style="height:36px;">١</div><div class="digit-cell hl-green" style="height:36px;">٠</div><div class="digit-cell hl-green" style="height:36px;">٣</div><div class="digit-cell hl-green" style="height:36px;">٦</div>
+                </div>
+              </div>
+              <div class="math-box green" style="flex:1;">م = ١١٠٣٦ ${pow2("سم")} ✓</div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="min-height:240px;">صورة طاولة لعبة القطار<br>١٢٤ سم × ٨٩ سم (ص ١٢٣)</div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-pill">تحقّق — جـ</span><span class="ds-exercise__topic">رخام</span><span class="ds-body">قطعة رُخام طولها <strong>١٩ سم</strong>، وعرضها <strong>١٠ سم</strong>. أوجِد مساحة سطحها ومحيطها.</span></div>
+        <div class="ds-grid ds-grid--2" style="gap:18px; margin-top:8px;">
+          <div class="math-box green">المساحة: م = ١٩ × ١٠ = ١٩٠ ${pow2("سم")} ✓</div>
+          <div class="math-box teal">المحيط: مح = ٢(١٩) + ٢(١٠) = ٣٨ + ٢٠ = ٥٨ سم ✓</div>
+        </div>
+      </div>`),
+
+    // 07 — مثال ٤ وتحقق (د)
+    wrapSlide("٠٧ — مثال ٤ وتحقّق (د)", `
+      ${header("استعمال المساحة لإيجاد المجهول — مثال ٤ وتحقّق (د)", "صفحة ١٢٤")}
+      <div class="ds-example">
+        <div class="ds-example__header"><span class="ds-example__heading">مثال ٤</span><span class="ds-body" style="font-weight:900;">مستطيل مساحته ٥٣,٩٤ ${pow2("م")} ، وطوله ٨,٧ م ، احسب عرضه (ض).</span></div>
+        <div class="ds-example__body">
+          <div class="ds-grid ds-grid--2" style="gap:20px; align-items:center;">
+            <div class="ds-col" style="gap:10px;" data-step="1">
+              <div class="math-box">الطّريقة ١: ٥٣,٩٤ = ٨,٧ × ض ← ض = <span class="ar-frac"><span>٥٣,٩٤</span><span>٨,٧</span></span></div>
+              <div class="math-box teal">الطّريقة ٢: <span class="ar-frac"><span>م</span><span>ل</span></span> = ض ← ض = <span class="ar-frac"><span>٥٣,٩٤</span><span>٨,٧</span></span></div>
+            </div>
+            <div class="ds-row ds-row--center" style="gap:16px;" data-step="2">
+              <div class="calc-wrapper" style="padding:8px 12px;">
+                <div class="digit-grid" style="grid-template-columns: 40px 22px 36px 36px 36px 18px 36px;">
+                  <div></div><div></div><div></div><div></div><div class="digit-cell hl-green" style="height:36px;">٦</div><div class="digit-cell comma" style="height:36px;">٫</div><div class="digit-cell hl-green" style="height:36px;">٢</div>
+                  <div class="digit-cell" style="height:36px;">٨٧</div><div class="digit-cell" style="height:36px;">÷</div><div class="digit-cell div-left" style="height:36px;">٥</div><div class="digit-cell div-top" style="height:36px;">٣</div><div class="digit-cell div-top" style="height:36px;">٩</div><div class="digit-cell comma div-top" style="height:36px;">٫</div><div class="digit-cell div-top" style="height:36px;">٤</div>
+                  <div></div><div class="digit-cell op" style="height:36px;">−</div><div class="digit-cell" style="height:36px;">٥</div><div class="digit-cell" style="height:36px;">٢</div><div class="digit-cell" style="height:36px;">٢</div><div></div><div></div>
+                  <div class="digit-line"></div>
+                  <div></div><div></div><div></div><div class="digit-cell" style="height:36px;">١</div><div class="digit-cell" style="height:36px;">٧</div><div></div><div class="digit-cell" style="height:36px;">٤</div>
+                </div>
+              </div>
+              <div class="math-box green" style="flex:1;">ض = ٦,٢ م ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="3">
+        <div class="ds-exercise__header"><span class="ds-pill">تحقّق — د</span><span class="ds-body" style="font-weight:900;">أوجِد طول مستطيل مساحته ١٣٥ ${pow2("م")} ، وعرضه ٩ م.</span></div>
+        <div class="ds-grid ds-grid--2" style="gap:18px; align-items:center; margin-top:8px;">
+          <div class="math-box">١٣٥ = ل × ٩ &nbsp;←&nbsp; ل = ١٣٥ ÷ ٩</div>
+          <div class="math-box green">طول المستطيل = ١٥ م ✓ &nbsp;(١٥ × ٩ = ١٣٥)</div>
+        </div>
+      </div>`),
+
+    // 08 — تأكد: ١ إلى ٣ (المحيط)
+    wrapSlide("٠٨ — تأكّد : المحيط (١ – ٣)", `
+      ${header("تأكّد — أوجِد المحيط والطّول المجهول (١ – ٣)", "صفحة ١٢٤", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:18px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-exercise__topic">المثال ١</span></div>
+          <div class="ds-visual-panel" style="min-height:175px; padding:8px;">${rectSvg({ rw: 180, rh: 120, bottomLabel: "٥ سم", sideLabel: "٤ سم", width: 380, height: 170 })}</div>
+          <p class="ds-body">مح = ٢(٥) + ٢(٤) = ١٠ + ٨</p>
+          <div class="math-box green">مح = ١٨ سم ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-exercise__topic">المثال ١</span></div>
+          <div class="ds-visual-panel" style="min-height:175px; padding:8px;">${rectSvg({ rw: 200, rh: 85, bottomLabel: "٤,٥ سم", sideLabel: "١,٩ سم", width: 380, height: 170 })}</div>
+          <p class="ds-body">مح = ٢(٤,٥) + ٢(١,٩) = ٩ + ٣,٨</p>
+          <div class="math-box green">مح = ١٢,٨ سم ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣</span><span class="ds-exercise__topic">تصوير (المثال ٢)</span></div>
+          <p class="ds-body">صورة عرضها <strong>٥ سم</strong>، ومحيطها <strong>٢٤ سم</strong>. أوجِد طولها (ل).</p>
+          <div class="ds-card ds-card--soft"><p class="ds-body">٢٤ = ٢ ل + ٢(٥)<br>٢٤ = ٢ ل + ١٠ ← ١٤ = ٢ ل</p></div>
+          <div class="math-box green">ل = ٧ سم ✓</div>
+        </div>
+      </div>`),
+
+    // 09 — تأكد: ٤ إلى ٦ (المساحة)
+    wrapSlide("٠٩ — تأكّد : المساحة (٤ – ٦)", `
+      ${header("تأكّد — أوجِد المساحة والعرض المجهول (٤ – ٦)", "صفحة ١٢٤")}
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:18px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤</span><span class="ds-exercise__topic">المثال ٣</span></div>
+          <div class="ds-visual-panel" style="min-height:165px; padding:8px;">${rectSvg({ rw: 210, rh: 70, bottomLabel: "٣,٨ م", sideLabel: "١ م", fill: "#FDE68A", stroke: "#B45309", width: 380, height: 155 })}</div>
+          <p class="ds-body">م = ٣,٨ × ١</p>
+          <div class="math-box green">م = ٣,٨ ${pow2("م")} ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٥</span><span class="ds-exercise__topic">المثال ٣</span></div>
+          <div class="ds-row ds-row--center" style="gap:10px;">
+            <div class="calc-wrapper" style="padding:6px 10px;">
+              <div class="digit-grid" style="grid-template-columns: 34px 34px 18px 34px 34px; gap:2px 4px;">
+                <div></div><div></div><div></div><div class="digit-cell carry" style="height:28px;">١</div><div class="digit-cell carry" style="height:28px;">٢</div>
+                <div></div><div class="digit-cell" style="height:36px;">٥</div><div class="digit-cell comma" style="height:36px;">٫</div><div class="digit-cell" style="height:36px;">٢</div><div class="digit-cell" style="height:36px;">٥</div>
+                <div class="digit-cell op" style="height:36px;">×</div><div></div><div></div><div></div><div class="digit-cell" style="height:36px;">٥</div>
+                <div class="digit-line"></div>
+                <div class="digit-cell hl-green" style="height:36px;">٢</div><div class="digit-cell hl-green" style="height:36px;">٦</div><div class="digit-cell comma" style="height:36px;">٫</div><div class="digit-cell hl-green" style="height:36px;">٢</div><div class="digit-cell hl-green" style="height:36px;">٥</div>
+              </div>
+            </div>
+          </div>
+          <div class="math-box green">٥ × ٥,٢٥ = ٢٦,٢٥ ${pow2("سم")} ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٦</span><span class="ds-exercise__topic">قياس (المثال ٤)</span></div>
+          <p class="ds-body">مستطيل مساحته <strong>٣٠ ${pow2("م")}</strong>، وطوله <strong>٦ م</strong>. أوجِد عرضه (ض).</p>
+          <div class="ds-card ds-card--soft"><p class="ds-body">٣٠ = ٦ × ض ← ض = ٣٠ ÷ ٦</p></div>
+          <div class="math-box green">ض = ٥ م ✓</div>
+        </div>
+      </div>`),
+
+    // 10 — تدرب: المحيط (٧ – ١٢)
+    wrapSlide("١٠ — تدرّب وحلّ المسائل : المحيط (٧ – ١٢)", `
+      ${header("تدرّب وحلّ المسائل — المحيط (٧ – ١٢)", "صفحة ١٢٥", "ds-pill--teal")}
+      <div class="ds-callout" style="padding:8px 20px;"><strong>إرشادات:</strong> ٧–١٠ المثال ١ | ١١–١٢ المثال ٢ | ١٣–١٦ المثال ٣ | ١٧ المثال ٤.</div>
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:14px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٧</span><strong>ل = ١٢ سم ، ض = ٦ سم</strong></div>
+          <p class="ds-body">مح = ٢(١٢) + ٢(٦) = ٢٤ + ١٢</p>
+          <div class="math-box green">= ٣٦ سم ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٨</span><strong>ل = ٣,٨ سم ، ض = ٢,٤ سم</strong></div>
+          <p class="ds-body">مح = ٢(٣,٨) + ٢(٢,٤) = ٧,٦ + ٤,٨</p>
+          <div class="math-box green">= ١٢,٤ سم ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٩</span><strong>ل = ٥,٧٥ م ، ض = ٨ م</strong></div>
+          <p class="ds-body">مح = ٢(٥,٧٥) + ٢(٨) = ١١,٥ + ١٦</p>
+          <div class="math-box green">= ٢٧,٥ م ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٠</span><strong>ل = ٦,٥ سم ، ض = ٥ سم</strong></div>
+          <p class="ds-body">مح = ٢(٦,٥) + ٢(٥) = ١٣ + ١٠</p>
+          <div class="math-box green">= ٢٣ سم ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١١</span><span class="ds-exercise__topic">خياطة</span></div>
+          <p class="ds-body">مح = ١٥٠ سم، ض = ٣٠ سم: ١٥٠ = ٢ ل + ٦٠</p>
+          <div class="math-box green">٢ ل = ٩٠ ← ل = ٤٥ سم ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٢</span><span class="ds-exercise__topic">حدائق</span></div>
+          <p class="ds-body">مح = ٢٨٠ م، ض = ٤٠ م: ٢٨٠ = ٢ ل + ٨٠</p>
+          <div class="math-box green">٢ ل = ٢٠٠ ← ل = ١٠٠ م ✓</div>
+        </div>
+      </div>`),
+
+    // 11 — تدرب: المساحة (١٣ – ١٧)
+    wrapSlide("١١ — تدرّب وحلّ المسائل : المساحة (١٣ – ١٧)", `
+      ${header("تدرّب وحلّ المسائل — المساحة (١٣ – ١٧)", "صفحة ١٢٥")}
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:14px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٣</span><strong>ل = ١٣ سم ، ض = ٦ سم</strong></div>
+          <div class="math-box green">م = ١٣ × ٦ = ٧٨ ${pow2("سم")} ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٤</span><strong>ل = ١١ سم ، ض = ٣ سم</strong></div>
+          <div class="math-box green">م = ١١ × ٣ = ٣٣ ${pow2("سم")} ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٥</span><strong>ل = ٣,٢٥ سم ، ض = ٢ سم</strong></div>
+          <div class="math-box green">م = ٣,٢٥ × ٢ = ٦,٥ ${pow2("سم")} ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٦</span><strong>ل = ٤,٥ م ، ض = ١,٦ م</strong></div>
+          <div class="math-box green">م = ٤,٥ × ١,٦ = ٧,٢ ${pow2("م")} ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="grid-column: span 2; justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٧</span><span class="ds-exercise__topic">رسم</span><span class="ds-body">لوحة مستطيلة طولها <strong>٣,٥ م</strong>، وتغطّي مساحة <strong>٨ ${pow2("م")}</strong>. ما عرضها (ض)؟</span></div>
+          <div class="math-box green">٨ = ٣,٥ × ض ← ض = ٨ ÷ ٣,٥ = ٨٠ ÷ ٣٥ = ١٦ ÷ ٧ ≈ ٢,٢٩ م ✓</div>
+        </div>
+      </div>`),
+
+    // 12 — تدرب: القياس المجهول (١٨ – ١٩)
+    wrapSlide("١٢ — تدرّب : القياس المجهول (١٨ – ١٩)", `
+      ${header("تدرّب وحلّ المسائل — أوجِد القياس المجهول (١٨ – ١٩)", "صفحة ١٢٥", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٨</span><span class="ds-body" style="font-weight:900;">المحيط = ١١٥,٦ م ، ض = ٢٤,٨ م</span></div>
+          <div class="ds-card ds-card--soft" data-step="1">
+            <p class="ds-body">١١٥,٦ = ٢ ل + ٢(٢٤,٨)</p>
+            <p class="ds-body">١١٥,٦ = ٢ ل + ٤٩,٦ ← نطرح ٤٩,٦</p>
+            <p class="ds-body">٦٦,٠ = ٢ ل</p>
+          </div>
+          <div class="math-box green" data-step="2">الطّول ل = ٦٦ ÷ ٢ = ٣٣ م ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٩</span><span class="ds-body" style="font-weight:900;">المساحة = ١٨٩,٢٨ ${pow2("سم")} ، ل = ١٦,٩ سم</span></div>
+          <div class="ds-card ds-card--teal" data-step="3">
+            <p class="ds-body">١٨٩,٢٨ = ١٦,٩ × ض</p>
+            <p class="ds-body">ض = ١٨٩,٢٨ ÷ ١٦,٩ = ١٨٩٢,٨ ÷ ١٦٩</p>
+          </div>
+          <div class="math-box green" data-step="4">العرض ض = ١١,٢ سم ✓ &nbsp;(١٦,٩ × ١١,٢ = ١٨٩,٢٨)</div>
+        </div>
+      </div>`),
+
+    // 13 — تحليل جداول (٢٠ – ٢١)
+    wrapSlide("١٣ — تحليل جداول (٢٠ – ٢١)", `
+      ${header("تحليل جداول — أبعاد حدائق (٢٠ – ٢١)", "صفحة ١٢٥")}
+      <div class="ds-table-wrap">
+        <table class="ds-table ds-table--green">
+          <thead><tr><th>الحديقة</th><th>العرض (م)</th><th>الطّول (م)</th><th data-step="1">المساحة (م = ل × ض)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>صغيرة</strong></td><td>٤٠</td><td>٥٠</td><td data-step="1">٥٠ × ٤٠ = <strong>٢٠٠٠ ${pow2("م")}</strong></td></tr>
+            <tr><td><strong>متوسّطة</strong></td><td>٥٠</td><td>٨٠</td><td data-step="1">٨٠ × ٥٠ = <strong>٤٠٠٠ ${pow2("م")}</strong></td></tr>
+            <tr><td><strong>كبيرة</strong></td><td>٦٠</td><td>١٠٠</td><td data-step="1">١٠٠ × ٦٠ = <strong>٦٠٠٠ ${pow2("م")}</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:22px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٠</span><span class="ds-body" style="font-weight:900;">كم تزيد مساحة الحديقة الكبيرة على الصّغيرة؟</span></div>
+          <div class="math-box green">٦٠٠٠ − ٢٠٠٠ = ٤٠٠٠ ${pow2("م")} ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢١</span><span class="ds-body" style="font-weight:900;">الفدّان ≈ ٤٢٠٠ ${pow2("م")}. كم فدّاناً مساحة المتوسّطة تقريباً؟</span></div>
+          <div class="math-box teal">٤٠٠٠ ÷ ٤٢٠٠ ≈ ٠,٩٥ ≈ ١ فدّان تقريباً ✓</div>
+        </div>
+      </div>`),
+
+    // 14 — تدرب: المحيط أم المساحة أم كليهما (٢٢ – ٢٥)
+    wrapSlide("١٤ — تدرّب : المحيط أو المساحة أم كليهما (٢٢ – ٢٥)", `
+      ${header("حدّد المحيط أو المساحة أو كليهما وحلّها (٢٢ – ٢٥)", "صفحة ١٢٦", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:16px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٢</span><span class="ds-exercise__topic">ورق جدران (المحيط)</span></div>
+          <p class="ds-body">شريط زينة على جدران غرفة (٤ م × ٣ م): يتضمّن <strong>المحيط</strong>.</p>
+          <div class="math-box green">مح = ٢(٤) + ٢(٣) = ١٤ م ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٣</span><span class="ds-exercise__topic">سجّاد (المساحة)</span></div>
+          <p class="ds-body">سجّادة مساحتها ٣٥ ${pow2("م")} وعرضها ٤ م: يتضمّن <strong>المساحة</strong>.</p>
+          <div class="math-box green">٣٥ = ل × ٤ ← ل = ٨,٧٥ م ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٤</span><span class="ds-exercise__topic">سياج (كليهما: المساحة ثمّ المحيط)</span></div>
+          <p class="ds-body">طولها ١٥ م ومساحتها ١٦٥ ${pow2("م")}: ض = ١٦٥ ÷ ١٥ = <strong>١١ م</strong>.</p>
+          <div class="math-box green">مح = ٢(١٥) + ٢(١١) = ٥٢ م ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="4">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٥</span><span class="ds-exercise__topic">هندسة : صيغتا المربّع (ضلعه س)</span></div>
+          <div class="math-box teal">المحيط: مح = ٤ س &nbsp;|&nbsp; المساحة: م = ${pow2("س")} ✓</div>
+        </div>
+      </div>`),
+
+    // 15 — مهارات التفكير العليا: ٢٦ إلى ٢٨
+    wrapSlide("١٥ — مهارات التّفكير العليا (٢٦ – ٢٨)", `
+      ${header("مسائل مهارات التّفكير العليا (٢٦ – ٢٨)", "صفحة ١٢٦")}
+      <div class="ds-exercise" data-step="1">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٢٦</span><span class="ds-exercise__topic">مسألة مفتوحة</span><span class="ds-body">ارسم ثلاثة مستطيلات مختلفة، مساحة كلّ منها ٢٤ ${pow2("سم")}، واذكر أبعادها:</span></div>
+        <div class="ds-visual-panel" style="min-height:175px; padding:6px;">${threeRects24Svg()}</div>
+      </div>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:18px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٧</span><span class="ds-exercise__topic">حسّ عدديّ</span><span class="ds-body">إذا أصبح عرض المستطيل مِثْلَي العرض الأصليّ:</span></div>
+          <div class="math-box">• <strong>المساحة</strong> تصبح مِثْلَي الأصليّة.<br>• <strong>المحيط</strong> يزداد بمقدار مِثْلَي العرض الأصليّ ✓.</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٨</span><span class="ds-exercise__topic">حسّ عدديّ</span><span class="ds-body">إذا أصبح طول ضلع المربّع مِثْلَي الطّول الأصليّ:</span></div>
+          <div class="math-box green">• <strong>المحيط</strong> يتضاعف (مِثْلا الأصليّ).<br>• <strong>المساحة</strong> تصبح ٤ أمثال الأصليّة ✓.</div>
+        </div>
+      </div>`),
+
+    // 16 — مهارات التفكير العليا: ٢٩ و ٣٠
+    wrapSlide("١٦ — مهارات التّفكير العليا (٢٩ – ٣٠)", `
+      ${header("مسائل مهارات التّفكير العليا (٢٩ – ٣٠)", "صفحة ١٢٦")}
+      <div class="ds-exercise" data-step="1">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٢٩</span><span class="ds-exercise__topic">تحدّ</span><span class="ds-body">مستطيل عرضه ض، وطوله أكبر بوحدة من ٣ أمثال عرضه. اكتب عبارةً تمثّل محيطه.</span></div>
+        <div class="math-box green" style="margin-top:8px;">الطّول ل = ٣ ض + ١ &nbsp;←&nbsp; مح = ٢(٣ ض + ١) + ٢ ض = ٦ ض + ٢ + ٢ ض = <strong>٨ ض + ٢</strong> ✓</div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٣٠</span><span class="ds-exercise__topic">اكتب</span><span class="ds-body">هل الجملة صحيحة؟ «المستطيل الأكبر مساحةً من بين المستطيلات التي محيطها ٢٤ سم، هو مربّع.»</span></div>
+        <div class="ds-table-wrap" style="margin-top:8px;">
+          <table class="ds-table">
+            <thead><tr><th>الأبعاد (ل × ض)</th><th>١١ × ١</th><th>١٠ × ٢</th><th>٩ × ٣</th><th>٨ × ٤</th><th>٧ × ٥</th><th>٦ × ٦ (مربّع)</th></tr></thead>
+            <tbody><tr><td><strong>المساحة (${pow2("سم")})</strong></td><td>١١</td><td>٢٠</td><td>٢٧</td><td>٣٢</td><td>٣٥</td><td style="background:var(--ds-green-soft);"><strong>٣٦ (الأكبر) ✓</strong></td></tr></tbody>
+          </table>
+        </div>
+        <div class="math-box green" style="margin-top:8px;">نعم، الجملة صحيحة ✓</div>
+      </div>`),
+
+    // 17 — تدريب على اختبار (٣١ – ٣٢)
+    wrapSlide("١٧ — تدريب على اختبار (٣١ – ٣٢)", `
+      ${header("تدريب على اختبار (السّؤالان ٣١ – ٣٢)", "صفحة ١٢٧", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣١</span><span class="ds-body" style="font-weight:800;">حديقة (٨ م × ٥ م) وبداخلها مربّعان متطابقان (س م). ما المساحة غير المظلّلة؟</span></div>
+          <div class="ds-visual-panel" style="min-height:210px; padding:6px;">${gardenTwoSquaresSvg()}</div>
+          <div class="ds-grid ds-grid--2" style="gap:8px;" data-step="1">
+            <div class="ds-card ds-card--green"><p class="ds-body"><strong>أ) (٤٠ − ٢ ${pow2("س")}) ${pow2("م")} ✓</strong></p></div>
+            <div class="ds-card"><p class="ds-body">ب) (٤٠ − س) ${pow2("م")}</p></div>
+            <div class="ds-card"><p class="ds-body">جـ) (٤٠ + س) ${pow2("م")}</p></div>
+            <div class="ds-card"><p class="ds-body">د) (٤٠ − ${pow2("س")}) ${pow2("م")}</p></div>
+          </div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٢</span><span class="ds-body" style="font-weight:800;">عرض المستطيل ٤,٧٥ سم وطوله ل ومحيطه م. أيّ ممّا يأتي يمثّل المحيط؟</span></div>
+          <div class="ds-visual-panel" style="min-height:170px; padding:6px;">${rectSvg({ rw: 220, rh: 100, bottomLabel: "ل", sideLabel: "٤,٧٥ سم", fill: "#fff", width: 420, height: 155 })}</div>
+          <div class="ds-grid ds-grid--2" style="gap:8px;" data-step="2">
+            <div class="ds-card"><p class="ds-body">أ) م = ٤,٧٥ + <span class="ar-frac"><span>ل</span><span>٢</span></span></p></div>
+            <div class="ds-card"><p class="ds-body">ب) م = ٤,٧٥ − ل</p></div>
+            <div class="ds-card ds-card--green"><p class="ds-body"><strong>جـ) م = ٩,٥ + ٢ ل ✓</strong></p></div>
+            <div class="ds-card"><p class="ds-body">د) م = ٩,٥ − ٢ ل</p></div>
+          </div>
+        </div>
+      </div>`),
+
+    // 18 — مراجعة تراكمية (٣٣ – ٣٦)
+    wrapSlide("١٨ — مراجعة تراكميّة (٣٣ – ٣٦)", `
+      ${header("مراجعة تراكميّة — المعادلات (٣٣ – ٣٦)", "صفحة ١٢٧")}
+      <div class="ds-grid ds-grid--3" style="gap:16px;" data-step="1">
+        <div class="ds-exercise"><div class="ds-exercise__header"><span class="ds-exercise__number">٣٣</span><strong>٥ د + ١٢ = ٢</strong></div><p class="ds-body">٥ د = −١٠</p><div class="math-box green">د = −٢ ✓</div></div>
+        <div class="ds-exercise"><div class="ds-exercise__header"><span class="ds-exercise__number">٣٤</span><strong>١٣ − ف = ٧</strong></div><p class="ds-body">١٣ − ٧ = ف</p><div class="math-box green">ف = ٦ ✓</div></div>
+        <div class="ds-exercise"><div class="ds-exercise__header"><span class="ds-exercise__number">٣٥</span><strong>١٠ = ٢ ل + ٣</strong></div><p class="ds-body">٧ = ٢ ل</p><div class="math-box green">ل = ٣,٥ ✓</div></div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٣٦</span><span class="ds-exercise__topic">جبر (الدرس ٣-٣)</span><span class="ds-body">دفع عصام <strong>١١,٢٥ ريالاً</strong> ثمناً لـ <strong>٥ أقلام</strong> من النّوع نفسه. أوجد ثمن القلم الواحد (ق).</span></div>
+        <div class="ds-row ds-row--center" style="gap:24px; margin-top:8px;">
+          <div class="math-box" style="flex:1;">٥ ق = ١١,٢٥ &nbsp;←&nbsp; ق = ١١,٢٥ ÷ ٥</div>
+          <div class="calc-wrapper" style="padding:8px 14px;">
+            <div class="digit-grid" style="grid-template-columns: 34px 20px 36px 36px 18px 36px 36px;">
+              <div></div><div></div><div></div><div class="digit-cell hl-green" style="height:36px;">٢</div><div class="digit-cell comma" style="height:36px;">٫</div><div class="digit-cell hl-green" style="height:36px;">٢</div><div class="digit-cell hl-green" style="height:36px;">٥</div>
+              <div class="digit-cell" style="height:36px;">٥</div><div class="digit-cell" style="height:36px;">÷</div><div class="digit-cell div-left" style="height:36px;">١</div><div class="digit-cell div-top" style="height:36px;">١</div><div class="digit-cell comma div-top" style="height:36px;">٫</div><div class="digit-cell div-top" style="height:36px;">٢</div><div class="digit-cell div-top" style="height:36px;">٥</div>
+              <div></div><div class="digit-cell op" style="height:36px;">−</div><div class="digit-cell" style="height:36px;">١</div><div class="digit-cell" style="height:36px;">٠</div><div></div><div></div><div></div>
+              <div class="digit-line"></div>
+              <div></div><div></div><div></div><div class="digit-cell" style="height:36px;">١</div><div></div><div class="digit-cell" style="height:36px;">٢</div><div class="digit-cell" style="height:36px;">٥</div>
+            </div>
+          </div>
+          <div class="math-box green">ثمن القلم = ٢,٢٥ ريال ✓</div>
+        </div>
+      </div>`),
+
+    // 19 — مراجعة تراكمية (٣٧ – ٤٠)
+    wrapSlide("١٩ — مراجعة تراكميّة (٣٧ – ٤٠)", `
+      ${header("مراجعة تراكميّة — الضّرب والتّخمين والتّحقّق (٣٧ – ٤٠)", "صفحة ١٢٧")}
+      <div class="ds-grid ds-grid--3" style="gap:16px;" data-step="1">
+        <div class="ds-exercise"><div class="ds-exercise__header"><span class="ds-exercise__number">٣٧</span><strong>١٤ (−٥)</strong></div><div class="math-box red">= −٧٠ ✓</div></div>
+        <div class="ds-exercise"><div class="ds-exercise__header"><span class="ds-exercise__number">٣٨</span><strong>(−٣)×(−٣)×(−٣)</strong></div><div class="math-box red">= −٢٧ ✓</div></div>
+        <div class="ds-exercise"><div class="ds-exercise__header"><span class="ds-exercise__number">٣٩</span><strong>−١٠ (٢) (−٨)</strong></div><div class="math-box green">= ١٦٠ ✓</div></div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٤٠</span><span class="ds-exercise__topic">أعمار (الدرس ١-٤)</span><span class="ds-body">مجموع عمري سعاد ومها <strong>٢٦ سنة</strong>، وسعاد أكبر من مها بـ <strong>٤ سنوات</strong>. استعمل التّخمين والتّحقّق لإيجاد عمر مها.</span></div>
+        <div class="ds-table-wrap" style="margin-top:8px;">
+          <table class="ds-table">
+            <thead><tr><th>عمر مها</th><th>عمر سعاد (مها + ٤)</th><th>المجموع</th><th>التّحقّق (هل يساوي ٢٦؟)</th></tr></thead>
+            <tbody>
+              <tr><td>١٠</td><td>١٤</td><td>٢٤</td><td>أقلّ من ٢٦ (نزيد التّخمين)</td></tr>
+              <tr style="background:var(--ds-green-soft);"><td><strong>١١</strong></td><td><strong>١٥</strong></td><td><strong>٢٦</strong></td><td><strong>عمر مها = ١١ سنة ✓</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`),
+
+    // 20 — الاستعداد للدرس اللاحق (٤١ – ٤٤)
+    wrapSlide("٢٠ — الاستعداد للدّرس اللّاحق (٤١ – ٤٤)", `
+      ${header("الاستعداد للدّرس اللّاحق — المستوى الإحداثيّ (٤١ – ٤٤)", "صفحة ١٢٧", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <p class="ds-body"><strong>مهارة سابقة (الدرس ٢-٣):</strong> مثّل كلّ نقطة على المستوى الإحداثيّ وسمّها:</p>
+          <div class="ds-exercise" data-step="1"><div class="ds-exercise__header"><span class="ds-exercise__number">٤١</span><strong>(−٤ ، ٢)</strong></div><p class="ds-body">٤ وحدات يساراً، ووحدتان أعلى (الرّبع الثّاني ✓).</p></div>
+          <div class="ds-exercise" data-step="2"><div class="ds-exercise__header"><span class="ds-exercise__number">٤٢</span><strong>(٣ ، −١)</strong></div><p class="ds-body">٣ وحدات يميناً، ووحدةً واحدةً أسفل (الرّبع الرّابع ✓).</p></div>
+          <div class="ds-exercise" data-step="3"><div class="ds-exercise__header"><span class="ds-exercise__number">٤٣</span><strong>(−٣ ، −٤)</strong></div><p class="ds-body">٣ وحدات يساراً، و ٤ وحدات أسفل (الرّبع الثّالث ✓).</p></div>
+          <div class="ds-exercise" data-step="4"><div class="ds-exercise__header"><span class="ds-exercise__number">٤٤</span><strong>(٢ ، ٠)</strong></div><p class="ds-body">وحدتان يميناً على محور س (على محور السّينات ✓).</p></div>
+        </div>
+
+        <div class="ds-visual-panel" style="min-height:610px;">
+          ${coordPlaneSvg({
+            range: 5, labelStep: 2, size: 610,
+            points: [
+              { x: -4, y: 2, label: "٤١) (−٤،٢)", color: "#245A91", dx: 24, dy: -20 },
+              { x: 3, y: -1, label: "٤٢) (٣،−١)", color: "#D94D4D", dx: -16, dy: 38 },
+              { x: -3, y: -4, label: "٤٣) (−٣،−٤)", color: "#087B7D", dx: 22, dy: 36 },
+              { x: 2, y: 0, label: "٤٤) (٢،٠)", color: "#4F7F20", dx: 0, dy: -22 }
+            ]
+          })}
+        </div>
+      </div>`),
+
+    // 21 — ملخص الدرس والختام
+    wrapSlide("٢١ — ملخّص الدّرس والختام", `
+      ${header("ملخّص الدّرس ٣ - ٦ : القياس (المحيط والمساحة)", "ختام الدّرس", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2" style="gap:24px;" data-step="1">
+        <div class="ds-card ds-card--soft">
+          <div class="ds-card__title">المحيط (المسافة حول الشّكل)</div>
+          <p class="ds-body">• المستطيل: <strong>مح = ٢ ل + ٢ ض</strong> = ٢(ل + ض)</p>
+          <p class="ds-body">• المربّع: <strong>مح = ٤ س</strong></p>
+          <p class="ds-body">• وحدته: وحدة طول (سم ، م ، كلم).</p>
+        </div>
+        <div class="ds-card ds-card--teal">
+          <div class="ds-card__title">المساحة (قياس المنطقة الدّاخليّة)</div>
+          <p class="ds-body">• المستطيل: <strong>م = ل × ض</strong></p>
+          <p class="ds-body">• المربّع: <strong>م = ${pow2("س")}</strong></p>
+          <p class="ds-body">• وحدتها: وحدة مربّعة (${pow2("سم")} ، ${pow2("م")}).</p>
+        </div>
+      </div>
+      <div class="ds-card ds-card--green ds-center ds-grow" style="justify-content:center;" data-step="2">
+        <h2 class="ds-heading" style="color:var(--ds-green-dark);">أحسنت! أتممت الدّرس ٣ - ٦ : القياس (المحيط والمساحة) بنجاح</h2>
+        <p class="ds-body" style="margin-top:10px;">أنت مستعدّ الآن للدّرس ٣ - ٧ : <strong>التمثيل البيانيّ للدّوال</strong>.</p>
+      </div>`)
+  ];
+
+  // CRC32 + PKZIP Store Builder (يدعم أسماء الملفات العربية UTF-8 بدون مكتبات خارجية)
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function makeZip(entries) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const item of entries) {
+      const nameB = enc.encode(item.name);
+      const dataB = enc.encode(item.content);
+      const crc = crc32(dataB);
+
+      const lh = new ArrayBuffer(30 + nameB.length);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, dataB.length, true);
+      lv.setUint32(22, dataB.length, true);
+      lv.setUint16(26, nameB.length, true);
+      lv.setUint16(28, 0, true);
+      new Uint8Array(lh, 30).set(nameB);
+
+      const ch = new ArrayBuffer(46 + nameB.length);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, dataB.length, true);
+      cv.setUint32(24, dataB.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      new Uint8Array(ch, 46).set(nameB);
+
+      localParts.push(new Uint8Array(lh), dataB);
+      centralParts.push(new Uint8Array(ch));
+      offset += 30 + nameB.length + dataB.length;
+    }
+
+    const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: "application/zip" });
+  }
+
+  document.getElementById("dlBtn").addEventListener("click", () => {
+    const entries = [
+      { name: "player.html", content: buildPlayerHtml() },
+      { name: "slide-kit.css", content: SLIDE_KIT_CSS },
+      { name: "slide-kit.js", content: SLIDE_KIT_JS },
+      {
+        name: "index_entry.json",
+        content: JSON.stringify({
+          folder: FOLDER_NAME,
+          title: "الفصل ٣ : الجبر — ٣-٦ القياس: المحيط والمساحة (ص ١٢٢–١٢٧)",
+          slides: SLIDE_FILES
+        }, null, 2)
+      }
+    ];
+    SLIDE_FILES.forEach((fname, i) => entries.push({ name: fname, content: SLIDES_CONTENT[i] }));
+
+    const blob = makeZip(entries);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ch3_L6_perimeter_and_area_slides.zip";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    document.getElementById("log").textContent = "تم إنشاء وتنزيل الحزمة بنجاح (" + entries.length + " ملفاً).";
+  });
+})();
+</script>
+</body>
+</html>

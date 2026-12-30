@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نشاط — استعمال النماذج لضرب الكسور</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 50px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 44px 76px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill { font-size: 30px; padding: 8px 24px; min-height: 50px; }
+  .ds-slide-header { margin-bottom: 20px; }
+  .ds-slide-footer { padding-top: 12px; font-size: 30px; color: #526779; }
+  .ds-slide-header__section { font-size: 30px; }
+  .eq { display: inline-flex; align-items: center; justify-content: center; gap: 12px; direction: rtl; font-weight: 800; font-size: 36px; }
+  .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.08; min-width: 1.3em; margin-inline: 4px; font-weight: 800; }
+  .fr > span:first-child { border-bottom: 3px solid currentColor; padding: 0 8px 3px; width: 100%; text-align: center; }
+  .fr > span:last-child { padding: 3px 8px 0; width: 100%; text-align: center; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span>الدرس ١-٣ — ص ٢٣</span></div>
+        <span class="ds-pill ds-pill--teal">نشاط</span>
+      </header>
+      <h1 class="ds-title" style="margin-bottom:14px;">استعمال النماذج لإيجاد ناتج الضرب</h1>
+      <p class="ds-body" style="font-size:33px; margin-bottom:24px;">يمكنك استعمال النماذج لإيجاد (<span class="eq"><span class="fr"><span>١</span><span>٣</span></span> الـ <span class="fr"><span>٢</span><span>٥</span></span></span>)، النموذج أدناه يوضّح ناتج ضرب <span class="eq"><span class="fr"><span>١</span><span>٣</span></span> × <span class="fr"><span>٢</span><span>٥</span></span></span>:</p>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:40px; align-items:center;">
+        <div class="rv" data-k="1">
+          <div class="ds-card ds-card--soft ds-text-center" style="padding:28px;">
+            <p class="ds-body" style="font-size:31px; font-weight:800; color:var(--ds-blue-dark); margin-bottom:14px;">١) ارسم مستطيلاً مقسماً إلى ٥ أعمدة،<br>وظلّل خُمسين باللون الأزرق.</p>
+            <svg width="520" height="260" viewBox="0 0 520 260" style="display:block; margin:0 auto;">
+              <text x="390" y="36" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#173F70" text-anchor="middle">٢ / ٥</text>
+              <rect x="60" y="52" width="400" height="180" fill="#fff" stroke="#173F70" stroke-width="4"/>
+              <rect x="300" y="52" width="160" height="180" fill="#6CB4D8" opacity="0.85"/>
+              <line x1="140" y1="52" x2="140" y2="232" stroke="#173F70" stroke-width="3"/>
+              <line x1="220" y1="52" x2="220" y2="232" stroke="#173F70" stroke-width="3"/>
+              <line x1="300" y1="52" x2="300" y2="232" stroke="#173F70" stroke-width="3"/>
+              <line x1="380" y1="52" x2="380" y2="232" stroke="#173F70" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="rv" data-k="2">
+          <div class="ds-card ds-card--cream ds-text-center" style="padding:28px;">
+            <p class="ds-body" style="font-size:31px; font-weight:800; color:#6D571B; margin-bottom:14px;">٢) قسّم المستطيل إلى ٣ صفوف،<br>وظلّل ثُلث المستطيل باللون الأصفر.</p>
+            <svg width="560" height="260" viewBox="0 0 560 260" style="display:block; margin:0 auto;">
+              <text x="50" y="96" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#4F7F20" text-anchor="middle">١/٣</text>
+              <rect x="90" y="52" width="400" height="180" fill="#fff" stroke="#173F70" stroke-width="4"/>
+              <rect x="330" y="52" width="160" height="180" fill="#6CB4D8" opacity="0.8"/>
+              <rect x="90" y="52" width="400" height="60" fill="#F2CE69" opacity="0.78"/>
+              <rect x="330" y="52" width="160" height="60" fill="#65A83E" opacity="0.92"/>
+              <line x1="170" y1="52" x2="170" y2="232" stroke="#173F70" stroke-width="3"/>
+              <line x1="250" y1="52" x2="250" y2="232" stroke="#173F70" stroke-width="3"/>
+              <line x1="330" y1="52" x2="330" y2="232" stroke="#173F70" stroke-width="3"/>
+              <line x1="410" y1="52" x2="410" y2="232" stroke="#173F70" stroke-width="3"/>
+              <line x1="90" y1="112" x2="490" y2="112" stroke="#173F70" stroke-width="3"/>
+              <line x1="90" y1="172" x2="490" y2="172" stroke="#173F70" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="rv" data-k="3" style="margin-top:20px;">
+        <div class="ds-card ds-card--green" style="padding:22px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+          <div style="display:flex; align-items:center; gap:18px;">
+            <span class="ds-exercise__number" style="width:52px;height:52px;font-size:30px;">١</span>
+            <p class="ds-body" style="font-size:33px; font-weight:800;">تمثل المنطقة الخضراء (تقاطع اللونين) ناتج الضرب. ما ناتج <span class="eq"><span class="fr"><span>١</span><span>٣</span></span> × <span class="fr"><span>٢</span><span>٥</span></span></span> ؟</p>
+          </div>
+          <div class="ds-pill ds-pill--teal" style="font-size:36px; padding:10px 30px;">٢ جزء من ١٥ = <span class="eq" style="color:#fff;"><span class="fr"><span>٢</span><span>١٥</span></span></span></div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>نشاط النمذجة</span>
+        <span class="ds-slide-footer__page">٢</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  var W=1920,H=1080,slideEl=document.querySelector(".slide");
+  function fit(){slideEl.style.transform="scale("+Math.min(window.innerWidth/W,window.innerHeight/H)+")";}
+  window.addEventListener("resize",fit);fit();
+  function send(msg){try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},msg),"*");}catch(e){}}
+  var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK=els.reduce(function(m,el){return Math.max(m,Number(el.dataset.k)||0);},0);
+  var step=0;
+  function apply(){els.forEach(function(el){el.classList.toggle("on",(Number(el.dataset.k)||0)<=step);});send({type:"state",step:step});}
+  function meta(){send({type:"meta",steps:maxK+1,title:document.title});}
+  window.addEventListener("message",function(e){
+    var d=e.data;if(!d||d.source!=="mathslides-player")return;
+    if(d.verb==="hello"){meta();apply();}
+    else if(d.verb==="next"){if(step<maxK){step++;apply();}}
+    else if(d.verb==="prev"){if(step>0){step--;apply();}}
+    else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();}
+    else if(d.verb==="reset"){step=0;apply();}
+  });
+  var last=0;
+  function act(){var n=Date.now();if(n-last<200)return;last=n;send({type:"activity"});}
+  ["mousemove","pointerdown","keydown","wheel","touchstart"].forEach(function(ev){window.addEventListener(ev,act,{passive:true});});
+  meta();apply();
+})();
+</script>
+</body>
+</html>

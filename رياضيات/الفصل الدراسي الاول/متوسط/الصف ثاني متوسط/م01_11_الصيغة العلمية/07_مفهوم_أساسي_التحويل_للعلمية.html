@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحويل الصيغة القياسية للصيغة العلمية</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px;
+    --ds-slide-gutter-x: 80px; --ds-slide-gutter-y: 62px;
+    transform-origin: center center;
+  }
+  .ds-slide-header { margin-bottom: 24px; }
+  .ds-slide-footer { padding-top: 14px; font-size: 30px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .mx-num{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span>المفهوم الأساسي — صفحة ٥٤</span></div>
+        <span class="ds-pill ds-pill--blue">مفهوم أساسي</span>
+      </header>
+
+      <div class="ds-col ds-grow ds-gap-4">
+        <h2 class="ds-title">تحويل الصيغة القياسية للصيغة العلمية</h2>
+        <p class="ds-subtitle">لكتابة العدد بالصيغة العلمية، اتبع الخطوات الآتية:</p>
+
+        <div class="ds-rule ds-col ds-gap-4">
+          <div class="rv ds-step" data-k="1">
+            <span class="ds-step__number">١</span>
+            <p class="ds-step__body"><strong>حرّك الفاصلة العشرية</strong> ليكون موقعها عن يمين أول منزلة غير صفرية من اليسار.</p>
+          </div>
+          <div class="rv ds-step" data-k="2">
+            <span class="ds-step__number">٢</span>
+            <p class="ds-step__body"><strong>عدّ المنازل</strong> التي حرّكت فيها الفاصلة العشرية (هذه تمثل القيمة المطلقة للأس).</p>
+          </div>
+          <div class="rv ds-step" data-k="3">
+            <span class="ds-step__number">٣</span>
+            <p class="ds-step__body"><strong>أوجد قوة العدد <span class="mx-num">١٠</span>:</strong> إذا كانت القيمة المطلقة للعدد الأصلي بين الصفر والواحد فإن الأس يكون <strong>سالباً</strong>، وبغير ذلك يكون الأس <strong>موجباً</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>١ - ٩ الصيغة العلمية</span>
+        <span class="ds-slide-footer__page ds-number">٧</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

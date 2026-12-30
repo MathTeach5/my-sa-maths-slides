@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص الدرس — جمع الأعداد النسبية ذات المقامات المتشابهة وطرحها</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide { position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px; width: 1920px; height: 1080px; aspect-ratio: auto; font-size: 30px; --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px; --ds-text-lg: 38px; --ds-text-xl: 50px; transform-origin: center center; }
+  .slide__content { padding: 48px 76px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .fr { display:inline-grid; grid-template-rows:auto 3px auto; justify-items:center; align-items:center; vertical-align:middle; padding-inline:6px; line-height:1.12; font-weight:700; min-width:1.25em; font-size:34px; }
+  .fr .bar { width:100%; height:3px; background:currentColor; margin:2px 0; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:26px;">
+        <div class="ds-slide-header__section"><span class="ds-pill ds-pill--blue" style="font-size:32px; padding:10px 26px;">ملخص الدرس</span><span style="font-size:34px;">١-٥ جمع الأعداد النسبية ذات المقامات المتشابهة وطرحها</span></div>
+        <span class="ds-pill ds-pill--teal" style="font-size:30px;">خاتمة</span>
+      </header>
+      <div class="ds-grid ds-grid--3" style="gap:28px; flex:1; align-items:stretch;">
+        <div class="rv ds-card ds-card--teal" data-k="1" style="display:flex; flex-direction:column; gap:18px; padding:34px;">
+          <span class="ds-pill ds-pill--teal" style="font-size:30px;">١</span>
+          <h3 class="ds-card__title" style="font-size:36px;">الكسور المتشابهة</h3>
+          <p class="ds-body" style="font-size:32px;">نجمع أو نطرح البسوط فقط، ونُبقي المقام المشترك كما هو، ثم نبسّط الناتج.</p>
+          <div style="margin-top:auto; text-align:center; padding:18px; background:#fff; border-radius:16px; font-size:34px; font-weight:800;">
+            <span class="fr"><span>أ</span><span class="bar"></span><span>جـ</span></span> ± <span class="fr"><span>ب</span><span class="bar"></span><span>جـ</span></span> = <span class="fr"><span>أ ± ب</span><span class="bar"></span><span>جـ</span></span>
+          </div>
+        </div>
+        <div class="rv ds-card ds-card--green" data-k="2" style="display:flex; flex-direction:column; gap:18px; padding:34px;">
+          <span class="ds-pill" style="font-size:30px;">٢</span>
+          <h3 class="ds-card__title" style="font-size:36px;">الأعداد الكسرية</h3>
+          <p class="ds-body" style="font-size:32px;">نجمع أو نطرح الأعداد الصحيحة منفصلةً والكسور ذات المقامات المتشابهة منفصلةً، ثم نبسّط.</p>
+          <div style="margin-top:auto; text-align:center; padding:18px; background:#fff; border-radius:16px; font-size:31px; font-weight:800; color:var(--ds-green-dark);">لا تنسَ إعادة التجميع عند الحاجة!</div>
+        </div>
+        <div class="rv ds-card ds-card--cream" data-k="3" style="display:flex; flex-direction:column; gap:18px; padding:34px;">
+          <span class="ds-pill ds-pill--red" style="font-size:30px;">٣</span>
+          <h3 class="ds-card__title" style="font-size:36px;">قواعد الإشارات</h3>
+          <p class="ds-body" style="font-size:32px;">تُطبَّق قواعد جمع الأعداد الصحيحة وطرحها لتحديد إشارة الناتج بدقة.</p>
+          <div style="margin-top:auto; text-align:center; padding:18px; background:#fff; border-radius:16px; font-size:31px; font-weight:800; color:#6D571B;">الخطوة التالية: المقامات المختلفة</div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>جمع الأعداد النسبية ذات المقامات المتشابهة وطرحها</span>
+        <span class="ds-slide-footer__page" style="font-size:30px;">٣٢</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){ "use strict"; var W=1920,H=1080,sEl=document.querySelector(".slide"); function fit(){ sEl.style.transform="scale("+Math.min(window.innerWidth/W,window.innerHeight/H)+")"; } window.addEventListener("resize",fit); fit(); function send(m){ try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},m),"*");}catch(e){} } var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]")), maxK=els.reduce(function(m,e){return Math.max(m,Number(e.dataset.k)||0);},0), step=0; function apply(){ els.forEach(function(e){e.classList.toggle("on",(Number(e.dataset.k)||0)<=step);}); send({type:"state",step:step}); } function meta(){ send({type:"meta",steps:maxK+1,title:document.title}); } window.addEventListener("message",function(e){ var d=e.data; if(!d||d.source!=="mathslides-player") return; if(d.verb==="hello"){meta();apply();} else if(d.verb==="next"){if(step<maxK){step++;apply();}} else if(d.verb==="prev"){if(step>0){step--;apply();}} else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();} else if(d.verb==="reset"){step=0;apply();} }); meta(); apply(); })();
+</script>
+</body>
+</html>

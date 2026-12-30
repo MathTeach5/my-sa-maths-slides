@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأكد — السؤال ٥ (الأسرة)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-grid; grid-template-rows: auto 3px auto; align-items: center; text-align: center; line-height: 1.02; min-width: 1.25em; vertical-align: middle; font-weight: 800; }
+  .frac > span:nth-child(2) { height: 3px; background: currentColor; }
+  .ds-table th, .ds-table td { font-size: 31px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:52px 76px;">
+      <header class="ds-slide-header" style="margin-bottom:20px;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill" style="background:#E6A100;font-size:32px;padding:10px 28px;">تأكد — سؤال ٥</span>
+          <h1 class="ds-title" style="font-size:44px;">الأسرة: معدل الإنجاب الإجمالي</h1>
+        </div>
+        <span class="ds-pill ds-pill--blue" style="font-size:30px;padding:10px 26px;">ص ٢٠</span>
+      </header>
+      <div class="ds-callout" style="font-size:32px;margin-bottom:22px;">
+        يبيّن الجدول أدناه معدل الإنجاب الإجمالي في إحدى الدول. رتّب هذه المعدلات <strong>من الأصغر إلى الأكبر</strong>.
+      </div>
+      <div class="ds-table-wrap" style="margin-bottom:24px;">
+        <table class="ds-table">
+          <thead><tr><th>السنة</th><th>المعدل</th><th>العشري</th><th>السنة</th><th>المعدل</th><th>العشري</th></tr></thead>
+          <tbody>
+            <tr><td>١٤٣٣</td><td>١٫٧٦</td><td class="rv" data-k="1"><strong>١٫٧٦</strong></td><td>١٤٣٦</td><td>١٫٦٥</td><td class="rv" data-k="1"><strong>١٫٦٥</strong></td></tr>
+            <tr><td>١٤٣٤</td><td>١ <span class="frac"><span>١٨</span><span></span><span>٢٥</span></span></td><td class="rv" data-k="1"><strong>١٫٧٢</strong></td><td>١٤٣٧</td><td>١٫٦١</td><td class="rv" data-k="1"><strong>١٫٦١</strong></td></tr>
+            <tr><td>١٤٣٥</td><td>١ <span class="frac"><span>٩</span><span></span><span>١٣</span></span></td><td class="rv" data-k="1"><strong>≈ ١٫٦٩٢</strong></td><td>١٤٣٨</td><td>١ <span class="frac"><span>٢٩</span><span></span><span>٥٠</span></span></td><td class="rv" data-k="1"><strong>١٫٥٨</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rv ds-rule" data-k="2" style="padding:26px 34px;">
+        <span class="ds-rule__label" style="font-size:32px;">الترتيب من الأصغر إلى الأكبر</span>
+        <div class="ds-row ds-row--center" style="font-size:36px;font-weight:900;gap:24px;margin-top:10px;">
+          <span>١ <span class="frac"><span>٢٩</span><span></span><span>٥٠</span></span></span><span>،</span>
+          <span>١٫٦١</span><span>،</span>
+          <span>١٫٦٥</span><span>،</span>
+          <span>١ <span class="frac"><span>٩</span><span></span><span>١٣</span></span></span><span>،</span>
+          <span>١ <span class="frac"><span>١٨</span><span></span><span>٢٥</span></span></span><span>،</span>
+          <span>١٫٧٦</span>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>تأكد — سؤال ٥</span>
+        <span class="ds-slide-footer__page">١٥</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

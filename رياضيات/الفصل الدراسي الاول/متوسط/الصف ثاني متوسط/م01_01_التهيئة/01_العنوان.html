@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التهيئة — الفصل الأول: الأعداد النسبية</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 42px; --ds-text-xl: 54px; --ds-text-display: 78px;
+    --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 56px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 56px; }
+    .ds-card { padding: 26px 30px; }
+    .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--2, .ds-grid--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ds-grid--sidebar { grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .num { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+  .ds-pill { padding: 8px 24px; min-height: 52px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) 390px; gap: 36px; align-items: stretch; margin-top: 10px; }
+  .qr-box { min-height: 290px; padding: 22px; gap: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .skill-card { padding: 22px 26px; display: flex; align-items: center; gap: 18px; }
+  .skill-num { flex: 0 0 54px; height: 54px; border-radius: 50%; background: var(--ds-teal-dark); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 32px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header" style="margin-bottom: 22px;">
+        <div class="ds-slide-header__section">
+          <span>الفصل ١ — الجبر: الأعداد النسبية</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">صفحة ١١</span>
+      </header>
+
+      <div class="ds-col ds-grow" style="gap: 24px;">
+        <div class="hero-grid">
+          <div class="ds-col ds-col--center" style="gap: 18px;">
+            <span class="ds-pill ds-pill--teal">تهيئة الفصل الأول</span>
+            <h1 class="ds-title ds-title--display">التهيئة</h1>
+            <p class="ds-subtitle">مراجعة المهارات الأساسية السابقة تمهيداً لدراسة الأعداد النسبية والعمليات عليها.</p>
+            <div class="ds-callout rv" data-k="1">
+              <strong>إرشاد الدرس:</strong> انظر إلى <strong>المراجعة السريعة</strong> قبل بدء الإجابة عن <strong>الاختبار السريع</strong>.
+            </div>
+          </div>
+
+          <div class="ds-card ds-card--soft" style="padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+            <div class="ds-card__title" style="text-align: center; margin-bottom: 0;">رابط الدرس الرقمي</div>
+            <div class="ds-image-placeholder qr-box" style="min-height: 220px;">
+              <span>مربع رمز الاستجابة السريع (QR)</span>
+              <span class="num" style="font-size: 30px; color: var(--ds-primary);">www.ien.edu.sa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="2">
+          <h2 class="ds-heading" style="margin-bottom: 14px;">المهارات الأساسية في هذه التهيئة:</h2>
+          <div class="skills-grid">
+            <div class="ds-card skill-card">
+              <span class="skill-num">١</span>
+              <span class="ds-body"><strong>جمع الأعداد الصحيحة وطرحها</strong></span>
+            </div>
+            <div class="ds-card skill-card">
+              <span class="skill-num">٢</span>
+              <span class="ds-body"><strong>ضرب الأعداد الصحيحة وقسمتها</strong></span>
+            </div>
+            <div class="ds-card skill-card">
+              <span class="skill-num">٣</span>
+              <span class="ds-body"><strong>كتابة القوى على صورة ضرب متكرر</strong></span>
+            </div>
+            <div class="ds-card skill-card">
+              <span class="skill-num">٤</span>
+              <span class="ds-body"><strong>إيجاد المضاعف المشترك الأصغر (م.م.أ)</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل ١: الأعداد النسبية — التهيئة</span>
+        <span class="ds-slide-footer__page ds-number">١</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

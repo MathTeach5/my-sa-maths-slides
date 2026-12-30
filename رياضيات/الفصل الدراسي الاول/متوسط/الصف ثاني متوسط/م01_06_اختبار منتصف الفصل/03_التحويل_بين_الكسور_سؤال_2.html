@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السؤال ٢ — كتابة عدد كسري على صورة كسر عشري</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 50px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ar-frac {
+    display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+    margin-inline: 10px; line-height: 1.08; font-weight: 800;
+  }
+  .ar-frac .num { padding: 0 12px 6px; border-bottom: 4px solid currentColor; }
+  .ar-frac .den { padding: 6px 12px 0; }
+  .ld-table {
+    direction: ltr; margin: 0 auto; border-collapse: collapse;
+    font-size: 38px; font-weight: 800; color: var(--ds-ink);
+  }
+  .ld-table td { width: 52px; height: 50px; text-align: center; padding: 2px; }
+  .ld-top { border-bottom: 5px solid var(--ds-blue-dark); color: var(--ds-teal-dark); }
+  .ld-bar { border-left: 5px solid var(--ds-blue-dark); }
+  .ld-sub { border-bottom: 4px solid var(--ds-ink-soft); }
+  .ld-minus { color: var(--ds-red); font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:22px;">
+        <div class="ds-slide-header__section"><span class="ds-pill ds-pill--red" style="font-size:30px; padding:8px 26px;">سؤال ٢</span><span>اختبار منتصف الفصل</span></div>
+        <span class="ds-pill ds-pill--blue" style="font-size:30px; padding:8px 26px;">الدرس ١-١</span>
+      </header>
+
+      <div class="ds-col ds-grow" style="gap:22px;">
+        <div class="ds-card ds-card--cream" style="padding:22px 36px; display:flex; align-items:center; gap:24px;">
+          <p style="font-size:38px; font-weight:800; color:var(--ds-ink);">
+            اكتب &nbsp; ١
+            <span class="ar-frac" style="color:var(--ds-blue-dark);"><span class="num">٧</span><span class="den">١٦</span></span>
+            &nbsp; على صورة كسر عشري.
+          </p>
+        </div>
+
+        <div class="ds-grid ds-grid--visual" style="gap:32px; align-items:stretch; flex:1;">
+          <div class="ds-col" style="gap:20px;">
+            <div class="rv ds-card ds-card--soft" data-k="1">
+              <h3 class="ds-card__title" style="font-size:32px; color:var(--ds-blue);">الطريقة: فصل العدد الصحيح</h3>
+              <p style="font-size:30px; line-height:1.5;">
+                العدد الصحيح هو <strong>١</strong>.<br>
+                نقسم البسط <strong>٧</strong> على المقام <strong>١٦</strong> باستخدام القسمة المطولة.
+              </p>
+            </div>
+            <div class="rv ds-card ds-card--teal" data-k="2">
+              <h3 class="ds-card__title" style="font-size:32px; color:var(--ds-teal-dark);">خطوات القسمة</h3>
+              <p style="font-size:30px; line-height:1.55;">
+                • ٧٠ ÷ ١٦ = <strong>٤</strong> والباقي ٦<br>
+                • ٦٠ ÷ ١٦ = <strong>٣</strong> والباقي ١٢<br>
+                • ١٢٠ ÷ ١٦ = <strong>٧</strong> والباقي ٨<br>
+                • ٨٠ ÷ ١٦ = <strong>٥</strong> والباقي ٠
+              </p>
+            </div>
+            <div class="rv ds-callout" data-k="4" style="background:var(--ds-green-soft); border-inline-start-color:var(--ds-green); padding:20px 28px;">
+              <span style="font-size:34px; font-weight:900; color:var(--ds-green-dark);">
+                الناتج: ١ + ٠٫٤٣٧٥ = ١٫٤٣٧٥
+              </span>
+            </div>
+          </div>
+
+          <div class="rv ds-card" data-k="1" style="display:flex; flex-direction:column; justify-content:center; padding:24px 30px;">
+            <div style="text-align:center; font-size:30px; font-weight:800; color:var(--ds-blue); margin-bottom:10px;">تمثيل القسمة المطولة: ٧ ÷ ١٦</div>
+            <table class="ld-table">
+              <tr>
+                <td></td><td></td>
+                <td class="rv" data-k="3">٠</td>
+                <td class="rv" data-k="3">٫</td>
+                <td class="rv" data-k="3">٤</td>
+                <td class="rv" data-k="3">٣</td>
+                <td class="rv" data-k="3">٧</td>
+                <td class="rv" data-k="3">٥</td>
+              </tr>
+              <tr>
+                <td>١٦</td><td class="ld-bar"></td>
+                <td class="ld-top">٧</td><td class="ld-top">٫</td><td class="ld-top">٠</td><td class="ld-top">٠</td><td class="ld-top">٠</td><td class="ld-top">٠</td>
+              </tr>
+              <tr class="rv" data-k="2">
+                <td></td><td></td><td class="ld-minus ld-sub">−</td><td class="ld-sub">٦</td><td class="ld-sub">٤</td><td></td><td></td><td></td>
+              </tr>
+              <tr class="rv" data-k="2">
+                <td></td><td></td><td></td><td></td><td>٦</td><td>٠</td><td></td><td></td>
+              </tr>
+              <tr class="rv" data-k="2">
+                <td></td><td></td><td></td><td class="ld-minus ld-sub">−</td><td class="ld-sub">٤</td><td class="ld-sub">٨</td><td></td><td></td>
+              </tr>
+              <tr class="rv" data-k="3">
+                <td></td><td></td><td></td><td></td><td>١</td><td>٢</td><td>٠</td><td></td>
+              </tr>
+              <tr class="rv" data-k="3">
+                <td></td><td></td><td></td><td class="ld-minus ld-sub">−</td><td class="ld-sub">١</td><td class="ld-sub">١</td><td class="ld-sub">٢</td><td></td>
+              </tr>
+              <tr class="rv" data-k="3">
+                <td></td><td></td><td></td><td></td><td></td><td></td><td>٨</td><td>٠</td>
+              </tr>
+              <tr class="rv" data-k="3">
+                <td></td><td></td><td></td><td></td><td></td><td class="ld-minus ld-sub">−</td><td class="ld-sub">٨</td><td class="ld-sub">٠</td>
+              </tr>
+              <tr class="rv" data-k="4">
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td style="color:var(--ds-green-dark);">٠</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الفصل ١: الأعداد النسبية — اختبار منتصف الفصل</span>
+        <span>صفحة ٣٥</span>
+        <span class="ds-slide-footer__page">٣</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

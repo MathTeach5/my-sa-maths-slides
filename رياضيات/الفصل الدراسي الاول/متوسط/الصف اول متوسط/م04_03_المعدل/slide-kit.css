@@ -1,0 +1,97 @@
+/* قواعد مكمّلة لـ design-system.css: مقاس 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 32px;
+  --ds-text-lg: 38px;
+  --ds-text-xl: 44px;
+  --ds-text-display: 64px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 34px 58px !important; gap: 14px; }
+.ds-slide-header { margin-bottom: 2px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 20px !important; min-height: 46px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note,
+.ds-definition, .ds-definition__term, .ds-example__heading, .ds-example__header,
+.ds-exercise__topic, .ds-exercise__number, .ds-solution__label, .ds-step__number,
+.ds-step__body, .ds-image-placeholder, .ds-visual-panel__caption,
+p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 42px !important; }
+.ds-title--display { font-size: 62px !important; }
+.ds-heading { font-size: 36px !important; }
+.ds-subtitle { font-size: 32px !important; }
+.ds-card { padding: 14px 22px !important; }
+.ds-exercise { padding: 14px 22px !important; }
+.ds-example__body { padding: 16px 24px !important; gap: 12px !important; }
+.ds-table th, .ds-table td { padding: 8px 14px !important; font-size: 30px !important; }
+
+/* القوى بالاتجاه العربي الصحيح: الأساس يميناً والأس أعلى اليسار */
+.pow { display: inline-flex; direction: rtl; align-items: flex-start; font-weight: 900; margin-inline: 4px; }
+.pow sup { font-size: 30px !important; line-height: 1; margin-top: -12px; margin-right: 4px; color: var(--ds-red); font-weight: 900; }
+
+/* الكسور العربية الاعتيادية */
+.ar-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-inline: 8px; line-height: 1.06; font-weight: 900; }
+.ar-frac > span:first-child { padding: 0 12px 4px; border-bottom: 3.5px solid currentColor; }
+.ar-frac > span:last-child { padding: 4px 12px 0; }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 10px 18px; font-size: 32px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.math-box.right { text-align: right; }
+.math-box.green { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+.math-box.teal { background: var(--ds-teal-soft); border-color: var(--ds-teal); color: var(--ds-teal-dark); }
+.math-box.red { background: var(--ds-red-soft); border-color: var(--ds-red); color: var(--ds-red); }
+.math-box.cream { background: var(--ds-cream); border-color: #D8B95B; color: #6D571B; }
+
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* تمثيل الخانات العمودي بأرقام كبيرة >= 40px */
+.calc-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid var(--ds-line); border-radius: 22px; padding: 10px 16px; gap: 6px; }
+.digit-grid { display: grid; direction: ltr; gap: 4px 6px; align-items: center; justify-items: center; }
+.digit-cell { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 40px !important; font-weight: 800; border-radius: 10px; line-height: 1; }
+.digit-cell.op { color: var(--ds-red); font-size: 40px !important; font-weight: 900; }
+.digit-cell.comma { width: 20px; color: var(--ds-red); font-size: 42px !important; font-weight: 900; }
+.digit-cell.hl-green { background: var(--ds-green-soft); border: 2px solid var(--ds-green); color: var(--ds-green-dark); }
+.digit-cell.hl-blue { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); color: var(--ds-blue-dark); }
+.digit-cell.div-top { border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-cell.div-left { border-left: 4px solid var(--ds-ink); border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-cell.divisor { width: auto; min-width: 72px; padding-inline: 6px; color: var(--ds-blue-dark); font-size: 40px !important; }
+.digit-line { grid-column: 1 / -1; width: 100%; height: 4px; background: var(--ds-ink); margin: 2px 0; }
+
+/* أشرطة المقارنة البصرية */
+.bar-wrap { display: flex; width: 100%; min-height: 50px; border: 3px solid var(--ds-blue-dark); border-radius: 10px; overflow: hidden; direction: rtl; }
+.bar-part { flex: 1; border-left: 2px solid rgba(23,63,112,.35); background: #EAF2FA; display: grid; place-items: center; font-size: 30px !important; font-weight: 800; color: var(--ds-blue-dark); }
+.bar-part:last-child { border-left: 0; }
+.bar-part.fill-teal { background: #56B9B2; color: #073D43; }
+.bar-part.fill-green { background: #9FD15D; color: #244507; }
+.bar-part.fill-gold { background: #F7DC6F; color: #5D4B09; }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }

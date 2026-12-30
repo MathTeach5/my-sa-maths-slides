@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المطويات: منظم أفكار — الخطوتان ٣ و ٤</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 52px; --ds-text-display: 74px;
+    --ds-slide-gutter-x: 96px; --ds-slide-gutter-y: 64px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 96px; --ds-slide-gutter-y: 64px; }
+    .ds-card { padding: 28px 32px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill { font-size: 30px; min-height: 50px; padding: 6px 24px; }
+  .ds-slide-footer { font-size: 30px; padding-top: 14px; }
+  .fold-card {
+    padding: 26px 30px;
+    border-radius: 26px;
+    border: 3px solid #D9534F;
+    background: #fff;
+    box-shadow: var(--ds-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+  }
+  .fold-step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .fold-num {
+    flex: 0 0 54px; height: 54px;
+    border-radius: 50%;
+    background: #C9302C; color: #fff;
+    display: grid; place-items: center;
+    font-size: 32px; font-weight: 900;
+  }
+  .fold-visual {
+    background: #F7FAFC;
+    border: 2px dashed #C7D6E2;
+    border-radius: 18px;
+    padding: 14px;
+    display: grid; place-items: center;
+    margin-top: auto;
+  }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header" style="margin-bottom:20px;">
+        <div class="ds-slide-header__section">
+          <span>المطويات — مُنظِّم أفكار</span>
+        </div>
+        <span class="ds-pill ds-pill--red">الخطوتان ٣ و ٤</span>
+      </header>
+
+      <div class="ds-col ds-grow ds-gap-4">
+        <div class="ds-grid ds-grid--2 ds-gap-6 ds-grow">
+          <div class="rv" data-k="1">
+            <div class="fold-card">
+              <div class="fold-step-head">
+                <span class="fold-num">٣</span>
+                <p class="ds-body" style="font-size:31px;">أدخل الورقتين الأوليين خلال الورقتين الأخريين، وشكّل المطوية.</p>
+              </div>
+              <div class="fold-visual">
+                <svg width="660" height="260" viewBox="0 0 660 260" aria-label="توضيح الخطوة ٣ للمطوية">
+                  <polygon points="180,190 330,235 480,190 480,70 330,115 180,70" fill="#EAF2FA" stroke="#245A91" stroke-width="4"/>
+                  <polygon points="205,165 330,210 455,165 455,45 330,90 205,45" fill="#FFFFFF" stroke="#159A98" stroke-width="4"/>
+                  <line x1="330" y1="90" x2="330" y2="235" stroke="#245A91" stroke-width="4"/>
+                  <text x="330" y="254" text-anchor="middle" fill="#405266" font-size="30" font-weight="800" font-family="Cairo, sans-serif">تداخل الصفحات وتشكيل الكتيب</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="rv" data-k="2">
+            <div class="fold-card">
+              <div class="fold-step-head">
+                <span class="fold-num">٤</span>
+                <p class="ds-body" style="font-size:31px;">سمِّ الصفحة الأولى برقم الفصل وعنوانه، وسمِّ الصفحات الأخرى بأرقام الدروس وعناوينها.</p>
+              </div>
+              <div class="fold-visual">
+                <svg width="660" height="260" viewBox="0 0 660 260" aria-label="توضيح غلاف المطوية">
+                  <rect x="145" y="24" width="370" height="212" rx="12" fill="#FFFFFF" stroke="#245A91" stroke-width="4"/>
+                  <rect x="145" y="24" width="24" height="212" rx="4" fill="#BFE8F5" stroke="#245A91" stroke-width="3"/>
+                  <text x="342" y="88" text-anchor="middle" fill="#173F70" font-size="34" font-weight="900" font-family="Cairo, sans-serif">الفصل ٢ :</text>
+                  <text x="342" y="142" text-anchor="middle" fill="#087B7D" font-size="32" font-weight="800" font-family="Cairo, sans-serif">الأعداد الحقيقية</text>
+                  <text x="342" y="192" text-anchor="middle" fill="#087B7D" font-size="32" font-weight="800" font-family="Cairo, sans-serif">ونظرية فيثاغورس</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="3">
+          <div class="ds-callout" style="padding:18px 28px;">
+            <span style="font-weight:900; color:var(--ds-teal-dark); margin-inline-end:10px;">جاهز للانطلاق:</span>
+            <span>احتفظ بالمطوية معك لتدوين المفاهيم والأمثلة في كل درس من دروس الفصل الثاني.</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>المطويات: منظم أفكار</span>
+        <span class="ds-slide-footer__page">٦٠</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta();
+  apply();
+})();
+</script>
+</body>
+</html>

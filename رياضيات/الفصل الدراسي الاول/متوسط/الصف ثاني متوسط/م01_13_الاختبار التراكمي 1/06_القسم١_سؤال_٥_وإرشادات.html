@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القسم ١ — السؤال ٥ وإرشادات للاختبار</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 31px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 54px 76px; }
+  .ds-slide-header { margin-bottom: 18px; }
+  .ds-slide-footer { padding-top: 12px; font-size: 30px; }
+  .ds-pill { font-size: 30px; min-height: 48px; padding: 6px 24px; }
+  .ds-exercise__number { flex: 0 0 52px; height: 52px; font-size: 30px; }
+  .ds-exercise__topic { font-size: 30px; }
+  .ds-step { grid-template-columns: 52px minmax(0, 1fr); gap: 16px; }
+  .ds-step__number { width: 50px; height: 50px; font-size: 30px; }
+  .ds-rule__label { font-size: 30px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .mx { display: inline-flex; direction: rtl; align-items: center; white-space: nowrap; font-family: var(--ds-font-ar); font-weight: 700; }
+  .mx-num { direction: ltr; unicode-bidi: isolate; }
+  .mx-frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.08; margin-inline: 4px; }
+  .mx-frac > span:last-child { align-self: stretch; text-align: center; border-top: 4px solid currentColor; padding-top: 2px; }
+  .opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .opt-box { padding: 14px 18px; border: 2px solid var(--ds-line); border-radius: 16px; background: #fff; font-size: 31px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span class="ds-pill ds-pill--blue">القسم ١: اختيار من متعدد</span>
+          <span>جمع الأعداد الكسرية</span>
+        </div>
+        <span class="ds-pill ds-pill--teal">صفحة ٥٨</span>
+      </header>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap: 34px; align-items: start;">
+        <div class="ds-col" style="gap: 18px;">
+          <div class="ds-exercise" style="padding: 22px 26px;">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٥</span>
+              <span class="ds-exercise__topic">مسألة لفظية على جمع الأعداد الكسرية</span>
+            </div>
+            <p class="ds-body" style="line-height: 1.65;">
+              يحتوي وعاء على <span class="mx"><span class="mx-num">٢</span><span class="mx-frac"><span>١</span><span>٢</span></span></span> كجم فستق، <span class="mx"><span class="mx-num">١</span><span class="mx-frac"><span>١</span><span>٣</span></span></span> كجم كاجو، <span class="mx"><span class="mx-num">١</span><span class="mx-frac"><span>٥</span><span>٦</span></span></span> كجم جوز. ما مجموع محتويات الوعاء؟
+            </p>
+            <div class="opt-grid">
+              <div class="opt-box">أ) <span class="mx"><span class="mx-num">٤</span><span class="mx-frac"><span>١</span><span>٦</span></span></span> كجم</div>
+              <div class="opt-box">ب) <span class="mx"><span class="mx-num">٤</span><span class="mx-frac"><span>١</span><span>٢</span></span></span> كجم</div>
+              <div class="opt-box rv" data-k="3" style="background: var(--ds-green-soft); border-color: var(--ds-green-dark); color: var(--ds-green-dark);">جـ) <span class="mx"><span class="mx-num">٥</span><span class="mx-frac"><span>٢</span><span>٣</span></span></span> كجم ✓</div>
+              <div class="opt-box">د) <span class="mx"><span class="mx-num">٦</span><span class="mx-frac"><span>١</span><span>٣</span></span></span> كجم</div>
+            </div>
+          </div>
+
+          <div class="ds-warning rv" data-k="1" style="padding: 18px 24px;">
+            <span class="ds-pill ds-pill--red" style="margin-bottom: 10px;">إرشادات للاختبار</span>
+            <p class="ds-body">
+              <strong>السؤال ٥:</strong> إذا شعرت أن حل هذا السؤال قد يستغرق وقتاً أطول، فيمكنك أن تحل بسرعة عن طريق <strong>مهارة التقدير</strong>، ثم انظر إلى البدائل واختر المناسب منها.
+              (<span class="mx"><span class="mx-num">٢٫٥</span> + <span class="mx-num">١٫٣</span> + <span class="mx-num">١٫٨</span> ≈ <span class="mx-num">٥٫٦</span></span>، وأقرب خيار هو جـ).
+            </p>
+          </div>
+        </div>
+
+        <div class="ds-col" style="gap: 18px;">
+          <div class="ds-card ds-card--cream rv" data-k="2" style="padding: 22px 26px;">
+            <div class="ds-step">
+              <span class="ds-step__number">١</span>
+              <div class="ds-step__body">
+                <strong>توحيد مقامات الكسور على <span class="mx-num">٦</span> ثم الجمع:</strong><br>
+                <span class="mx"><span class="mx-num">٢</span><span class="mx-frac"><span>٣</span><span>٦</span></span><span style="margin-inline:8px">+</span><span class="mx-num">١</span><span class="mx-frac"><span>٢</span><span>٦</span></span><span style="margin-inline:8px">+</span><span class="mx-num">١</span><span class="mx-frac"><span>٥</span><span>٦</span></span><span style="margin-inline:8px">=</span><span class="mx-num">٤</span><span class="mx-frac"><span>١٠</span><span>٦</span></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-card ds-card--teal rv" data-k="3" style="padding: 22px 26px;">
+            <div class="ds-step">
+              <span class="ds-step__number">٢</span>
+              <div class="ds-step__body">
+                <strong>التبسيط:</strong><br>
+                <span class="mx"><span class="mx-num">٤</span><span style="margin-inline:6px">+</span><span class="mx-num">١</span><span class="mx-frac"><span>٤</span><span>٦</span></span><span style="margin-inline:8px">=</span><span class="mx-num">٥</span><span class="mx-frac"><span>٤</span><span>٦</span></span><span style="margin-inline:8px">=</span><span class="mx-num">٥</span><span class="mx-frac"><span>٢</span><span>٣</span></span></span> كجم.
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-rule rv" data-k="3" style="padding: 18px 24px;">
+            <span class="ds-rule__label">الإجابة الصحيحة</span>
+            <p class="ds-body"><strong>جـ) <span class="mx"><span class="mx-num">٥</span><span class="mx-frac"><span>٢</span><span>٣</span></span></span> كجم</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الاختبار التراكمي (١)</span>
+        <span>القسم ١: اختيار من متعدد</span>
+        <span class="ds-slide-footer__page">٦</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

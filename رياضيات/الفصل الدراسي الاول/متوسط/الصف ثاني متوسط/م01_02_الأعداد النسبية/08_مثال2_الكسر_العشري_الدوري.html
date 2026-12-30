@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مثال ٢ — كتابة الكسر العشري الدوري</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 8px; font-weight: 800; }
+  .frac .n { border-bottom: 3px solid currentColor; padding: 0 8px 3px; }
+  .frac .d { padding: 3px 8px 0; }
+  .rep { border-top: 4px solid currentColor; padding-top: 1px; display: inline-block; line-height: 1.05; }
+  .ld-wrap { direction: ltr; font-family: "Cairo", monospace; font-size: 46px; font-weight: 800; background: #fff; border: 3px solid #d5e5f3; border-radius: 22px; padding: 26px 46px; display: inline-block; line-height: 1.38; }
+  .ld-grid { display: grid; grid-template-columns: 58px 58px 58px 58px 58px 58px 58px; text-align: center; align-items: center; }
+  .ld-bar { border-top: 4px solid #173f70; }
+  .ld-wall { border-left: 4px solid #173f70; }
+  .ld-sub { border-bottom: 4px solid #d94d4d; }
+  .ds-slide-footer { font-size: 30px; padding-top: 10px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--cream">
+    <div class="slide__content" style="padding: 46px 84px 36px 84px;">
+      <header class="ds-slide-header" style="margin-bottom: 20px;">
+        <div class="ds-slide-header__section" style="font-size: 32px;">مثال ٢ — ص ١٣</div>
+        <span class="ds-pill" style="font-size: 30px; background: var(--ds-green-dark);">كتابة الكسر العشري الدوري</span>
+      </header>
+
+      <div class="ds-example" style="flex: 1; display: flex; flex-direction: column;">
+        <div class="ds-example__header" style="padding: 16px 30px;">
+          <span class="ds-example__heading" style="font-size: 36px;">مثال ٢: اكتب −١<span class="frac"><span class="n">٢</span><span class="d">٣</span></span> على صورة كسر عشري.</span>
+        </div>
+        <div class="ds-example__body" style="flex: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; padding: 26px 40px;">
+          <div class="ds-col" style="gap: 22px;">
+            <div class="ds-card" style="font-size: 34px; font-weight: 800; padding: 20px 28px;">
+              ١) نحوّل العدد الكسري إلى كسر غير فعلي:<br>
+              −١<span class="frac"><span class="n">٢</span><span class="d">٣</span></span> = −<span class="frac"><span class="n">٥</span><span class="d">٣</span></span>
+            </div>
+            <div class="rv" data-k="1" style="font-size: 32px; font-weight: 700;">٢) نقسم ٥ ÷ ٣: الناتج <strong>١</strong> والباقي <strong>٢</strong>.</div>
+            <div class="rv" data-k="2" style="font-size: 32px; font-weight: 700;">٣) ننزل الصفر ← ٢٠ ÷ ٣ = <strong>٦</strong> والباقي <strong>٢</strong>.</div>
+            <div class="rv" data-k="3" style="font-size: 32px; font-weight: 700;">٤) يتكرر الباقي ٢ والرقم ٦ دون نهاية: <strong>١٫٦٦…</strong></div>
+            <div class="rv" data-k="4">
+              <div class="ds-card ds-card--green" style="font-size: 38px; font-weight: 900; text-align: center; padding: 18px;">
+                نضع السالب والشرطة الأفقية: &nbsp; −١<span class="frac"><span class="n">٢</span><span class="d">٣</span></span> = −١٫<span class="rep">٦</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center; align-items:center;">
+            <div class="ld-wrap">
+              <div class="ld-grid">
+                <span></span><span></span><span class="rv" data-k="1" style="color:#159a98;">١</span><span class="rv" data-k="2" style="color:#159a98;">٫</span><span class="rv" data-k="2" style="color:#d94d4d;">٦</span><span class="rv" data-k="3" style="color:#d94d4d;">٦</span><span class="rv" data-k="3" style="color:#d94d4d;">…</span>
+              </div>
+              <div class="ld-grid">
+                <span style="color:#173f70;">٣</span><span></span><span class="ld-bar ld-wall">٥</span><span class="ld-bar">٫</span><span class="ld-bar">٠</span><span class="ld-bar">٠</span><span></span>
+              </div>
+              <div class="ld-grid rv" data-k="1">
+                <span></span><span>−</span><span class="ld-sub">٣</span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="ld-grid rv" data-k="2">
+                <span></span><span></span><span>٢</span><span></span><span>٠</span><span></span><span></span>
+              </div>
+              <div class="ld-grid rv" data-k="2">
+                <span></span><span>−</span><span class="ld-sub">١</span><span class="ld-sub"></span><span class="ld-sub">٨</span><span></span><span></span>
+              </div>
+              <div class="ld-grid rv" data-k="3">
+                <span></span><span></span><span></span><span>٢</span><span>٠</span><span></span><span></span>
+              </div>
+              <div class="ld-grid rv" data-k="3">
+                <span></span><span></span><span>−</span><span class="ld-sub">١</span><span class="ld-sub">٨</span><span></span><span></span>
+              </div>
+              <div class="ld-grid rv" data-k="3">
+                <span></span><span></span><span></span><span></span><span style="color:#d94d4d;">٢</span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مثال ٢ — ص ١٣</span>
+        <span>الدرس ١-١: الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">٨ / ٢٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

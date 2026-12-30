@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص الدرس — مقارنة الأعداد النسبية وترتيبها</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .scard { background: #fff; border: 2px solid var(--ds-line); border-radius: 24px; padding: 30px 34px; display: flex; flex-direction: column; gap: 14px; }
+  .sbadge { display: inline-flex; align-items: center; justify-content: center; width: fit-content; padding: 8px 24px; border-radius: 999px; font-size: 30px; font-weight: 900; color: #fff; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--dark">
+    <div class="slide__content" style="padding:58px 82px;">
+      <header class="ds-slide-header" style="margin-bottom:26px;color:#fff;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill" style="background:#E6B84A;color:#172536;font-size:32px;padding:10px 28px;">ملخص الدرس</span>
+          <h1 style="font-size:48px;font-weight:900;color:#fff;">١-٢: مقارنة الأعداد النسبية وترتيبها</h1>
+        </div>
+        <span class="ds-pill" style="background:rgba(255,255,255,0.2);font-size:30px;padding:10px 26px;">ص ١٨–٢٢</span>
+      </header>
+
+      <div class="ds-grid ds-grid--2" style="gap:28px;flex:1;color:var(--ds-ink);">
+        <div class="rv scard" data-k="1" style="border-top:8px solid var(--ds-teal);">
+          <span class="sbadge" style="background:var(--ds-teal-dark);">١) توحيد المقامات</span>
+          <p style="font-size:34px;font-weight:700;line-height:1.55;">
+            أوجد المضاعف المشترك الأصغر (م.م.أ) للمقامين، ثم اكتب كسرين مكافئين وقارن بين البسطين.
+          </p>
+        </div>
+
+        <div class="rv scard" data-k="2" style="border-top:8px solid var(--ds-blue);">
+          <span class="sbadge" style="background:var(--ds-blue);">٢) الكسور العشرية</span>
+          <p style="font-size:34px;font-weight:700;line-height:1.55;">
+            حوّل كل عدد نسبي إلى كسر عشري بالقسمة، ثم قارن بين المنازل العشرية من اليسار إلى اليمين.
+          </p>
+        </div>
+
+        <div class="rv scard" data-k="3" style="border-top:8px solid var(--ds-green);">
+          <span class="sbadge" style="background:var(--ds-green-dark);">٣) التقدير</span>
+          <p style="font-size:34px;font-weight:700;line-height:1.55;">
+            استعمل قيماً مرجعية مثل <strong>٠</strong> و<strong>١/٤</strong> و<strong>١/٢</strong> و<strong>١</strong> للمقارنة السريعة عند عدم الحاجة لدقة كاملة.
+          </p>
+        </div>
+
+        <div class="rv scard" data-k="4" style="border-top:8px solid var(--ds-red);">
+          <span class="sbadge" style="background:var(--ds-red);">٤) خط الأعداد والسالب</span>
+          <p style="font-size:34px;font-weight:700;line-height:1.55;">
+            العدد الذي يقع على اليمين <strong>أكبر</strong> دائماً من العدد الذي يقع على اليسار، والعدد السالب الأصغر قيمة مطلقة هو الأكبر.
+          </p>
+        </div>
+      </div>
+
+      <div class="rv" data-k="4" style="margin-top:26px;background:rgba(255,255,255,0.16);border-radius:20px;padding:20px 30px;text-align:center;font-size:36px;font-weight:800;color:#FFF6D9;">
+        أحسنت! انتهى درس مقارنة الأعداد النسبية وترتيبها ✓
+      </div>
+
+      <footer class="ds-slide-footer" style="font-size:30px;color:#CFE6EC;border-color:rgba(255,255,255,0.25);">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>نهاية الدرس</span>
+        <span style="font-weight:900;color:#FFF6D9;">٣١</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

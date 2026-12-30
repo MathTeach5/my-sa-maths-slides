@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهارات التفكير العليا — سؤال ٢١</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px;
+    --ds-slide-gutter-x: 80px; --ds-slide-gutter-y: 62px;
+    transform-origin: center center;
+  }
+  .ds-slide-header { margin-bottom: 24px; }
+  .ds-slide-footer { padding-top: 14px; font-size: 30px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .mx{display:inline-flex;direction:rtl;align-items:center;white-space:nowrap;gap:3px}
+  .mx-num{direction:ltr;unicode-bidi:isolate}
+  .mx sup{align-self:flex-start;font-size:max(30px,.65em);line-height:1}
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span>مسائل مهارات التفكير العليا — صفحة ٥٦</span></div>
+        <span class="ds-pill ds-pill--blue">سؤال ٢١ (الحس العددي)</span>
+      </header>
+
+      <div class="ds-col ds-grow ds-gap-4">
+        <div class="ds-exercise">
+          <div class="ds-exercise__header">
+            <span class="ds-exercise__number">٢١</span>
+            <p class="ds-body ds-emphasis">الحس العددي: حدّد أي العددين <span class="mx"><span class="mx-num">١٫٢</span><span> × </span><span class="mx-num">١٠</span><sup class="mx-num">٥</sup></span> أو <span class="mx"><span class="mx-num">١٫٢</span><span> × </span><span class="mx-num">١٠</span><sup class="mx-num">٦</sup></span> أقرب إلى المليون، ووضّح ذلك.</p>
+          </div>
+        </div>
+
+        <div class="ds-grid ds-grid--2" style="gap: 30px;">
+          <div class="rv" data-k="1">
+            <div class="ds-card ds-card--soft">
+              <h3 class="ds-card__title">١) نحوّل العددين للصيغة القياسية</h3>
+              <p class="ds-body"><span class="mx"><span class="mx-num">١٫٢</span><span> × </span><span class="mx-num">١٠</span><sup class="mx-num">٥</sup><span> = </span><span class="mx-num">١٢٠٠٠٠</span></span></p>
+              <p class="ds-body"><span class="mx"><span class="mx-num">١٫٢</span><span> × </span><span class="mx-num">١٠</span><sup class="mx-num">٦</sup><span> = </span><span class="mx-num">١٢٠٠٠٠٠</span></span></p>
+            </div>
+          </div>
+
+          <div class="rv" data-k="2">
+            <div class="ds-card ds-card--cream">
+              <h3 class="ds-card__title">٢) نحسب البعد عن المليون (<span class="mx-num">١٠٠٠٠٠٠</span>)</h3>
+              <p class="ds-body"><span class="mx"><span class="mx-num">١٠٠٠٠٠٠</span><span> − </span><span class="mx-num">١٢٠٠٠٠</span><span> = </span><span class="mx-num">٨٨٠٠٠٠</span></span></p>
+              <p class="ds-body"><span class="mx"><span class="mx-num">١٢٠٠٠٠٠</span><span> − </span><span class="mx-num">١٠٠٠٠٠٠</span><span> = </span><span class="mx-num">٢٠٠٠٠٠</span></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="3">
+          <div class="ds-card ds-card--green">
+            <h3 class="ds-card__title">التوضيح والاستنتاج</h3>
+            <p class="ds-body ds-emphasis">العدد <span class="mx"><span class="mx-num">١٫٢</span><span> × </span><span class="mx-num">١٠</span><sup class="mx-num">٦</sup></span> أقرب إلى المليون؛ لأن <span class="mx-num">٢٠٠٠٠٠ &lt; ٨٨٠٠٠٠</span>.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>١ - ٩ الصيغة العلمية</span>
+        <span class="ds-slide-footer__page ds-number">١٩</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

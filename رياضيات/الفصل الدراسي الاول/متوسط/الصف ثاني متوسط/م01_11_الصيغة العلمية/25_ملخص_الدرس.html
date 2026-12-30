@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص الدرس — ١ - ٩ الصيغة العلمية</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px;
+    --ds-slide-gutter-x: 80px; --ds-slide-gutter-y: 62px;
+    transform-origin: center center;
+  }
+  .ds-slide-header { margin-bottom: 24px; }
+  .ds-slide-footer { padding-top: 14px; font-size: 30px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .mx{display:inline-flex;direction:rtl;align-items:center;white-space:nowrap;gap:3px}
+  .mx-num{direction:ltr;unicode-bidi:isolate}
+  .mx sup{align-self:flex-start;font-size:max(30px,.65em);line-height:1}
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span>ختام الدرس — ١ - ٩ الصيغة العلمية</span></div>
+        <span class="ds-pill ds-pill--teal">ملخص الدرس</span>
+      </header>
+
+      <div class="ds-col ds-grow ds-gap-4">
+        <h2 class="ds-title">ماذا تعلمنا في درس الصيغة العلمية؟</h2>
+
+        <div class="ds-grid ds-grid--2 ds-grow" style="gap: 32px;">
+          <div class="rv" data-k="1">
+            <div class="ds-card ds-card--teal ds-h-full">
+              <h3 class="ds-card__title">١) من الصيغة العلمية إلى القياسية</h3>
+              <ul class="ds-bullet-list">
+                <li>الأس <strong>الموجب</strong>: تتحرك الفاصلة إلى <strong>اليمين</strong>.</li>
+                <li>الأس <strong>السالب</strong>: تتحرك الفاصلة إلى <strong>اليسار</strong>.</li>
+                <li>مثال: <span class="mx"><span class="mx-num">٥٫٣٤</span><span> × </span><span class="mx-num">١٠</span><sup class="mx-num">٤</sup><span> = </span><span class="mx-num">٥٣٤٠٠</span></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rv" data-k="2">
+            <div class="ds-card ds-card--soft ds-h-full">
+              <h3 class="ds-card__title">٢) من الصيغة القياسية إلى العلمية</h3>
+              <ul class="ds-bullet-list">
+                <li>نحرك الفاصلة لتصبح يمين أول رقم غير صفري من اليسار.</li>
+                <li>العدد <span class="mx-num">&gt; ١</span>: الأس <strong>موجب</strong>.</li>
+                <li>العدد بين <span class="mx-num">٠</span> و<span class="mx-num">١</span>: الأس <strong>سالب</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="3">
+          <div class="ds-card ds-card--green">
+            <h3 class="ds-card__title">٣) المقارنة والترتيب</h3>
+            <p class="ds-body">نقارن قوى العدد <span class="mx-num">١٠</span> أولاً، وعند تساويها نقارن العوامل العشرية.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>١ - ٩ الصيغة العلمية — نهاية الدرس</span>
+        <span class="ds-slide-footer__page ds-number">٢٥</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

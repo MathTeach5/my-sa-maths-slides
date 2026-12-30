@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفكرة العامة والمفردات الرئيسة — الفصل الأول</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 52px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: 52px 84px; }
+    .ds-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .slide__content { padding: 52px 84px; }
+  .ds-slide-header { margin-bottom: 20px; }
+  .ds-slide-header__section, .ds-pill, .ds-eyebrow, .ds-small, .ds-slide-footer { font-size: 30px; }
+  .ds-card__title { font-size: 34px; margin-bottom: 8px; }
+  .ds-body { font-size: 30px; line-height: 1.45; }
+  sup { font-size: 30px; line-height: 1; vertical-align: super; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .vocab-card {
+    padding: 18px 26px;
+    border-radius: 18px;
+    background: #fff;
+    border: 2px solid #D6E3EC;
+    box-shadow: var(--ds-shadow-sm);
+  }
+  .vocab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .vocab-term {
+    background: var(--ds-gold-soft);
+    border-bottom: 4px solid var(--ds-gold);
+    padding: 2px 14px;
+    border-radius: 10px;
+    color: var(--ds-blue-dark);
+    font-size: 32px;
+    font-weight: 900;
+  }
+  .vocab-page {
+    color: var(--ds-red);
+    font-size: 30px;
+    font-weight: 800;
+  }
+  .vocab-desc {
+    color: var(--ds-ink-soft);
+    font-size: 30px;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .section-box {
+    padding: 22px 26px;
+    border-radius: 24px;
+    background: #F6FAFD;
+    border: 2px solid #D5E5F3;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash theme-blue">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        </div>
+        <span class="ds-pill ds-pill--teal">الفكرة العامة والمفردات</span>
+      </header>
+
+      <h1 class="ds-title" style="margin-bottom: 20px;">أهداف الفصل ومفرداته الرئيسة</h1>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap: 32px; align-items: stretch;">
+        <div class="section-box">
+          <div class="ds-row ds-row--between">
+            <span class="ds-pill ds-pill--blue">الفكرة العامة</span>
+            <span class="ds-small">مهارات الفصل الأساسية</span>
+          </div>
+
+          <div class="rv" data-k="1">
+            <div class="ds-card ds-card--teal">
+              <h3 class="ds-card__title">١. استعمال المعادلات</h3>
+              <p class="ds-body">أستعمل معادلات تحتوي على أعداد نسبية لحل المسائل.</p>
+            </div>
+          </div>
+
+          <div class="rv" data-k="2">
+            <div class="ds-card ds-card--soft">
+              <h3 class="ds-card__title">٢. الكتابة بالصيغة العلمية</h3>
+              <p class="ds-body">أكتب الأعداد النسبية بالصيغة العلمية.</p>
+            </div>
+          </div>
+
+          <div class="rv ds-mt-auto" data-k="2">
+            <div class="ds-callout">
+              سنتدرّج من مفهوم العدد النسبي وعملياته إلى حلّ المعادلات والأسس والصيغة العلمية.
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="ds-row ds-row--between">
+            <span class="ds-pill">المفردات الرئيسة</span>
+            <span class="ds-small">مع رقم الصفحة</span>
+          </div>
+
+          <div class="rv" data-k="3">
+            <div class="vocab-card">
+              <div class="vocab-head">
+                <span class="vocab-term">العدد النسبي</span>
+                <span class="vocab-page">ص (١٢)</span>
+              </div>
+              <p class="vocab-desc">عدد يمكن كتابته على صورة كسر بسطه ومقامه عددان صحيحان (المقام ≠ ٠).</p>
+            </div>
+          </div>
+
+          <div class="rv" data-k="4">
+            <div class="vocab-card">
+              <div class="vocab-head">
+                <span class="vocab-term">مقلوب العدد</span>
+                <span class="vocab-page">ص (٢٩)</span>
+              </div>
+              <p class="vocab-desc">النظير الضربي للعدد بحيث يكون ناتج ضربهما يساوي ١.</p>
+            </div>
+          </div>
+
+          <div class="rv" data-k="5">
+            <div class="vocab-card">
+              <div class="vocab-head">
+                <span class="vocab-term">الأس</span>
+                <span class="vocab-page">ص (٤٨)</span>
+              </div>
+              <p class="vocab-desc">العدد الذي يبيّن عدد مرات تكرار ضرب الأساس في نفسه.</p>
+            </div>
+          </div>
+
+          <div class="rv" data-k="6">
+            <div class="vocab-card">
+              <div class="vocab-head">
+                <span class="vocab-term">الصيغة العلمية</span>
+                <span class="vocab-page">ص (٥٣)</span>
+              </div>
+              <p class="vocab-desc">طريقة مختصرة لكتابة الأعداد الكبيرة جداً أو الصغيرة جداً بقوى العدد ١٠.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        <span>الفكرة العامة والمفردات الرئيسة</span>
+        <span class="ds-slide-footer__page">ص ١٠</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta();
+  apply();
+})();
+</script>
+</body>
+</html>

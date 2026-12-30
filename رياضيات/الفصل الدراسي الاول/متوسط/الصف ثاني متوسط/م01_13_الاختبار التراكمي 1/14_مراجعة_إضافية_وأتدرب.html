@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هل تحتاج إلى مساعدة إضافية؟ — أتدرب</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 31px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 54px 74px; }
+  .ds-slide-header { margin-bottom: 18px; }
+  .ds-slide-footer { padding-top: 12px; font-size: 30px; }
+  .ds-pill { font-size: 30px; min-height: 46px; padding: 6px 24px; }
+  .ds-table th, .ds-table td { padding: 14px 10px; font-size: 30px; }
+  .ds-image-placeholder { font-size: 30px; min-height: 220px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .mx-num { direction: ltr; unicode-bidi: isolate; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span class="ds-pill ds-pill--blue">دليل المراجعة والتدريب</span>
+          <span>هل تحتاج إلى مساعدة إضافية؟</span>
+        </div>
+        <span class="ds-pill ds-pill--teal">صفحة ٥٩</span>
+      </header>
+
+      <div class="ds-col ds-grow" style="gap: 28px;">
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>إذا لم تجب عن السؤال</th>
+                <th class="mx-num">١</th><th class="mx-num">٢</th><th class="mx-num">٣</th><th class="mx-num">٤</th>
+                <th class="mx-num">٥</th><th class="mx-num">٦</th><th class="mx-num">٧</th><th class="mx-num">٨</th>
+                <th class="mx-num">٩</th><th class="mx-num">١٠</th><th class="mx-num">١١</th><th class="mx-num">١٢</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>فراجع الدرس</strong></td>
+                <td class="mx-num">١-٣</td><td class="mx-num">١-٩</td><td class="mx-num">١-٨</td><td class="mx-num">١-٦</td>
+                <td class="mx-num">١-٦</td><td class="mx-num">١-٤</td><td class="mx-num">١-٢</td><td class="mx-num">١-٩</td>
+                <td class="mx-num">١-٧</td><td class="mx-num">١-٨</td><td class="mx-num">١-٦</td><td class="mx-num">١-٨</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ds-grid ds-grid--sidebar rv" data-k="1" style="gap: 32px; align-items: center;">
+          <div class="ds-card ds-card--teal">
+            <span class="ds-pill ds-pill--teal" style="margin-bottom: 14px;">أتدرب</span>
+            <p class="ds-body" style="margin-bottom: 14px;">
+              من خلال الإجابة عن الأسئلة؛ حتى أعزز ما تعلمته من مفاهيم وما اكتسبته من مهارات.
+            </p>
+            <div class="ds-rule">
+              <p class="ds-body" style="font-weight: 800; color: var(--ds-green-dark);">
+                «أنا طالبٌ معدٌّ للحياة، ومنافسٌ عالمياً»
+              </p>
+            </div>
+          </div>
+          <div class="ds-image-placeholder ds-image-placeholder--square">
+            رمز الاستجابة السريعة (QR) للتدريب الإضافي
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الاختبار التراكمي (١)</span>
+        <span>نهاية الاختبار</span>
+        <span class="ds-slide-footer__page">١٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

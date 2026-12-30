@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تدريب على اختبار — سؤال ٣٢</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-grid; grid-template-rows: auto 3px auto; align-items: center; text-align: center; line-height: 1.05; min-width: 1.3em; vertical-align: middle; font-weight: 900; }
+  .frac > span:nth-child(2) { height: 3px; background: currentColor; }
+  .opt { background: #fff; border: 3px solid var(--ds-line); border-radius: 22px; padding: 22px 32px; display: flex; justify-content: space-between; align-items: center; font-size: 36px; font-weight: 900; }
+  .opt.correct { border-color: var(--ds-green); background: var(--ds-green-soft); color: var(--ds-green-dark); }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:54px 80px;">
+      <header class="ds-slide-header" style="margin-bottom:22px;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill" style="background:#E6A100;font-size:32px;padding:10px 28px;">تدريب على اختبار</span>
+          <h1 class="ds-title" style="font-size:46px;">السؤال ٣٢</h1>
+        </div>
+        <span class="ds-pill ds-pill--blue" style="font-size:30px;padding:10px 26px;">ص ٢٢</span>
+      </header>
+
+      <div class="ds-callout" style="font-size:38px;font-weight:800;text-align:center;margin-bottom:24px;padding:20px 28px;">
+        أيّ النقاط التالية تمثّل <strong>٠٫٤٢٥</strong> على خط الأعداد الآتي؟
+      </div>
+
+      <div class="ds-card" style="padding:24px 32px;margin-bottom:24px;">
+        <svg viewBox="0 0 1640 260" width="100%" height="260" role="img" aria-label="خط أعداد من صفر على اليمين إلى واحد على اليسار">
+          <line x1="90" y1="125" x2="1550" y2="125" stroke="#173F70" stroke-width="6"/>
+          <polygon points="70,125 106,108 106,142" fill="#173F70"/>
+          <polygon points="1570,125 1534,108 1534,142" fill="#173F70"/>
+
+          <!-- Major ticks: 0 (1480) to 1 (160), span = 1320 -->
+          <!-- 0 -->
+          <line x1="1480" y1="100" x2="1480" y2="150" stroke="#173F70" stroke-width="5"/>
+          <text x="1480" y="205" text-anchor="middle" fill="#172536" font-size="36" font-weight="900" font-family="Cairo">٠</text>
+          <!-- 1/8 = 0.125 -> 1315 -->
+          <line x1="1315" y1="112" x2="1315" y2="138" stroke="#405266" stroke-width="3"/>
+          <!-- 1/4 = 0.25 -> 1150 -->
+          <line x1="1150" y1="100" x2="1150" y2="150" stroke="#173F70" stroke-width="5"/>
+          <text x="1150" y="196" text-anchor="middle" fill="#172536" font-size="34" font-weight="900" font-family="Cairo">١/٤</text>
+          <text x="1150" y="240" text-anchor="middle" fill="#087B7D" font-size="30" font-weight="800" font-family="Cairo" class="rv" data-k="1">(٠٫٢٥)</text>
+          <!-- 3/8 = 0.375 -> 985 -->
+          <line x1="985" y1="112" x2="985" y2="138" stroke="#405266" stroke-width="3"/>
+          <!-- 1/2 = 0.50 -> 820 -->
+          <line x1="820" y1="100" x2="820" y2="150" stroke="#173F70" stroke-width="5"/>
+          <text x="820" y="196" text-anchor="middle" fill="#172536" font-size="34" font-weight="900" font-family="Cairo">١/٢</text>
+          <text x="820" y="240" text-anchor="middle" fill="#087B7D" font-size="30" font-weight="800" font-family="Cairo" class="rv" data-k="1">(٠٫٥٠)</text>
+          <!-- 5/8 = 0.625 -> 655 -->
+          <line x1="655" y1="112" x2="655" y2="138" stroke="#405266" stroke-width="3"/>
+          <!-- 3/4 = 0.75 -> 490 -->
+          <line x1="490" y1="100" x2="490" y2="150" stroke="#173F70" stroke-width="5"/>
+          <text x="490" y="196" text-anchor="middle" fill="#172536" font-size="34" font-weight="900" font-family="Cairo">٣/٤</text>
+          <text x="490" y="240" text-anchor="middle" fill="#087B7D" font-size="30" font-weight="800" font-family="Cairo" class="rv" data-k="1">(٠٫٧٥)</text>
+          <!-- 7/8 = 0.875 -> 325 -->
+          <line x1="325" y1="112" x2="325" y2="138" stroke="#405266" stroke-width="3"/>
+          <!-- 1 -->
+          <line x1="160" y1="100" x2="160" y2="150" stroke="#173F70" stroke-width="5"/>
+          <text x="160" y="205" text-anchor="middle" fill="#172536" font-size="36" font-weight="900" font-family="Cairo">١</text>
+
+          <!-- Points -->
+          <!-- س ≈ 0.08 -> 1374 -->
+          <circle cx="1374" cy="125" r="13" fill="#245A91" stroke="#fff" stroke-width="3"/>
+          <text x="1374" y="76" text-anchor="middle" fill="#245A91" font-size="38" font-weight="900" font-family="Cairo">س</text>
+          <!-- ع ≈ 0.30 -> 1084 -->
+          <circle cx="1084" cy="125" r="13" fill="#245A91" stroke="#fff" stroke-width="3"/>
+          <text x="1084" y="76" text-anchor="middle" fill="#245A91" font-size="38" font-weight="900" font-family="Cairo">ع</text>
+          <!-- ص = 0.425 -> 919 -->
+          <circle id="ptSad" cx="919" cy="125" r="15" fill="#D94D4D" stroke="#fff" stroke-width="3"/>
+          <text id="txtSad" x="919" y="76" text-anchor="middle" fill="#D94D4D" font-size="40" font-weight="900" font-family="Cairo">ص</text>
+          <!-- ل = 0.75 -> 490 -->
+          <circle cx="490" cy="125" r="13" fill="#245A91" stroke="#fff" stroke-width="3"/>
+          <text x="490" y="76" text-anchor="middle" fill="#245A91" font-size="38" font-weight="900" font-family="Cairo">ل</text>
+
+          <!-- 0.375 helper label -->
+          <text x="985" y="240" text-anchor="middle" fill="#9A6A0B" font-size="30" font-weight="800" font-family="Cairo" class="rv" data-k="2">٠٫٣٧٥</text>
+        </svg>
+      </div>
+
+      <div class="rv ds-card ds-center" data-k="2" style="font-size:34px;font-weight:800;margin-bottom:20px;padding:18px 26px;background:var(--ds-gold-soft);border-color:var(--ds-gold);">
+        العدد <strong>٠٫٤٢٥</strong> يقع بين <strong>٠٫٢٥</strong> و<strong>٠٫٥٠</strong> وأقرب إلى <strong>٠٫٥٠</strong> (أكبر من <strong>٠٫٣٧٥</strong>) ← النقطة <strong>ص</strong>
+      </div>
+
+      <div class="ds-grid ds-grid--4" style="gap:20px;margin-bottom:20px;">
+        <div class="opt"><span>أ) النقطة س</span></div>
+        <div class="opt" id="optB"><span>ب) النقطة ص</span></div>
+        <div class="opt"><span>جـ) النقطة ع</span></div>
+        <div class="opt"><span>د) النقطة ل</span></div>
+      </div>
+
+      <div class="rv ds-rule" data-k="3" style="text-align:center;font-size:38px;font-weight:900;padding:18px;">
+        الإجابة الصحيحة: <strong>(ب) النقطة ص</strong>
+      </div>
+
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>تدريب على اختبار</span>
+        <span class="ds-slide-footer__page">٢٦</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    var ob = document.getElementById("optB"); if (ob) ob.classList.toggle("correct", step >= 3);
+    var pt = document.getElementById("ptSad"); if (pt) pt.setAttribute("fill", step >= 3 ? "#4F7F20" : "#D94D4D");
+    var tx = document.getElementById("txtSad"); if (tx) tx.setAttribute("fill", step >= 3 ? "#4F7F20" : "#D94D4D");
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

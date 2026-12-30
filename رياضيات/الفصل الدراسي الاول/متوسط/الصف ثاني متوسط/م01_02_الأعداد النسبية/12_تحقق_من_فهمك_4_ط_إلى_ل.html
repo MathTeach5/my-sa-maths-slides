@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحقق من فهمك (ط، ي، ك، ل)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 6px; font-weight: 800; }
+  .frac .n { border-bottom: 3px solid currentColor; padding: 0 6px 2px; }
+  .frac .d { padding: 2px 6px 0; }
+  .rep { border-top: 4px solid currentColor; padding-top: 1px; display: inline-block; line-height: 1.05; }
+  .ans { display: inline-flex; align-items: center; background: #eff6e5; border: 2px solid #75a92d; color: #365d1c; border-radius: 14px; padding: 6px 22px; font-size: 36px; font-weight: 900; }
+  .ds-slide-footer { font-size: 30px; padding-top: 10px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding: 46px 84px 36px 84px;">
+      <header class="ds-slide-header" style="margin-bottom: 20px;">
+        <div class="ds-slide-header__section" style="font-size: 34px;">✓ تحقق من فهمك — ص ١٤</div>
+        <span class="ds-pill ds-pill--red" style="font-size: 30px;">اكتب على صورة كسر اعتيادي أو عدد كسري</span>
+      </header>
+
+      <div class="ds-grid ds-grid--2" style="gap: 26px; flex: 1; align-items: stretch;">
+        <div class="ds-card" style="padding: 26px 32px; display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:var(--ds-blue-dark);">ط) −٠٫١٤</span>
+            <span class="rv ans" data-k="1">−<span class="frac"><span class="n">٧</span><span class="d">٥٠</span></span></span>
+          </div>
+          <div class="rv" data-k="1" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">−<span class="frac"><span class="n">١٤</span><span class="d">١٠٠</span></span> (نبسط بالقسمة على ٢)</div>
+        </div>
+
+        <div class="ds-card" style="padding: 26px 32px; display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:var(--ds-teal-dark);">ي) ٨٫٧٥</span>
+            <span class="rv ans" data-k="2">٨<span class="frac"><span class="n">٣</span><span class="d">٤</span></span></span>
+          </div>
+          <div class="rv" data-k="2" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">٨<span class="frac"><span class="n">٧٥</span><span class="d">١٠٠</span></span> (نبسط بالقسمة على ٢٥)</div>
+        </div>
+
+        <div class="ds-card" style="padding: 26px 32px; display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:var(--ds-green-dark);">ك) ٠٫<span class="rep">٢٧</span></span>
+            <span class="rv ans" data-k="3"><span class="frac"><span class="n">٣</span><span class="d">١١</span></span></span>
+          </div>
+          <div class="rv" data-k="3" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">١٠٠س − س = ٢٧ ← ٩٩س = ٢٧ ← <span class="frac"><span class="n">٢٧</span><span class="d">٩٩</span></span> ÷ ٩</div>
+        </div>
+
+        <div class="ds-card" style="padding: 26px 32px; display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:#9a6a0b;">ل) −١٫<span class="rep">٤</span></span>
+            <span class="rv ans" data-k="4">−١<span class="frac"><span class="n">٤</span><span class="d">٩</span></span></span>
+          </div>
+          <div class="rv" data-k="4" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">٠٫<span class="rep">٤</span> = <span class="frac"><span class="n">٤</span><span class="d">٩</span></span> ← نضيف −١ ← −١<span class="frac"><span class="n">٤</span><span class="d">٩</span></span></div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>تحقق من فهمك (ط – ل) — ص ١٤</span>
+        <span>الدرس ١-١: الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">١٢ / ٢٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

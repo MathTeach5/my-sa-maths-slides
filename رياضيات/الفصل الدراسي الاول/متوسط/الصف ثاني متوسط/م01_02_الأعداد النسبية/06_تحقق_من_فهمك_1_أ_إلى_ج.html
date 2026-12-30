@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحقق من فهمك (أ، ب، ج)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 6px; font-weight: 800; }
+  .frac .n { border-bottom: 3px solid currentColor; padding: 0 6px 2px; }
+  .frac .d { padding: 2px 6px 0; }
+  .ans { display: inline-block; background: #eff6e5; border: 2px solid #75a92d; color: #365d1c; border-radius: 14px; padding: 8px 24px; font-size: 40px; font-weight: 900; }
+  .ds-slide-footer { font-size: 30px; padding-top: 10px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding: 46px 84px 36px 84px;">
+      <header class="ds-slide-header" style="margin-bottom: 20px;">
+        <div class="ds-slide-header__section" style="font-size: 34px;">✓ تحقق من فهمك — ص ١٣</div>
+        <span class="ds-pill ds-pill--red" style="font-size: 30px;">اكتب على صورة كسر عشري</span>
+      </header>
+
+      <div class="ds-grid ds-grid--3" style="gap: 28px; flex: 1; align-items: stretch;">
+        <div class="ds-card" style="display:flex; flex-direction:column; gap:20px; padding:28px; border-top:8px solid var(--ds-blue);">
+          <div style="font-size:44px; font-weight:900; color:var(--ds-blue-dark); text-align:center;">أ) <span class="frac"><span class="n">٣</span><span class="d">٤</span></span></div>
+          <div class="rv" data-k="1" style="font-size:32px; font-weight:700; line-height:1.6;">اقسم ٣ ÷ ٤:<br>٣٠ ÷ ٤ = ٧ والباقي ٢<br>٢٠ ÷ ٤ = ٥ والباقي ٠</div>
+          <div class="rv" data-k="1" style="font-size:30px; color:var(--ds-ink-soft);">أو بالضرب في ٢٥:<br><span class="frac"><span class="n">٣ × ٢٥</span><span class="d">٤ × ٢٥</span></span> = <span class="frac"><span class="n">٧٥</span><span class="d">١٠٠</span></span></div>
+          <div class="rv" data-k="2" style="margin-top:auto; text-align:center;"><span class="ans">٠٫٧٥</span></div>
+        </div>
+
+        <div class="ds-card" style="display:flex; flex-direction:column; gap:20px; padding:28px; border-top:8px solid var(--ds-teal);">
+          <div style="font-size:44px; font-weight:900; color:var(--ds-teal-dark); text-align:center;">ب) <span class="frac"><span class="n">−٣</span><span class="d">٥</span></span></div>
+          <div class="rv" data-k="3" style="font-size:32px; font-weight:700; line-height:1.6;">اقسم ٣ ÷ ٥ = ٠٫٦<br>ثم نضع إشارة السالب.</div>
+          <div class="rv" data-k="3" style="font-size:30px; color:var(--ds-ink-soft);">أو بالضرب في ٢:<br><span class="frac"><span class="n">−٣ × ٢</span><span class="d">٥ × ٢</span></span> = <span class="frac"><span class="n">−٦</span><span class="d">١٠</span></span></div>
+          <div class="rv" data-k="4" style="margin-top:auto; text-align:center;"><span class="ans">−٠٫٦</span></div>
+        </div>
+
+        <div class="ds-card" style="display:flex; flex-direction:column; gap:20px; padding:28px; border-top:8px solid var(--ds-green-dark);">
+          <div style="font-size:44px; font-weight:900; color:var(--ds-green-dark); text-align:center;">جـ) ٤<span class="frac"><span class="n">١٣</span><span class="d">٢٥</span></span></div>
+          <div class="rv" data-k="5" style="font-size:32px; font-weight:700; line-height:1.6;">العدد الصحيح ٤ يبقى كما هو.<br>نحوّل الكسر <span class="frac"><span class="n">١٣</span><span class="d">٢٥</span></span>:<br>١٣ ÷ ٢٥ = ٠٫٥٢</div>
+          <div class="rv" data-k="5" style="font-size:30px; color:var(--ds-ink-soft);">أو بالضرب في ٤: <span class="frac"><span class="n">٥٢</span><span class="d">١٠٠</span></span> = ٠٫٥٢</div>
+          <div class="rv" data-k="6" style="margin-top:auto; text-align:center;"><span class="ans">٤٫٥٢</span></div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>تحقق من فهمك (أ – جـ) — ص ١٣</span>
+        <span>الدرس ١-١: الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">٦ / ٢٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

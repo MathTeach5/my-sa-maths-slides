@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مثال ٥ وإرشادات للدراسة</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 50px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-grid; grid-template-rows: auto 4px auto; align-items: center; text-align: center; line-height: 1.05; min-width: 1.35em; vertical-align: middle; font-weight: 900; }
+  .frac > span:nth-child(2) { height: 4px; background: currentColor; margin: 4px 0; }
+  .circle-op { display: inline-grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; border: 4px solid var(--ds-blue); background: #fff; font-size: 44px; font-weight: 900; color: var(--ds-red); }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--cream">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:56px 80px;">
+      <header class="ds-slide-header" style="margin-bottom:24px;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill" style="font-size:32px;padding:10px 28px;">مثال ٥</span>
+          <h1 class="ds-title" style="font-size:46px;color:#6D571B;">مقارنة كسرين سالبين متساويَي المقام</h1>
+        </div>
+        <span class="ds-pill ds-pill--blue" style="font-size:30px;padding:10px 26px;">ص ٢٠</span>
+      </header>
+      <div class="ds-grid" style="grid-template-columns:1.4fr 0.75fr;gap:38px;flex:1;align-items:center;">
+        <div class="ds-example" style="padding:38px;display:flex;flex-direction:column;gap:30px;">
+          <div class="ds-row ds-row--center" style="font-size:48px;font-weight:900;gap:28px;">
+            <span>− <span class="frac"><span>٦</span><span></span><span>٨</span></span></span>
+            <span class="circle-op">؟</span>
+            <span>− <span class="frac"><span>٧</span><span></span><span>٨</span></span></span>
+          </div>
+          <div class="rv ds-callout" data-k="1" style="font-size:35px;text-align:center;">
+            بما أن المقامين متساويان (٨)، نقارن بين البسطين:<br>
+            <strong style="font-size:44px;color:var(--ds-blue-dark);">−٦ &nbsp;و&nbsp; −٧</strong>
+          </div>
+          <div class="rv ds-card ds-center" data-k="2" style="font-size:42px;font-weight:900;padding:24px;">
+            بما أن <span style="color:var(--ds-teal-dark);">−٧ &lt; −٦</span> (أو −٦ &gt; −٧)
+          </div>
+          <div class="rv ds-rule ds-row ds-row--center" data-k="3" style="gap:28px;font-size:46px;font-weight:900;">
+            <span>فإن:</span>
+            <span>− <span class="frac"><span>٦</span><span></span><span>٨</span></span></span>
+            <span class="circle-op">&gt;</span>
+            <span>− <span class="frac"><span>٧</span><span></span><span>٨</span></span></span>
+          </div>
+        </div>
+        <div class="ds-card ds-card--soft" style="padding:30px;display:flex;flex-direction:column;gap:18px;">
+          <span class="ds-pill ds-pill--blue" style="font-size:30px;">إرشادات للدراسة</span>
+          <p style="font-size:32px;line-height:1.65;font-weight:700;color:var(--ds-blue-dark);">
+            خط الأعداد:<br>
+            في الأعداد السالبة، كلما ابتعد العدد عن الصفر <strong>صغُرت قيمته</strong>.<br>
+            لذلك فإن −٦ أكبر من −٧ لأن −٦ أقرب إلى الصفر.
+          </p>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>مثال ٥</span>
+        <span class="ds-slide-footer__page">١٢</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

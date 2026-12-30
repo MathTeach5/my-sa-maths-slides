@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مثال ٣ — ترتيب الأعداد النسبية (سكان)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-grid; grid-template-rows: auto 3px auto; align-items: center; text-align: center; line-height: 1.02; min-width: 1.25em; vertical-align: middle; font-weight: 800; }
+  .frac > span:nth-child(2) { height: 3px; background: currentColor; }
+  .ds-table th, .ds-table td { font-size: 31px; padding: 12px 18px; }
+  .conv-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 2px solid #E7D89F; border-radius: 16px; padding: 12px 24px; font-size: 32px; font-weight: 800; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--cream">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:52px 76px;">
+      <header class="ds-slide-header" style="margin-bottom:20px;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill ds-pill--blue" style="font-size:32px;padding:10px 28px;">مثال ٣ من واقع الحياة</span>
+          <h1 class="ds-title" style="font-size:44px;color:#173F70;">سكان: ترتيب الأعداد النسبية</h1>
+        </div>
+        <span class="ds-pill ds-pill--teal" style="font-size:30px;padding:10px 26px;">ص ١٩</span>
+      </header>
+      <div class="ds-callout" style="font-size:31px;margin-bottom:18px;">
+        يبيّن الجدول معدل النمو السكاني في بعض الدول الإسلامية. رتّب هذه الدول بحسب معدل النمو السكاني <strong>من الأكبر إلى الأصغر</strong>.
+      </div>
+      <div class="ds-grid" style="grid-template-columns:0.95fr 1.15fr;gap:34px;flex:1;align-items:start;">
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead><tr><th>الدولة</th><th>معدل النمو (%)</th></tr></thead>
+            <tbody>
+              <tr><td>السعودية</td><td>١ <span class="frac"><span>١</span><span></span><span>٢</span></span></td></tr>
+              <tr><td>ماليزيا</td><td>١٫٤٧</td></tr>
+              <tr><td>الصومال</td><td>١ <span class="frac"><span>٣</span><span></span><span>٤</span></span></td></tr>
+              <tr><td>عمان</td><td>٢٫١١</td></tr>
+              <tr><td>البحرين</td><td>٢ <span class="frac"><span>١</span><span></span><span>٢</span></span></td></tr>
+              <tr><td>تركيا</td><td>١ <span class="frac"><span>١</span><span></span><span>٨</span></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-col" style="gap:14px;">
+          <div style="font-size:32px;font-weight:900;color:var(--ds-blue-dark);margin-bottom:4px;">تحويل كل عدد إلى كسر عشري:</div>
+          <div class="rv conv-row" data-k="1"><span>السعودية:</span><span>١ <span class="frac"><span>١</span><span></span><span>٢</span></span> = ١٫٥٠</span></div>
+          <div class="rv conv-row" data-k="2"><span>ماليزيا:</span><span>١٫٤٧ = ١٫٤٧</span></div>
+          <div class="rv conv-row" data-k="3"><span>الصومال:</span><span>١ <span class="frac"><span>٣</span><span></span><span>٤</span></span> = ١٫٧٥</span></div>
+          <div class="rv conv-row" data-k="4"><span>عمان:</span><span>٢٫١١ = ٢٫١١</span></div>
+          <div class="rv conv-row" data-k="5"><span>البحرين:</span><span>٢ <span class="frac"><span>١</span><span></span><span>٢</span></span> = ٢٫٥٠</span></div>
+          <div class="rv conv-row" data-k="6"><span>تركيا:</span><span>١ <span class="frac"><span>١</span><span></span><span>٨</span></span> = ١٫١٢٥ (≈ ١٫١٢ في الكتاب)</span></div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>مثال ٣ (١ / ٢)</span>
+        <span class="ds-slide-footer__page">٨</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

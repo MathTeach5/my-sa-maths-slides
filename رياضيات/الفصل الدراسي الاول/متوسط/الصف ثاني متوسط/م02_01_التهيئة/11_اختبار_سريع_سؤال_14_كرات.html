@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار سريع — سؤال ١٤ (كرات)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 33px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill { font-size: 30px; padding: 8px 22px; }
+  .mx{display:inline-flex;direction:rtl;align-items:center;white-space:nowrap;gap:2px}
+  .mx-num{direction:ltr;unicode-bidi:isolate}
+  .mx-frac{display:inline-flex;flex-direction:column;align-items:center}
+  .mx-frac>span:last-child{align-self:stretch;text-align:center;border-top:4px solid currentColor}
+  .mx-rep{text-decoration:overline;text-decoration-thickness:4px}
+  .mx sup{align-self:flex-start;font-size:max(30px,.65em);line-height:1}
+  .v-grid { display: grid; grid-template-columns: repeat(3, 56px); direction: ltr; font-size: 42px; font-weight: 900; text-align: center; justify-content: center; gap: 6px 4px; }
+  .v-line { grid-column: 1 / -1; height: 4px; background: var(--ds-ink); margin: 4px 0; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>اختبار سريع — مهارة سابقة</span>
+        </div>
+        <span class="ds-pill ds-pill--red">سؤال ١٤: كرات (ص ٦١)</span>
+      </header>
+
+      <div class="ds-exercise" style="margin-bottom: 24px;">
+        <div class="ds-exercise__header">
+          <span class="ds-exercise__number" style="flex: 0 0 54px; height: 54px; font-size: 30px;">١٤</span>
+          <span class="ds-heading" style="font-size: 34px;">كرات: مع عمر <span class="mx-num">١٨</span> كرة أكثر من سعيد. إذا كان مع عمر <span class="mx-num">٩٢</span> كرة، فكم كرة مع سعيد؟</span>
+        </div>
+      </div>
+
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap: 36px; align-items: start;">
+        <div class="ds-col ds-gap-3">
+          <div class="rv ds-card ds-card--soft" data-k="1">
+            <h3 class="ds-card__title" style="font-size: 32px;">١) كتابة المعادلة:</h3>
+            <p class="ds-body" style="font-size: 32px;">ليكن <strong>س</strong> عدد الكرات مع سعيد، فتكون المعادلة:</p>
+            <p class="ds-body ds-primary" style="font-size: 38px; font-weight: 900;">س + <span class="mx-num">١٨</span> = <span class="mx-num">٩٢</span></p>
+          </div>
+
+          <div class="rv ds-card ds-card--green" data-k="3">
+            <h3 class="ds-card__title" style="font-size: 32px;">٣) الإجابة والتحقق:</h3>
+            <p class="ds-body ds-green" style="font-size: 34px; font-weight: 800;">
+              مع سعيد <strong><span class="mx-num">٧٤</span> كرة</strong>. &nbsp;&nbsp; التحقق: <span class="mx-num">٧٤ + ١٨ = ٩٢</span> ✓
+            </p>
+          </div>
+        </div>
+
+        <div class="rv ds-card ds-card--teal" data-k="2" style="text-align: center;">
+          <h3 class="ds-card__title" style="font-size: 32px;">٢) اطرح <span class="mx-num">١٨</span> من الطرفين:</h3>
+          <div class="v-grid">
+            <span></span><span>٩</span><span>٢</span>
+            <span>−</span><span>١</span><span>٨</span>
+            <div class="v-line"></div>
+            <span></span><span class="ds-teal">٧</span><span class="ds-teal">٤</span>
+          </div>
+          <p class="ds-body ds-teal" style="font-weight: 900; margin-top: 14px; font-size: 36px;">س = <span class="mx-num">٧٤</span></p>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل الثاني: التهيئة (ص ٦١)</span>
+        <span class="ds-slide-footer__page ds-number">١١</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

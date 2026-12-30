@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار سريع: سؤال ٥ — درجة الحرارة</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px; --ds-text-display: 74px;
+    --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px; }
+    .ds-card { padding: 26px 30px; }
+    .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .num { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; direction: ltr; unicode-bidi: isolate; font-weight: 700; display: inline-block; }
+  .ds-pill { padding: 8px 24px; min-height: 52px; }
+  .ds-exercise__number { flex: 0 0 52px; height: 52px; font-size: 32px; }
+  .ds-equation { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; font-size: 48px; font-weight: 800; justify-content: center; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header" style="margin-bottom: 18px;">
+        <div class="ds-slide-header__section">
+          <span>اختبار سريع — مسألة لفظية</span>
+        </div>
+        <span class="ds-pill ds-pill--red">سؤال ٥</span>
+      </header>
+
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap: 32px; align-items: stretch;">
+        <!-- العمود الأيمن: نص المسألة والخطوات -->
+        <div class="ds-col" style="gap: 18px;">
+          <div class="ds-exercise" style="padding: 24px 28px;">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٥</span>
+              <span class="ds-exercise__topic">درجة الحرارة</span>
+            </div>
+            <p class="ds-body">
+              بلغت درجة الحرارة العظمى في إحدى المدن الباردة في أحد الأيام <span class="num">١٣°س</span>، أما درجة الحرارة الصغرى في ذلك اليوم فقد بلغت <span class="num">−٤°س</span>. ما الفرق بين درجتي الحرارة العظمى والصغرى؟
+            </p>
+          </div>
+
+          <div class="ds-card ds-card--soft rv" data-k="1" style="padding: 22px 26px;">
+            <div class="ds-card__title">١) الفهم والتخطيط:</div>
+            <p class="ds-body">لإيجاد الفرق نطرح درجة الحرارة الصغرى من العظمى:</p>
+            <div class="ds-equation" style="margin-top: 8px;"><span>١٣ − (−٤)</span></div>
+          </div>
+
+          <div class="ds-card ds-card--green rv" data-k="2" style="padding: 22px 26px;">
+            <div class="ds-card__title">٢) الحل والتحقق:</div>
+            <p class="ds-body">لطرح (<span class="num">−٤</span>)، نجمع معكوسه (<span class="num">+٤</span>):</p>
+            <div class="ds-equation ds-equation__result" style="margin-top: 8px;">
+              <span>١٣ − (−٤) = ١٣ + ٤ = ١٧°س</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر: مقياس الحرارة الرأسي SVG -->
+        <div class="ds-visual-panel" style="padding: 20px;">
+          <h3 class="ds-heading" style="margin-bottom: 4px;">التمثيل على مقياس الحرارة</h3>
+          <svg viewBox="0 0 640 660" width="100%" height="620" aria-label="مقياس حرارة يوضح الفرق بين ١٣ و -٤">
+            <!-- الخلفية والمقياس الأساسي (يظهر من الخطوة 0) -->
+            <rect x="270" y="50" width="44" height="520" rx="22" fill="#EAF2FA" stroke="#173F70" stroke-width="4"/>
+            <circle cx="292" cy="585" r="40" fill="#D94D4D" stroke="#173F70" stroke-width="4"/>
+
+            <!-- علامات الدرجات: أعلى = ١٣ (y=110)، صفر (y=410)، أسفل = -٤ (y=502) -->
+            <line x1="245" y1="110" x2="340" y2="110" stroke="#173F70" stroke-width="4"/>
+            <text x="225" y="120" text-anchor="end" font-family="Cairo, IBM Plex Sans Arabic, sans-serif" font-size="32" font-weight="800" fill="#173F70">١٣°س</text>
+
+            <line x1="245" y1="410" x2="340" y2="410" stroke="#087B7D" stroke-width="4" stroke-dasharray="8 6"/>
+            <text x="225" y="420" text-anchor="end" font-family="Cairo, IBM Plex Sans Arabic, sans-serif" font-size="32" font-weight="800" fill="#087B7D">٠°س</text>
+
+            <line x1="245" y1="502" x2="340" y2="502" stroke="#245A91" stroke-width="4"/>
+            <text x="225" y="512" text-anchor="end" font-family="Cairo, IBM Plex Sans Arabic, sans-serif" font-size="32" font-weight="800" fill="#245A91">−٤°س</text>
+
+            <!-- ملء العمود حتى -٤ -->
+            <rect x="278" y="502" width="28" height="78" fill="#D94D4D"/>
+
+            <!-- خطوة ١: تحديد العظمى والصغرى على المقياس -->
+            <g class="rv" data-k="1">
+              <rect x="278" y="110" width="28" height="392" fill="rgba(217,77,77,0.35)"/>
+              <circle cx="292" cy="110" r="11" fill="#D94D4D"/>
+              <circle cx="292" cy="502" r="11" fill="#245A91"/>
+              <text x="360" y="120" text-anchor="start" font-family="Cairo, sans-serif" font-size="30" font-weight="800" fill="#D94D4D">العظمى</text>
+              <text x="360" y="512" text-anchor="start" font-family="Cairo, sans-serif" font-size="30" font-weight="800" fill="#245A91">الصغرى</text>
+            </g>
+
+            <!-- خطوة ٢: بيان المسافتين ١٣ و ٤ والمجموع ١٧ -->
+            <g class="rv" data-k="2">
+              <!-- قوس المسافة من 0 إلى 13 -->
+              <path d="M 470 410 L 495 410 L 495 110 L 470 110" fill="none" stroke="#4F7F20" stroke-width="4"/>
+              <text x="512" y="270" text-anchor="start" font-family="Cairo, sans-serif" font-size="32" font-weight="900" fill="#4F7F20">١٣ درجة</text>
+
+              <!-- قوس المسافة من -4 إلى 0 -->
+              <path d="M 470 502 L 495 502 L 495 418 L 470 418" fill="none" stroke="#245A91" stroke-width="4"/>
+              <text x="512" y="470" text-anchor="start" font-family="Cairo, sans-serif" font-size="32" font-weight="900" fill="#245A91">٤ درجات</text>
+
+              <rect x="45" y="230" width="175" height="76" rx="16" fill="#EFF6E5" stroke="#4F7F20" stroke-width="3"/>
+              <text x="132" y="279" text-anchor="middle" font-family="Cairo, sans-serif" font-size="32" font-weight="900" fill="#4F7F20">الفرق = ١٧°س</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل ١: الأعداد النسبية — التهيئة</span>
+        <span class="ds-slide-footer__page ds-number">٤</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

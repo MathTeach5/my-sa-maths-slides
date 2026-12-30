@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأكد — الأسئلة ١ إلى ٤</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-grid; grid-template-rows: auto 3px auto; align-items: center; text-align: center; line-height: 1.05; min-width: 1.3em; vertical-align: middle; font-weight: 900; }
+  .frac > span:nth-child(2) { height: 3px; background: currentColor; }
+  .q-card { background: #fff; border: 2px solid var(--ds-line); border-radius: 22px; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .num-b { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ds-red); color: #fff; font-weight: 900; font-size: 30px; }
+  .op { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--ds-blue); color: var(--ds-red); font-size: 38px; font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:52px 76px;">
+      <header class="ds-slide-header" style="margin-bottom:22px;">
+        <div class="ds-row" style="gap:18px;">
+          <span class="ds-pill" style="background:#E6A100;font-size:32px;padding:10px 28px;">تأكد</span>
+          <h1 class="ds-title" style="font-size:44px;">المثالان ١ – ٢: ضع إشارة &gt; أو &lt; أو =</h1>
+        </div>
+        <span class="ds-pill ds-pill--blue" style="font-size:30px;padding:10px 26px;">ص ٢٠</span>
+      </header>
+      <div class="ds-grid ds-grid--2" style="gap:28px;flex:1;">
+        <div class="q-card">
+          <div class="ds-row" style="font-size:40px;gap:18px;">
+            <span class="num-b">١</span>
+            <span class="frac"><span>١</span><span></span><span>٢</span></span>
+            <span class="op">؟</span>
+            <span class="frac"><span>٥</span><span></span><span>١٢</span></span>
+          </div>
+          <div class="rv ds-rule" data-k="1" style="font-size:33px;font-weight:800;">
+            <span class="frac"><span>١</span><span></span><span>٢</span></span> = <span class="frac"><span>٦</span><span></span><span>١٢</span></span> &gt; <span class="frac"><span>٥</span><span></span><span>١٢</span></span> &nbsp;←&nbsp; <strong style="color:var(--ds-red);font-size:40px;">&gt;</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="ds-row" style="font-size:40px;gap:18px;">
+            <span class="num-b">٢</span>
+            <span class="frac"><span>٩</span><span></span><span>٢٥</span></span>
+            <span class="op">؟</span>
+            <span class="frac"><span>٣</span><span></span><span>١٠</span></span>
+          </div>
+          <div class="rv ds-rule" data-k="2" style="font-size:33px;font-weight:800;">
+            ٠٫٣٦ &gt; ٠٫٣٠ &nbsp;(أو <span class="frac"><span>١٨</span><span></span><span>٥٠</span></span> &gt; <span class="frac"><span>١٥</span><span></span><span>٥٠</span></span>) &nbsp;←&nbsp; <strong style="color:var(--ds-red);font-size:40px;">&gt;</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="ds-row" style="font-size:40px;gap:18px;">
+            <span class="num-b">٣</span>
+            <span class="frac"><span>٣</span><span></span><span>١١</span></span>
+            <span class="op">؟</span>
+            <span>٠٫٢٥</span>
+          </div>
+          <div class="rv ds-rule" data-k="3" style="font-size:33px;font-weight:800;">
+            <span class="frac"><span>٣</span><span></span><span>١١</span></span> = ٠٫٢٧٢٧… &gt; ٠٫٢٥ &nbsp;←&nbsp; <strong style="color:var(--ds-red);font-size:40px;">&gt;</strong>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="ds-row" style="font-size:40px;gap:18px;">
+            <span class="num-b">٤</span>
+            <span>٣ <span class="frac"><span>٥</span><span></span><span>٨</span></span></span>
+            <span class="op">؟</span>
+            <span>٣٫٦٢٥</span>
+          </div>
+          <div class="rv ds-rule" data-k="4" style="font-size:33px;font-weight:800;">
+            ٣ <span class="frac"><span>٥</span><span></span><span>٨</span></span> = ٣٫٦٢٥ = ٣٫٦٢٥ &nbsp;←&nbsp; <strong style="color:var(--ds-red);font-size:40px;">=</strong>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>تأكد</span>
+        <span class="ds-slide-footer__page">١٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

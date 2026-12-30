@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مولّد حزمة ZIP — الدرس ٤ - ٧ : مقياس الرّسم (ص ١٦٩–١٧٥)</title>
+  <style>
+    body { font-family: "Cairo", Tahoma, sans-serif; background: #101B28; color: #EEF3F6; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; }
+    .box { max-width: 980px; background: #172536; border: 1px solid #2f4a68; border-radius: 20px; padding: 34px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    h1 { color: #56B9B2; margin-top: 0; font-size: 28px; }
+    p { line-height: 1.8; font-size: 18px; color: #cbd5e1; }
+    button { background: #56B9B2; color: #073D43; border: none; border-radius: 12px; padding: 16px 34px; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+    button:hover { filter: brightness(1.08); }
+    #log { margin-top: 16px; font-size: 16px; color: #93c5fd; }
+    .list { text-align: right; background: #101B28; border: 1px solid #24374d; border-radius: 12px; padding: 16px 22px; margin-top: 18px; font-size: 15px; color: #cbd5e1; columns: 2; column-gap: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>مولّد حزمة شرائح: الدرس ٤ - ٧ : مقياس الرّسم (ص ١٦٩–١٧٥)</h1>
+    <p>يحتوي الملف المضغوط على ١٨ شريحة متوافقة مع <code>design-system.css</code>، وملف <code>player.html</code>، و<code>slide-kit.css</code>، و<code>slide-kit.js</code>، و<code>index_entry.json</code>.</p>
+    <button id="dlBtn">تنزيل ملف ZIP للشرائح (٢٢ ملفاً)</button>
+    <div id="log"></div>
+    <div class="list">
+      <div>• player.html</div>
+      <div>• slide-kit.css</div>
+      <div>• slide-kit.js</div>
+      <div>• index_entry.json</div>
+      <div>• 01_العنوان_ومحاور_الدرس.html</div>
+      <div>• 02_نشاط_ملعب_كرة_السلة.html</div>
+      <div>• 03_مثال_1_مكة_وجدة_وإرشادات.html</div>
+      <div>• 04_تحقق_أ_ومثال_2_الأرضيات.html</div>
+      <div>• 05_تحقق_ب_غرفة_الجلوس.html</div>
+      <div>• 06_مثال_3_الهاتف_وتحقق_ج.html</div>
+      <div>• 07_مثال_4_عامل_المقياس_وتحقق_د.html</div>
+      <div>• 08_تأكد_خرائط_عمان_1_و_2.html</div>
+      <div>• 09_تأكد_البركة_والجسر_3_إلى_6.html</div>
+      <div>• 10_تأكد_عامل_المقياس_7_و_8.html</div>
+      <div>• 11_تدرب_خريطة_الرياض_9_إلى_11.html</div>
+      <div>• 12_تدرب_الشقة_السكنية_12_إلى_14.html</div>
+      <div>• 13_تدرب_النماذج_15_و_16.html</div>
+      <div>• 14_مهارات_التفكير_العليا_17_و_18.html</div>
+      <div>• 15_تدريب_على_اختبار_19.html</div>
+      <div>• 16_تدريب_على_اختبار_20_و_21.html</div>
+      <div>• 17_مراجعة_تراكمية_22_إلى_25.html</div>
+      <div>• 18_الاستعداد_للدرس_اللاحق_26_إلى_29.html</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  const FOLDER_NAME = "4-7 مقياس الرسم";
+
+  const SLIDE_FILES = [
+    "01_العنوان_ومحاور_الدرس.html",
+    "02_نشاط_ملعب_كرة_السلة.html",
+    "03_مثال_1_مكة_وجدة_وإرشادات.html",
+    "04_تحقق_أ_ومثال_2_الأرضيات.html",
+    "05_تحقق_ب_غرفة_الجلوس.html",
+    "06_مثال_3_الهاتف_وتحقق_ج.html",
+    "07_مثال_4_عامل_المقياس_وتحقق_د.html",
+    "08_تأكد_خرائط_عمان_1_و_2.html",
+    "09_تأكد_البركة_والجسر_3_إلى_6.html",
+    "10_تأكد_عامل_المقياس_7_و_8.html",
+    "11_تدرب_خريطة_الرياض_9_إلى_11.html",
+    "12_تدرب_الشقة_السكنية_12_إلى_14.html",
+    "13_تدرب_النماذج_15_و_16.html",
+    "14_مهارات_التفكير_العليا_17_و_18.html",
+    "15_تدريب_على_اختبار_19.html",
+    "16_تدريب_على_اختبار_20_و_21.html",
+    "17_مراجعة_تراكمية_22_إلى_25.html",
+    "18_الاستعداد_للدرس_اللاحق_26_إلى_29.html"
+  ];
+
+  const SLIDE_KIT_CSS = `/* قواعد مكمّلة لـ design-system.css: مقاس 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 32px;
+  --ds-text-lg: 38px;
+  --ds-text-xl: 44px;
+  --ds-text-display: 64px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 34px 58px !important; gap: 14px; }
+.ds-slide-header { margin-bottom: 2px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 20px !important; min-height: 46px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note,
+.ds-definition, .ds-definition__term, .ds-example__heading, .ds-example__header,
+.ds-exercise__topic, .ds-exercise__number, .ds-solution__label, .ds-step__number,
+.ds-step__body, .ds-image-placeholder, .ds-visual-panel__caption,
+p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 42px !important; }
+.ds-title--display { font-size: 62px !important; }
+.ds-heading { font-size: 36px !important; }
+.ds-subtitle { font-size: 32px !important; }
+.ds-card { padding: 14px 22px !important; }
+.ds-exercise { padding: 14px 22px !important; }
+.ds-example__body { padding: 16px 24px !important; gap: 12px !important; }
+.ds-table th, .ds-table td { padding: 8px 14px !important; font-size: 30px !important; }
+
+/* الكسور العربية الاعتيادية */
+.ar-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-inline: 8px; line-height: 1.06; font-weight: 900; }
+.ar-frac > span:first-child { padding: 0 12px 4px; border-bottom: 3.5px solid currentColor; }
+.ar-frac > span:last-child { padding: 4px 12px 0; }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 10px 18px; font-size: 32px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.math-box.right { text-align: right; }
+.math-box.green { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+.math-box.teal { background: var(--ds-teal-soft); border-color: var(--ds-teal); color: var(--ds-teal-dark); }
+.math-box.cream { background: var(--ds-cream); border-color: #D8B95B; color: #6D571B; }
+
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* تمثيل الخانات العمودي بأرقام كبيرة >= 40px */
+.calc-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid var(--ds-line); border-radius: 22px; padding: 10px 16px; gap: 6px; }
+.digit-grid { display: grid; direction: ltr; gap: 4px 6px; align-items: center; justify-items: center; }
+.digit-cell { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 40px !important; font-weight: 800; border-radius: 10px; line-height: 1; }
+.digit-cell.op { color: var(--ds-red); font-size: 40px !important; font-weight: 900; }
+.digit-cell.comma { width: 20px; color: var(--ds-red); font-size: 42px !important; font-weight: 900; }
+.digit-cell.hl-green { background: var(--ds-green-soft); border: 2px solid var(--ds-green); color: var(--ds-green-dark); }
+.digit-cell.div-top { border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-cell.div-left { border-left: 4px solid var(--ds-ink); border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-cell.divisor { width: auto; min-width: 72px; padding-inline: 6px; color: var(--ds-blue-dark); font-size: 40px !important; }
+.digit-line { grid-column: 1 / -1; width: 100%; height: 4px; background: var(--ds-ink); margin: 2px 0; }
+
+/* أشرطة الكسور والتمثيل */
+.bar-wrap { display: flex; width: 100%; min-height: 56px; border: 3px solid var(--ds-blue-dark); border-radius: 12px; overflow: hidden; direction: rtl; }
+.bar-part { flex: 1; border-left: 2.5px solid rgba(23,63,112,.45); background: #EAF2FA; display: grid; place-items: center; font-size: 30px !important; font-weight: 900; color: var(--ds-blue-dark); padding: 4px; }
+.bar-part:last-child { border-left: 0; }
+.bar-part.fill-teal { background: #56B9B2; color: #073D43; }
+.bar-part.fill-green { background: #9FD15D; color: #244507; }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+`;
+
+  const SLIDE_KIT_JS = `(function () {
+  "use strict";
+  var currentStep = 0;
+  var totalSteps = 1;
+  function fit() {
+    var slide = document.querySelector(".slide");
+    if (!slide) return;
+    slide.style.transform = "scale(" + Math.min(window.innerWidth / 1920, window.innerHeight / 1080) + ")";
+  }
+  function scanSteps() {
+    var nodes = document.querySelectorAll("[data-step]");
+    var max = 0;
+    nodes.forEach(function (el) { var n = parseInt(el.getAttribute("data-step"), 10) || 0; if (n > max) max = n; });
+    totalSteps = max + 1;
+    return nodes;
+  }
+  function send(type, payload) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({ source: "mathslides-slide", type: type }, payload), "*");
+    }
+  }
+  function applyStep() {
+    var nodes = scanSteps();
+    nodes.forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-step"), 10) || 0;
+      if (n <= currentStep) el.classList.remove("is-hidden");
+      else el.classList.add("is-hidden");
+    });
+    send("state", { step: currentStep });
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "next" && currentStep < totalSteps - 1) { currentStep++; applyStep(); }
+    else if (d.verb === "prev" && currentStep > 0) { currentStep--; applyStep(); }
+    else if (d.verb === "reset") { currentStep = 0; applyStep(); }
+    else if (d.verb === "goto") { currentStep = Math.max(0, Math.min(totalSteps - 1, d.step | 0)); applyStep(); }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); if (currentStep < totalSteps - 1) { currentStep++; applyStep(); } }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); if (currentStep > 0) { currentStep--; applyStep(); } }
+  });
+  window.addEventListener("resize", fit);
+  window.addEventListener("DOMContentLoaded", function () {
+    fit(); scanSteps();
+    var p = new URLSearchParams(window.location.search);
+    currentStep = p.get("step") === "all" ? totalSteps - 1 : 0;
+    send("meta", { steps: totalSteps });
+    applyStep();
+  });
+})();
+`;
+
+  function buildPlayerHtml() {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الدّرس — ٤ - ٧ : مقياس الرّسم</title>
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif; display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d; }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select { background:#22374e; color:var(--ink); border:1px solid #2f4a68; border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox { position:relative; width:min(100%, calc((100vh - 130px) * 16 / 9)); aspect-ratio:16/9; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  footer { display:flex; align-items:center; gap:14px; padding:8px 18px; background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC; }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الدّرس — ٤ - ٧ : مقياس الرّسم (ص ١٦٩–١٧٥)</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">▸ السابق</button>
+  <button id="nextBtn" class="primary">التالي ◂</button>
+</header>
+<div id="stage"><div id="frameBox"><iframe id="frame" title="slide"></iframe></div></div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">التنقل: <span>مسافة</span><span>→</span><span>←</span><span>Home</span><span>End</span></span>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var EMBEDDED = ${JSON.stringify(SLIDE_FILES)};
+  var SLIDES = EMBEDDED;
+  var idx = 0, steps = 1, step = 0;
+  var frame = document.getElementById("frame"), counterEl = document.getElementById("counter"),
+      barEl = document.getElementById("bar"), jumpEl = document.getElementById("jump"),
+      nextBtn = document.getElementById("nextBtn"), prevBtn = document.getElementById("prevBtn");
+  function post(verb, extra) { frame.contentWindow.postMessage(Object.assign({ source: "mathslides-player", verb: verb }, extra || {}), "*"); }
+  function load() { frame.src = SLIDES[idx]; steps = 1; step = 0; }
+  function update() {
+    counterEl.textContent = "شريحة " + (idx + 1) + " من " + SLIDES.length + " — خطوة " + (step + 1) + " من " + steps;
+    barEl.style.width = (((idx + (steps > 1 ? step / (steps - 1) : 0)) / SLIDES.length) * 100) + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step === steps - 1);
+  }
+  function next() { if (step < steps - 1) post("next"); else if (idx < SLIDES.length - 1) { idx++; load(); } }
+  function prev() { if (step > 0) post("prev"); else if (idx > 0) { idx--; load(); } }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") { steps = Math.max(1, d.steps | 0); if (step >= steps) step = steps - 1; update(); }
+    else if (d.type === "state") { step = d.step | 0; update(); }
+  });
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value; load(); });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+  fetch("../index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var item = j && j.chapters && j.chapters.reduce(function (a, c) { return a.concat(c.items || []); }, [])
+      .filter(function (it) { return it.folder === ${JSON.stringify(FOLDER_NAME)}; })[0];
+    if (item && item.slides && item.slides.length) { SLIDES = item.slides; buildJump(); load(); }
+  }).catch(function () {});
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+  buildJump(); load(); update();
+})();
+<\/script>
+</body>
+</html>`;
+  }
+
+  // رسم شبكة مربّعات مع تسمية الأبعاد بالـ SVG (بحد أدنى ٣٠px)
+  function blueprintGridSvg({ cols, rows, cell = 36, fill = "#EAF2FA", stroke = "#245A91", bottomLabel, sideLabel }) {
+    const padL = 70, padT = 24, padB = 64, padR = 30;
+    const w = padL + cols * cell + padR, h = padT + rows * cell + padB;
+    let lines = "";
+    for (let c = 0; c <= cols; c++) {
+      lines += `<line x1="${padL + c * cell}" y1="${padT}" x2="${padL + c * cell}" y2="${padT + rows * cell}" stroke="#94A3B8" stroke-width="1.6" />`;
+    }
+    for (let r = 0; r <= rows; r++) {
+      lines += `<line x1="${padL}" y1="${padT + r * cell}" x2="${padL + cols * cell}" y2="${padT + r * cell}" stroke="#94A3B8" stroke-width="1.6" />`;
+    }
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="max-width:100%; max-height:100%; height:auto;">
+      <rect x="${padL}" y="${padT}" width="${cols * cell}" height="${rows * cell}" fill="${fill}" stroke="${stroke}" stroke-width="4" />
+      ${lines}
+      <text x="${padL + (cols * cell) / 2}" y="${padT + rows * cell + 42}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">${bottomLabel}</text>
+      <text x="${padL - 36}" y="${padT + (rows * cell) / 2 + 10}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#D94D4D">${sideLabel}</text>
+    </svg>`;
+  }
+
+  function wrapSlide(title, bodyHtml, slideMod = "slide--tint") {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="slide-kit.css" />
+  <script defer src="slide-kit.js"><\/script>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide ${slideMod}">
+    <div class="slide__top-band"></div>
+    <div class="slide__side-band"></div>
+    <div class="slide__content">
+      ${bodyHtml}
+    </div>
+  </section>
+</main>
+</body>
+</html>`;
+  }
+
+  function header(title, badgeText, badgeCls = "ds-pill--blue") {
+    return `<header class="ds-slide-header"><h1 class="ds-title">${title}</h1><span class="ds-pill ${badgeCls}">${badgeText}</span></header>`;
+  }
+
+  const SLIDES_CONTENT = [
+    // 01 — العنوان ومحاور الدرس
+    wrapSlide("٠١ — ٤ - ٧ : مقياس الرّسم", `
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="align-items:center; gap:30px;">
+        <div class="ds-col" style="gap:16px;">
+          <div class="rtl-flow" style="justify-content:flex-start;">
+            <span class="ds-pill ds-pill--blue">الفصل ٤ : النّسبة والتّناسب</span>
+            <span class="ds-pill ds-pill--teal">صفحات ١٦٩ – ١٧٥</span>
+          </div>
+          <h1 class="ds-title ds-title--display">٤ - ٧ : مقياس الرّسم</h1>
+          <div class="ds-grid ds-grid--2" style="gap:16px;" data-step="1">
+            <div class="ds-card ds-card--green">
+              <div class="ds-card__title">فكرة الدّرس</div>
+              <p class="ds-body">أحلّ مسائل تتضمّن مقياس الرّسم.</p>
+            </div>
+            <div class="ds-card ds-card--teal">
+              <div class="ds-card__title">المفردات</div>
+              <p class="ds-body">مقياس الرّسم • مقياس النّموذج • عامل المقياس</p>
+            </div>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="width:100%; min-height:380px;">
+          رابط الدّرس الرّقميّ (رمز QR)<br>www.ien.edu.sa
+        </div>
+      </div>`, "slide--blue-wash"),
+
+    // 02 — نشاط ومفهوم مقياس الرسم
+    wrapSlide("٠٢ — نشاط : ملعب كرة السّلّة", `
+      ${header("نشاط : ملعب كرة السّلّة — مفهوم مقياس الرّسم", "صفحة ١٦٩", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-exercise" data-step="1">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-body" style="font-weight:900;">كلّ وحدة على ورق المربّعات تمثّل ٠,٥ م (فـ ٤ وحدات = مترين).</span></div>
+            <p class="ds-body">مثال لغرفة الصّفّ: طول ٨ م ← ١٦ وحدة، عرض ٦ م ← ١٢ وحدة.</p>
+          </div>
+          <div class="ds-exercise" data-step="1">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-body" style="font-weight:900;">رسم محتويات غرفة الصّفّ على ورقة مربّعات باستعمال المقياس نفسه.</span></div>
+          </div>
+          <div class="ds-definition" data-step="2">
+            <span class="ds-definition__term">مقاييس الرّسم ومقاييس النّماذج</span>
+            <p class="ds-body">تُستعمل لتمثيل الأشياء الكبيرة جدّاً أو الصّغيرة جدّاً، حيث تقارن بين قياسات الرّسم أو النّموذج والقياسات الحقيقيّة.</p>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="min-height:350px;">مخطّط ملعب كرة السّلّة<br>(١٠ × ١٢ وحدة)</div>
+      </div>`),
+
+    // 03 — مثال ١ (مكة وجدة) وإرشادات
+    wrapSlide("٠٣ — مثال ١ : خرائط (مكّة وجدّة)", `
+      ${header("مثال ١ : استعمال مقياس رسم الخريطة (مكّة المكرّمة وجدّة)", "صفحتا ١٦٩ – ١٧٠")}
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-example">
+            <div class="ds-example__header"><span class="ds-example__heading">مثال ١ : خرائط</span><span class="ds-pill ds-pill--blue">المقياس: ١ سم = ٢٤ كلم</span></div>
+            <div class="ds-example__body">
+              <p class="ds-body"><strong>خطوة ١:</strong> بالمسطرة، المسافة على الخريطة ≈ <strong>٣ سم</strong>.</p>
+              <div class="math-box green" data-step="1">
+                <strong>خطوة ٢ (التّناسب):</strong> <span class="ar-frac"><span>١ سم</span><span>٢٤ كلم</span></span> = <span class="ar-frac"><span>٣ سم</span><span>ف</span></span> ← ١ × ف = ٢٤ × ٣ ← <strong>ف = ٧٢ كلم تقريباً ✓</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-rule ds-grow" data-step="2">
+            <span class="ds-rule__label">إرشادات للدّراسة — طرق كتابة المقياس</span>
+            <p class="ds-body">١ سم = ٤٠ كلم &nbsp;|&nbsp; ١ سم : ٤٠ كلم &nbsp;|&nbsp; <span class="ar-frac"><span>١ سم</span><span>٤٠ كلم</span></span> &nbsp;(البسط: على الرّسم، والمقام: الطّول الحقيقيّ).</p>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="min-height:340px;">خريطة مكّة المكرّمة وجدّة<br>(المقياس: ١ سم = ٢٤ كلم)</div>
+      </div>`),
+
+    // 04 — تحقق (أ) ومثال ٢ (أرضيات)
+    wrapSlide("٠٤ — تحقّق (أ) ومثال ٢ (أرضيّات)", `
+      ${header("تحقّق (أ : أبو ظبي والعين) — مثال ٢ (استعمال مقياس المخطّط)", "صفحة ١٧٠", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-pill ds-pill--red">أ</span><span class="ds-body" style="font-weight:900;">المسافة الفعليّة بين (أبو ظبي والعين)؟ المقياس: ١ سم = ٤٠ كلم</span></div>
+          <div class="ds-image-placeholder" style="min-height:150px;">خريطة أبو ظبي والعين</div>
+          <div class="math-box green" data-step="1">بالمسطرة: ٣ سم ← <span class="ar-frac"><span>١</span><span>٤٠</span></span> = <span class="ar-frac"><span>٣</span><span>ف</span></span> ← <strong>ف = ١٢٠ كلم ✓</strong></div>
+        </div>
+
+        <div class="ds-example ds-col" style="justify-content:space-between;">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ٢ : أرضيّات</span><span class="ds-pill ds-pill--blue">المقياس: <span class="ar-frac"><span>١</span><span>٢</span></span> سم = ١ م</span></div>
+          <div class="ds-example__body ds-grow" style="justify-content:space-between;">
+            <div class="ds-center" data-step="2">${blueprintGridSvg({ cols: 4, rows: 2, cell: 44, fill: "#D97706", stroke: "#78350F", bottomLabel: "٤ مربّعات = ٢ سم", sideLabel: "" })}</div>
+            <div class="math-box green" data-step="2"><span class="ar-frac"><span>١/٢</span><span>١</span></span> = <span class="ar-frac"><span>٢</span><span>س</span></span> ← <span class="ar-frac"><span>١</span><span>٢</span></span> س = ٢ ← <strong>س = ٤ أمتار ✓</strong></div>
+          </div>
+        </div>
+      </div>`),
+
+    // 05 — تحقق (ب): غرفة الجلوس
+    wrapSlide("٠٥ — تحقّق (ب) : تصميم داخليّ (غرفة الجلوس)", `
+      ${header("تحقّق من فهمك (ب) — غرفة الجلوس", "صفحة ١٧٠")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-pill ds-pill--red">ب</span><span class="ds-body" style="font-weight:900;">طول ضلع كلّ مربّع = <span class="ar-frac"><span>١</span><span>٤</span></span> سم، والمقياس: <span class="ar-frac"><span>١</span><span>٤</span></span> سم = ١ م. ما البعدان الفعليّان لغرفة الجلوس؟</span></div>
+      </div>
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-visual-panel" style="min-height:430px; padding:10px;" data-step="1">
+          ${blueprintGridSvg({ cols: 7, rows: 8, cell: 38, fill: "#EFF9FC", stroke: "#173F70", bottomLabel: "٧ مربّعات (١,٧٥ سم)", sideLabel: "٨ مربّعات" })}
+        </div>
+        <div class="ds-col" style="gap:16px;">
+          <div class="ds-card ds-card--soft" data-step="1">
+            <div class="ds-card__title">كلّ مربّع (<span class="ar-frac"><span>١</span><span>٤</span></span> سم) = ١ متر فعليّ</div>
+            <p class="ds-body">• العرض = ٧ مربّعات = <strong><span class="ar-frac"><span>٧</span><span>٤</span></span> سم</strong><br>• الطّول = ٨ مربّعات = <strong>٢ سم</strong></p>
+          </div>
+          <div class="math-box green" data-step="2">
+            البعدان الفعليّان لغرفة الجلوس = <strong>٧ م × ٨ م ✓</strong>
+          </div>
+        </div>
+      </div>`),
+
+    // 06 — مثال ٣ (هواتف) وتحقق (جـ: دراجات)
+    wrapSlide("٠٦ — مثال ٣ (هواتف) وتحقّق (جـ : درّاجات)", `
+      ${header("مثال ٣ : استعمال مقياس النّموذج — تحقّق (جـ)", "صفحة ١٧١", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-col" style="gap:12px;">
+          <div class="ds-example">
+            <div class="ds-example__header"><span class="ds-example__heading">مثال ٣ : هواتف</span><span class="ds-pill ds-pill--blue">المقياس: ٥ سم = ١ سم</span></div>
+            <div class="ds-example__body">
+              <p class="ds-body">طول الهاتف ١٠ سم. ما طوله في الإعلان؟</p>
+              <div class="math-box green" data-step="1"><span class="ar-frac"><span>٥</span><span>١</span></span> = <span class="ar-frac"><span>س</span><span>١٠</span></span> ← <strong>س = ٥٠ سم ✓</strong></div>
+            </div>
+          </div>
+
+          <div class="ds-exercise ds-grow ds-col" style="justify-content:space-between;" data-step="2">
+            <div class="ds-exercise__header"><span class="ds-pill ds-pill--red">جـ</span><span class="ds-body" style="font-weight:900;">درّاجات: طول درّاجة ١,٥ م، المقياس ١ سم = ٠,١٢٥ م. ما طول النّموذج؟</span></div>
+            <div class="math-box green"><span class="ar-frac"><span>١</span><span>٠,١٢٥</span></span> = <span class="ar-frac"><span>س</span><span>١,٥</span></span> ← ٠,١٢٥ س = ١,٥ ← <strong>س = ١٢ سم ✓</strong></div>
+          </div>
+        </div>
+
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-image-placeholder" style="min-height:220px;">صورة الهاتف المحمول (١٠ سم)</div>
+          <div class="ds-note ds-grow">
+            <p class="ds-body"><strong>إرشادات:</strong> المقياس هو نسبة القياس على الرّسم أو النّموذج إلى القياس الفعليّ (قد يكون للتّكبير أو للتّصغير).</p>
+          </div>
+        </div>
+      </div>`),
+
+    // 07 — عامل المقياس ومثال ٤ وتحقق د
+    wrapSlide("٠٧ — عامل المقياس ومثال ٤ وتحقّق (د)", `
+      ${header("إيجاد عامل المقياس — مثال ٤ وتحقّق (د)", "صفحة ١٧١")}
+      <div class="ds-definition">
+        <span class="ds-definition__term">عامل المقياس</span>
+        <p class="ds-body">عند كتابة المقياس على صورة كسر في أبسط صورة <strong>دون وحدات</strong> (بعد توحيد الوحدات) فإنّه يُسمّى <strong>عامل المقياس</strong>.</p>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-example ds-col" style="justify-content:space-between;">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ٤ : طائرات</span><span class="ds-body" style="font-weight:900;">المقياس: ١ سم = ٦ أمتار</span></div>
+          <div class="ds-example__body ds-grow" style="justify-content:space-between;">
+            <p class="ds-body" data-step="1">نحوّل ٦ م إلى سنتمترات: ٦ × ١٠٠ = <strong>٦٠٠ سم</strong></p>
+            <div class="math-box green" data-step="1"><span class="ar-frac"><span>١ سم</span><span>٦٠٠ سم</span></span> = <strong><span class="ar-frac"><span>١</span><span>٦٠٠</span></span> ✓</strong></div>
+          </div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-pill ds-pill--red">د</span><span class="ds-body" style="font-weight:900;">مراكب شراعيّة: المقياس ١ سم = ٢ متر</span></div>
+          <div class="ds-card ds-card--soft" data-step="2"><p class="ds-body">٢ متر = ٢٠٠ سم (والمقياسان ١ سم=٦ م و ١/٢ سم=٣ م متكافئان لأنّ عاملهما ١/٦٠٠)</p></div>
+          <div class="math-box green" data-step="2">عامل المقياس = <span class="ar-frac"><span>١ سم</span><span>٢٠٠ سم</span></span> = <strong><span class="ar-frac"><span>١</span><span>٢٠٠</span></span> ✓</strong></div>
+        </div>
+      </div>`),
+
+    // 08 — تأكد: خريطة عمان (١ و ٢)
+    wrapSlide("٠٨ — تأكّد : سلطنة عُمان (١ و ٢)", `
+      ${header("تأكّد — المثال ١ : جغرافيا (سلطنة عُمان : ١ و ٢)", "صفحة ١٧٢", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:18px;">
+          <div class="ds-callout">المقياس على الخريطة: <strong>١ سم = ١٧٠ كلم</strong></div>
+          <div class="ds-exercise" data-step="1">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-body" style="font-weight:900;">مسقط وصلالة</span></div>
+            <div class="math-box green">بالمسطرة: <strong>٥,٥ سم</strong> ← ٥,٥ × ١٧٠ = <strong>٩٣٥ كلم ✓</strong></div>
+          </div>
+
+          <div class="ds-exercise" data-step="2">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-body" style="font-weight:900;">مسقط والبريمي</span></div>
+            <div class="math-box green">بالمسطرة: <strong>٢ سم</strong> ← ٢ × ١٧٠ = <strong>٣٤٠ كلم ✓</strong></div>
+          </div>
+        </div>
+
+        <div class="ds-image-placeholder" style="min-height:380px;">خريطة سلطنة عُمان<br>(المقياس: ١ سم = ١٧٠ كلم)</div>
+      </div>`),
+
+    // 09 — تأكد: البركة والجسر (٣ – ٦)
+    wrapSlide("٠٩ — تأكّد : البركة والجسر (٣ – ٦)", `
+      ${header("تأكّد — المثالان ٢ و ٣ : مخطّط البركة (٣، ٤) والجسر (٥، ٦)", "صفحة ١٧٢")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣،٤</span><span class="ds-body" style="font-weight:900;">مخطّط البركة (<span class="ar-frac"><span>١</span><span>٤</span></span> سم = ٢ م)</span></div>
+          <div class="ds-center">${blueprintGridSvg({ cols: 6, rows: 7, cell: 32, fill: "#EFF9FC", stroke: "#159A98", bottomLabel: "٦ مربّعات", sideLabel: "٧" })}</div>
+          <div class="math-box green" data-step="1"><strong>٣) الطّول:</strong> ٧ × ٢ = <strong>١٤ م ✓</strong> &nbsp;|&nbsp; <strong>٤) العرض:</strong> ٦ × ٢ = <strong>١٢ م ✓</strong></div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٥،٦</span><span class="ds-body" style="font-weight:900;">جسر (٥٠ م × ٤ م) بالمقياس ١ سم = ٣ م</span></div>
+          <div class="ds-center">
+            <svg width="480" height="140" viewBox="0 0 480 140" style="max-width:100%; height:auto;">
+              <rect x="40" y="52" width="380" height="36" fill="#D4A373" stroke="#78350F" stroke-width="3" />
+              <text x="230" y="36" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">٥٠ م</text>
+              <text x="448" y="80" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#D94D4D">٤ م</text>
+            </svg>
+          </div>
+          <div class="ds-col" style="gap:10px;" data-step="2">
+            <div class="math-box green"><strong>٥) طول النّموذج:</strong> ٥٠ ÷ ٣ = <strong>١٦ <span class="ar-frac"><span>٢</span><span>٣</span></span> سم (≈ ١٦,٧ سم) ✓</strong></div>
+            <div class="math-box green"><strong>٦) ارتفاع النّموذج:</strong> ٤ ÷ ٣ = <strong>١ <span class="ar-frac"><span>١</span><span>٣</span></span> سم (≈ ١,٣ سم) ✓</strong></div>
+          </div>
+        </div>
+      </div>`),
+
+    // 10 — تأكد: عامل المقياس (٧ و ٨)
+    wrapSlide("١٠ — تأكّد : عامل المقياس (٧ و ٨)", `
+      ${header("تأكّد — المثال ٤ : أوجد عامل مقياس الرّسم (٧ و ٨)", "صفحة ١٧٢", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٧</span><span class="ds-body" style="font-weight:900;">نموذج القطار : ١ سم = ٤ م</span></div>
+          <div class="ds-image-placeholder" style="min-height:170px;">صورة نموذج القطار</div>
+          <div class="math-box green" data-step="1">٤ م = ٤٠٠ سم ← عامل المقياس = <strong><span class="ar-frac"><span>١</span><span>٤٠٠</span></span> ✓</strong></div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٨</span><span class="ds-body" style="font-weight:900;">صورة الجرادة : ١ سم = ١٥ ملم</span></div>
+          <div class="ds-image-placeholder" style="min-height:170px;">صورة الجرادة</div>
+          <div class="math-box green" data-step="2">١ سم = ١٠ ملم ← <span class="ar-frac"><span>١٠ ÷ ٥</span><span>١٥ ÷ ٥</span></span> = <strong><span class="ar-frac"><span>٢</span><span>٣</span></span> ✓</strong></div>
+        </div>
+      </div>`),
+
+    // 11 — تدرب: خريطة الرياض (٩ – ١١)
+    wrapSlide("١١ — تدرّب : خريطة المملكة (٩ – ١١)", `
+      ${header("تدرّب وحلّ المسائل — جغرافيا (الأسئلة ٩ – ١١)", "صفحة ١٧٣")}
+      <div class="ds-callout"><strong>إرشادات للأسئلة:</strong> ٩–١١ ← مثال ١ &nbsp;|&nbsp; ١٢–١٣ ← مثال ٢ &nbsp;|&nbsp; ١٤–١٦ ← مثالان ٣ و ٤</div>
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-exercise" data-step="1">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٩</span><span class="ds-body" style="font-weight:900;">الرّياض وبريدة</span></div>
+            <div class="math-box green">بالمسطرة: ٣,٢ سم × ١٠٠ = <strong>٣٢٠ كلم ✓</strong></div>
+          </div>
+          <div class="ds-exercise" data-step="2">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">١٠</span><span class="ds-body" style="font-weight:900;">الرّياض والدّمّام</span></div>
+            <div class="math-box green">بالمسطرة: ٣,٧ سم × ١٠٠ = <strong>٣٧٠ كلم ✓</strong></div>
+          </div>
+          <div class="ds-exercise" data-step="3">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">١١</span><span class="ds-body" style="font-weight:900;">الرّياض والخرج</span></div>
+            <div class="math-box green">بالمسطرة: ٠,٩ سم × ١٠٠ = <strong>٩٠ كلم ✓</strong></div>
+          </div>
+        </div>
+
+        <div class="ds-image-placeholder" style="min-height:360px;">خريطة المملكة (وسط وشرق)<br>المقياس: ١ سم = ١٠٠ كلم</div>
+      </div>`),
+
+    // 12 — تدرب: مخطط الشقة السكنية (١٢ – ١٤)
+    wrapSlide("١٢ — تدرّب : مخطّط الشّقّة السّكنيّة (١٢ – ١٤)", `
+      ${header("تدرّب — مخطّط الشّقّة السّكنيّة (الأسئلة ١٢ – ١٤)", "صفحة ١٧٣", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:12px;">
+          <div class="ds-callout">كلّ مربّع = <span class="ar-frac"><span>١</span><span>٤</span></span> سم ، المقياس: ١ سم = ٤ م (أي كلّ مربّع = ١ متر)</div>
+          <div class="ds-exercise" data-step="1">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">١٢</span><span class="ds-body" style="font-weight:900;">الطّول الفعليّ للصّالة (٦ مربّعات = ١,٥ سم)</span></div>
+            <div class="math-box green">١,٥ × ٤ = <strong>٦ أمتار ✓</strong></div>
+          </div>
+          <div class="ds-exercise" data-step="2">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">١٣</span><span class="ds-body" style="font-weight:900;">البعدان الفعليّان لغرفة النّوم الرّئيسة (٤ × ٣ مربّعات)</span></div>
+            <div class="math-box green"><strong>٤ أمتار × ٣ أمتار ✓</strong></div>
+          </div>
+          <div class="ds-exercise" data-step="3">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">١٤</span><span class="ds-body" style="font-weight:900;">عامل مقياس المخطّط (١ سم = ٤ م)</span></div>
+            <div class="math-box green"><span class="ar-frac"><span>١ سم</span><span>٤٠٠ سم</span></span> = <strong><span class="ar-frac"><span>١</span><span>٤٠٠</span></span> ✓</strong></div>
+          </div>
+        </div>
+
+        <div class="ds-visual-panel" style="min-height:460px; padding:10px;">
+          ${blueprintGridSvg({ cols: 10, rows: 7, cell: 38, fill: "#EFF9FC", stroke: "#173F70", bottomLabel: "٦ مربّعات صالة | ٤ مربّعات نوم", sideLabel: "٧ م" })}
+          <div class="ds-image-placeholder" style="min-height:90px; width:100%; padding:6px;">مخطّط الشّقّة في الكتاب</div>
+        </div>
+      </div>`),
+
+    // 13 — تدرب: النماذج وعامل المقياس (١٥ و ١٦)
+    wrapSlide("١٣ — تدرّب : النّماذج وعامل المقياس (١٥ و ١٦)", `
+      ${header("تدرّب — أوجد طول كلّ نموذج ثمّ أوجد عامل المقياس (١٥ و ١٦)", "صفحة ١٧٤")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٥</span><span class="ds-body" style="font-weight:900;">طائرة (٨٧ قدماً) : ٢ بوصة = ١٥ قدماً</span></div>
+          <div class="ds-image-placeholder" style="min-height:150px;">صورة الطّائرة (٨٧ قدماً)</div>
+          <div class="math-box" data-step="1"><strong>طول النّموذج:</strong> <span class="ar-frac"><span>٢</span><span>١٥</span></span> = <span class="ar-frac"><span>س</span><span>٨٧</span></span> ← ١٥س = ١٧٤ ← <strong>١١,٦ بوصة ✓</strong></div>
+          <div class="math-box green" data-step="1"><strong>عامل المقياس:</strong> <span class="ar-frac"><span>٢ بوصة</span><span>١٥ × ١٢ بوصة</span></span> = <span class="ar-frac"><span>٢</span><span>١٨٠</span></span> = <strong><span class="ar-frac"><span>١</span><span>٩٠</span></span> ✓</strong></div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٦</span><span class="ds-body" style="font-weight:900;">عجلة دوّارة (٣٦ م) : ٠,٥ سم = ١,٥ م</span></div>
+          <div class="ds-image-placeholder" style="min-height:150px;">صورة العجلة الدّوّارة (٣٦ م)</div>
+          <div class="math-box" data-step="2"><strong>طول النّموذج:</strong> <span class="ar-frac"><span>٠,٥</span><span>١,٥</span></span> = <span class="ar-frac"><span>س</span><span>٣٦</span></span> ← ١,٥س = ١٨ ← <strong>١٢ سم ✓</strong></div>
+          <div class="math-box green" data-step="2"><strong>عامل المقياس:</strong> <span class="ar-frac"><span>٠,٥ سم</span><span>١٥٠ سم</span></span> = <strong><span class="ar-frac"><span>١</span><span>٣٠٠</span></span> ✓</strong></div>
+        </div>
+      </div>`),
+
+    // 14 — مهارات التفكير العليا (١٧ و ١٨)
+    wrapSlide("١٤ — مهارات التّفكير العليا (١٧ و ١٨)", `
+      ${header("مسائل مهارات التّفكير العليا — تحدّ واكتب (١٧ و ١٨)", "صفحة ١٧٤", "ds-pill--teal")}
+      <div class="ds-exercise ds-col" style="gap:10px;">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">١٧</span><span class="ds-body" style="font-weight:900;">تحدّ: أنشأت منى ٣ نماذج بمقاييس مختلفة. حدّد حجم كلّ نموذج مقارنةً بالشّكل الأصليّ:</span></div>
+        <div class="ds-grid ds-grid--3" style="gap:14px;" data-step="1">
+          <div class="ds-card ds-card--soft"><div class="ds-card__title">نموذج (أ): ٠,٥ سم = ١ ملم</div><p class="ds-body"><span class="ar-frac"><span>٥ ملم</span><span>١ ملم</span></span> = ٥ &gt; ١<br><strong>أكبر من الأصليّ ✓</strong></p></div>
+          <div class="ds-card ds-card--cream"><div class="ds-card__title">نموذج (ب): ١,٥ ملم = ٤ سم</div><p class="ds-body"><span class="ar-frac"><span>١,٥ ملم</span><span>٤٠ ملم</span></span> = <span class="ar-frac"><span>٣</span><span>٨٠</span></span> &lt; ١<br><strong>أصغر من الأصليّ ✓</strong></p></div>
+          <div class="ds-card ds-card--green"><div class="ds-card__title">نموذج (جـ): ٠,٢٥ سم = ٢,٥ ملم</div><p class="ds-body"><span class="ar-frac"><span>٢,٥ ملم</span><span>٢,٥ ملم</span></span> = ١<br><strong>نفس حجم الأصليّ ✓</strong></p></div>
+        </div>
+      </div>
+
+      <div class="ds-exercise ds-grow ds-col" style="justify-content:space-between;" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">١٨</span><span class="ds-body" style="font-weight:900;">اكتب: وضّح كيف يمكنك استعمال التّقدير لإيجاد المسافة الفعليّة بين جدّة والرّياض على الخريطة.</span></div>
+        <div class="math-box teal right">
+          نقيس المسافة على الخريطة بالمسطرة ونقرّبها لأقرب سنتمتر (أو نصف سم)، ونقرّب مقياس الرّسم لعدد يسهل ضربه ذهنيّاً، ثمّ نضرب القياس المقرّب في المقياس المقرّب ✓.
+        </div>
+      </div>`),
+
+    // 15 — تدريب على اختبار (١٩)
+    wrapSlide("١٥ — تدريب على اختبار : غرفة المدير (١٩)", `
+      ${header("تدريب على اختبار — السّؤال ١٩ : غرفة المدير", "صفحة ١٧٤")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">١٩</span><span class="ds-body" style="font-weight:900;">إذا كان بُعدا غرفة مدير مدرسة كما في المخطّط (٣ بوصات × ٢ بوصة)، والمقياس ١ بوصة = ٢٠ قدماً، فما البُعدان الفعليّان بالقدم؟</span></div>
+      </div>
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-visual-panel" style="min-height:380px; padding:10px;">
+          ${blueprintGridSvg({ cols: 6, rows: 4, cell: 52, fill: "#EAF2FA", stroke: "#173F70", bottomLabel: "٣ بوصات", sideLabel: "٢ بوصة" })}
+        </div>
+
+        <div class="ds-col" style="gap:14px;">
+          <div class="math-box" data-step="1">
+            العرض الفعليّ = ٢ × ٢٠ = <strong>٤٠ قدماً</strong> &nbsp;|&nbsp; الطّول الفعليّ = ٣ × ٢٠ = <strong>٦٠ قدماً</strong>
+          </div>
+          <div class="ds-grid ds-grid--2" style="gap:12px;" data-step="2">
+            <div class="ds-card ds-center"><p class="ds-body">أ) ٢٤ ، ٤٨</p></div>
+            <div class="ds-card ds-card--green ds-center"><p class="ds-body"><strong>ب) ٤٠ ، ٦٠ ✓</strong></p></div>
+            <div class="ds-card ds-center"><p class="ds-body">جـ) ٣٠ ، ٥٢</p></div>
+            <div class="ds-card ds-center"><p class="ds-body">د) ٣٧,٥ ، ٦٥</p></div>
+          </div>
+        </div>
+      </div>`),
+
+    // 16 — تدريب على اختبار (٢٠ و ٢١)
+    wrapSlide("١٦ — تدريب على اختبار (٢٠ و ٢١)", `
+      ${header("تدريب على اختبار — السّؤالان ٢٠ و ٢١", "صفحة ١٧٤", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٠</span><span class="ds-body" style="font-weight:900;">مقياس الرّسم <span class="ar-frac"><span>١</span><span>٤</span></span> بوصة = ٣٠ ميلاً. كم ميلاً يمثّلها ٤ بوصات؟</span></div>
+          <div class="ds-card ds-card--soft" data-step="1">
+            <p class="ds-body">١ بوصة = ٤ × ٣٠ = ١٢٠ ميلاً</p>
+            <p class="ds-body">٤ بوصات = ٤ × ١٢٠ = <strong>٤٨٠ ميلاً</strong></p>
+          </div>
+          <div class="math-box green" data-step="1"><strong>أ) ٤٨٠ ميلاً ✓</strong> &nbsp;(ب) ٣٠ | جـ) ١٢٠ | د) ١٦)</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢١</span><span class="ds-body" style="font-weight:900;">مقياس ١ بوصة = ٥٠ قدماً، الفعليّ ٦٢٥ قدماً. ما المسافة على المخطّط؟</span></div>
+          <div class="ds-row ds-row--center" data-step="2">
+            <div class="calc-wrapper" style="padding:8px 14px;">
+              <div class="digit-grid" style="grid-template-columns: 32px 62px 38px 38px 38px 16px 38px;">
+                <div></div><div></div><div></div><div class="digit-cell hl-green">١</div><div class="digit-cell hl-green">٢</div><div class="digit-cell comma">,</div><div class="digit-cell hl-green">٥</div>
+                <div></div><div class="digit-cell divisor">٥٠ ÷</div><div class="digit-cell div-left">٦</div><div class="digit-cell div-top">٢</div><div class="digit-cell div-top">٥</div><div class="digit-cell comma">,</div><div class="digit-cell div-top">٠</div>
+                <div class="digit-cell op">−</div><div></div><div class="digit-cell">٥</div><div class="digit-cell">٠</div><div></div><div></div><div></div>
+                <div class="digit-line"></div>
+                <div></div><div></div><div></div><div class="digit-cell">١</div><div class="digit-cell">٢</div><div></div><div class="digit-cell">٥</div>
+              </div>
+            </div>
+          </div>
+          <div class="math-box green" data-step="2"><strong>جـ) ١٢,٥ بوصة ✓</strong> &nbsp;(أ) ٨ | ب) ١٠,٥ | د) ١٥)</div>
+        </div>
+      </div>`),
+
+    // 17 — مراجعة تراكمية (٢٢ – ٢٥)
+    wrapSlide("١٧ — مراجعة تراكميّة (٢٢ – ٢٥)", `
+      ${header("مراجعة تراكميّة — الأسئلة ٢٢ إلى ٢٥", "صفحة ١٧٥")}
+      <div class="ds-exercise ds-col" style="gap:10px;">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٢٢</span><span class="ds-body" style="font-weight:900;">عائلات (٤-٦): <span class="ar-frac"><span>٤</span><span>٥</span></span> العائلة فوق ١٢ سنة، ونصف الباقي أطفال (٥) عمرهم ١٢ سنة أو أقلّ. ما العدد الكلّيّ؟</span></div>
+        <div class="bar-wrap" data-step="1">
+          <div class="bar-part fill-teal">١٠</div><div class="bar-part fill-teal">١٠</div><div class="bar-part fill-teal">١٠</div><div class="bar-part fill-teal">١٠</div><div class="bar-part fill-green">٥ + ٥</div>
+        </div>
+        <div class="math-box green" data-step="1">نصف الخُمس = ٥ ← الخُمس الواحد = ١٠ ← العائلة الكاملة (٥ أخماس) = <strong>٥٠ شخصاً ✓</strong></div>
+      </div>
+
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:18px; align-items:stretch;" data-step="2">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٣</span><span class="ds-body" style="font-weight:900;"><span class="ar-frac"><span>٥</span><span>٧</span></span> = <span class="ar-frac"><span>ب</span><span>٣٥</span></span></span></div>
+          <div class="math-box green">٧ ب = ١٧٥ ← <strong>ب = ٢٥ ✓</strong></div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٤</span><span class="ds-body" style="font-weight:900;"><span class="ar-frac"><span>١٢</span><span>ل</span></span> = <span class="ar-frac"><span>٣٦</span><span>٤٥</span></span></span></div>
+          <div class="math-box green">٣٦ ل = ٥٤٠ ← <strong>ل = ١٥ ✓</strong></div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٥</span><span class="ds-body" style="font-weight:900;"><span class="ar-frac"><span>٣</span><span>٩</span></span> = <span class="ar-frac"><span>٢١</span><span>م</span></span></span></div>
+          <div class="math-box green">٣ م = ١٨٩ ← <strong>م = ٦٣ ✓</strong></div>
+        </div>
+      </div>`),
+
+    // 18 — الاستعداد للدرس اللاحق (٢٦ – ٢٩)
+    wrapSlide("١٨ — الاستعداد للدّرس اللّاحق (٢٦ – ٢٩)", `
+      ${header("الاستعداد للدّرس اللّاحق — أوجد النّاتج في أبسط صورة (٢٦ – ٢٩)", "صفحة ١٧٥", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:20px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٦</span><span class="ds-body" style="font-weight:900;">٢ <span class="ar-frac"><span>٣</span><span>٤</span></span> ÷ ١٠</span></div>
+          <div class="math-box green"><span class="ar-frac"><span>١١</span><span>٤</span></span> × <span class="ar-frac"><span>١</span><span>١٠</span></span> = <strong><span class="ar-frac"><span>١١</span><span>٤٠</span></span> ✓</strong></div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٧</span><span class="ds-body" style="font-weight:900;">٤ <span class="ar-frac"><span>١</span><span>٣</span></span> ÷ ١٠</span></div>
+          <div class="math-box green"><span class="ar-frac"><span>١٣</span><span>٣</span></span> × <span class="ar-frac"><span>١</span><span>١٠</span></span> = <strong><span class="ar-frac"><span>١٣</span><span>٣٠</span></span> ✓</strong></div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٨</span><span class="ds-body" style="font-weight:900;">٣٠ <span class="ar-frac"><span>٢</span><span>٣</span></span> ÷ ١٠٠</span></div>
+          <div class="math-box green"><span class="ar-frac"><span>٩٢</span><span>٣</span></span> × <span class="ar-frac"><span>١</span><span>١٠٠</span></span> = <span class="ar-frac"><span>٩٢ ÷ ٤</span><span>٣٠٠ ÷ ٤</span></span> = <strong><span class="ar-frac"><span>٢٣</span><span>٧٥</span></span> ✓</strong></div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="4">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٩</span><span class="ds-body" style="font-weight:900;">٨٧ <span class="ar-frac"><span>١</span><span>٢</span></span> ÷ ١٠٠</span></div>
+          <div class="math-box green"><span class="ar-frac"><span>١٧٥</span><span>٢</span></span> × <span class="ar-frac"><span>١</span><span>١٠٠</span></span> = <span class="ar-frac"><span>١٧٥ ÷ ٢٥</span><span>٢٠٠ ÷ ٢٥</span></span> = <strong><span class="ar-frac"><span>٧</span><span>٨</span></span> ✓</strong></div>
+        </div>
+      </div>`)
+  ];
+
+  // CRC32 + PKZIP Store Builder (يدعم أسماء الملفات العربية UTF-8 بدون مكتبات خارجية)
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function makeZip(entries) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const item of entries) {
+      const nameB = enc.encode(item.name);
+      const dataB = enc.encode(item.content);
+      const crc = crc32(dataB);
+
+      const lh = new ArrayBuffer(30 + nameB.length);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, dataB.length, true);
+      lv.setUint32(22, dataB.length, true);
+      lv.setUint16(26, nameB.length, true);
+      lv.setUint16(28, 0, true);
+      new Uint8Array(lh, 30).set(nameB);
+
+      const ch = new ArrayBuffer(46 + nameB.length);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, dataB.length, true);
+      cv.setUint32(24, dataB.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      new Uint8Array(ch, 46).set(nameB);
+
+      localParts.push(new Uint8Array(lh), dataB);
+      centralParts.push(new Uint8Array(ch));
+      offset += 30 + nameB.length + dataB.length;
+    }
+
+    const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: "application/zip" });
+  }
+
+  document.getElementById("dlBtn").addEventListener("click", () => {
+    const entries = [
+      { name: "player.html", content: buildPlayerHtml() },
+      { name: "slide-kit.css", content: SLIDE_KIT_CSS },
+      { name: "slide-kit.js", content: SLIDE_KIT_JS },
+      {
+        name: "index_entry.json",
+        content: JSON.stringify({
+          folder: FOLDER_NAME,
+          title: "٤ - ٧ : مقياس الرّسم (ص ١٦٩–١٧٥)",
+          slides: SLIDE_FILES
+        }, null, 2)
+      }
+    ];
+    SLIDE_FILES.forEach((fname, i) => entries.push({ name: fname, content: SLIDES_CONTENT[i] }));
+
+    const blob = makeZip(entries);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ch4_lesson7_scale_drawings_p169_175_slides.zip";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    document.getElementById("log").textContent = "تم إنشاء وتنزيل الحزمة بنجاح (" + entries.length + " ملفاً).";
+  });
+})();
+</script>
+</body>
+</html>

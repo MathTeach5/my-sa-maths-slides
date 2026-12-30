@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار سريع: الأسئلة ٦ إلى ٩ — ضرب وقسمة الأعداد الصحيحة</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px; --ds-text-display: 74px;
+    --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px; }
+    .ds-card { padding: 24px 28px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .num { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; direction: ltr; unicode-bidi: isolate; font-weight: 700; display: inline-block; }
+  .ds-pill { padding: 8px 24px; min-height: 52px; }
+  .ds-exercise { padding: 20px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .ds-exercise__number { flex: 0 0 50px; height: 50px; font-size: 30px; }
+  .ds-equation { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; font-size: 46px; font-weight: 800; justify-content: center; }
+  .ds-solution { padding-top: 12px; margin-top: 12px; }
+  .col-math {
+    display: inline-grid;
+    grid-template-columns: 44px 44px 44px;
+    direction: ltr;
+    text-align: center;
+    font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.2;
+    background: #FBFDFE;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1.5px solid #D8E1E8;
+  }
+  .col-math .op { color: var(--ds-red); }
+  .col-math .bar { grid-column: 1 / -1; height: 3px; background: var(--ds-ink); margin: 4px 0; }
+  .col-math .carry { font-size: 30px; color: var(--ds-teal-dark); }
+  .col-math .ans { color: var(--ds-teal-dark); }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header" style="margin-bottom: 18px;">
+        <div class="ds-slide-header__section">
+          <span>اختبار سريع — مهارة سابقة</span>
+        </div>
+        <span class="ds-pill ds-pill--red">الأسئلة ٦ – ٩</span>
+      </header>
+
+      <div class="ds-col ds-grow" style="gap: 18px;">
+        <h1 class="ds-title">أوجد الناتج في كل مما يأتي:</h1>
+
+        <div class="ds-grid ds-grid--2 ds-grow" style="gap: 24px;">
+          <!-- سؤال ٦ -->
+          <article class="ds-exercise">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٦</span>
+              <span class="ds-exercise__topic">ضرب عددين مختلفي الإشارة</span>
+            </div>
+            <div class="ds-equation" style="font-size: 50px;"><span>٦(−١٤)</span></div>
+            <div class="ds-solution rv" data-k="1">
+              <div class="ds-row ds-row--between" style="gap: 16px;">
+                <div class="ds-col" style="gap: 6px;">
+                  <div class="ds-solution__label">الحل:</div>
+                  <p class="ds-body">الإشارتان مختلفتان ← الناتج سالب.</p>
+                  <div class="ds-equation ds-equation__result" style="justify-content: flex-start;"><span>٦(−١٤) = −٨٤</span></div>
+                </div>
+                <div class="col-math" aria-label="ضرب عمودي ١٤ في ٦">
+                  <span></span><span class="carry">٢</span><span></span>
+                  <span></span><span>١</span><span>٤</span>
+                  <span class="op">×</span><span></span><span>٦</span>
+                  <div class="bar"></div>
+                  <span></span><span class="ans">٨</span><span class="ans">٤</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- سؤال ٧ -->
+          <article class="ds-exercise">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٧</span>
+              <span class="ds-exercise__topic">قسمة عددين مختلفي الإشارة</span>
+            </div>
+            <div class="ds-equation" style="font-size: 50px;"><span>٣٦ ÷ (−٤)</span></div>
+            <div class="ds-solution rv" data-k="2">
+              <div class="ds-solution__label">الحل:</div>
+              <p class="ds-body">الإشارتان مختلفتان ← الناتج سالب، و<span class="num">٣٦ ÷ ٤ = ٩</span>.</p>
+              <div class="ds-equation ds-equation__result" style="margin-top: 8px;"><span>٣٦ ÷ (−٤) = −٩</span></div>
+            </div>
+          </article>
+
+          <!-- سؤال ٨ -->
+          <article class="ds-exercise">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٨</span>
+              <span class="ds-exercise__topic">قسمة عددين متشابهي الإشارة</span>
+            </div>
+            <div class="ds-equation" style="font-size: 50px;"><span>−٨٦ ÷ (−٢)</span></div>
+            <div class="ds-solution rv" data-k="3">
+              <div class="ds-row ds-row--between" style="gap: 16px;">
+                <div class="ds-col" style="gap: 6px;">
+                  <div class="ds-solution__label">الحل:</div>
+                  <p class="ds-body">الإشارتان متشابهتان ← الناتج موجب.</p>
+                  <div class="ds-equation ds-equation__result" style="justify-content: flex-start;"><span>−٨٦ ÷ (−٢) = ٤٣</span></div>
+                </div>
+                <div class="ds-card ds-card--soft" style="padding: 10px 18px; text-align: center;">
+                  <p class="ds-body"><span class="num">٨ ÷ ٢ = ٤</span> (عشرات)</p>
+                  <p class="ds-body"><span class="num">٦ ÷ ٢ = ٣</span> (آحاد)</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- سؤال ٩ -->
+          <article class="ds-exercise">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٩</span>
+              <span class="ds-exercise__topic">ضرب عددين متشابهي الإشارة</span>
+            </div>
+            <div class="ds-equation" style="font-size: 50px;"><span>−٣(−٩)</span></div>
+            <div class="ds-solution rv" data-k="4">
+              <div class="ds-solution__label">الحل:</div>
+              <p class="ds-body">الإشارتان متشابهتان ← الناتج موجب، و<span class="num">٣ × ٩ = ٢٧</span>.</p>
+              <div class="ds-equation ds-equation__result" style="margin-top: 8px;"><span>−٣(−٩) = ٢٧</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل ١: الأعداد النسبية — التهيئة</span>
+        <span class="ds-slide-footer__page ds-number">٦</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

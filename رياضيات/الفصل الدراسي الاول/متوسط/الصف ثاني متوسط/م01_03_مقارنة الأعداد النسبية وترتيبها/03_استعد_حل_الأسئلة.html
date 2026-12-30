@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حل أسئلة استعد</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 31px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-grid; grid-template-rows: auto 3px auto; align-items: center; text-align: center; line-height: 1.05; min-width: 1.35em; vertical-align: middle; font-weight: 800; }
+  .frac > span:nth-child(2) { height: 3px; background: currentColor; }
+  .ans-card { background: #fff; border: 2px solid var(--ds-line); border-radius: 22px; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .badge { display: inline-flex; align-items: center; gap: 12px; color: var(--ds-red); font-size: 32px; font-weight: 900; }
+  .ans-hl { color: var(--ds-teal-dark); font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding:52px 76px;">
+      <header class="ds-slide-header" style="margin-bottom:22px;">
+        <h1 class="ds-title" style="font-size:46px;">مناقشة وحل أسئلة «استعد»</h1>
+        <span class="ds-pill ds-pill--teal" style="font-size:30px;padding:10px 26px;">ص ١٨</span>
+      </header>
+      <div class="ds-grid ds-grid--2" style="gap:24px;flex:1;">
+        <div class="rv ans-card" data-k="1">
+          <div class="badge">السؤال ١ — الزبد مقابل النصف</div>
+          <p style="font-size:31px;line-height:1.5;">
+            نسبة الزبد = <span class="frac"><span>٥</span><span></span><span>١٢</span></span> ، والنصف = <span class="frac"><span>١</span><span></span><span>٢</span></span> = <span class="frac"><span>٦</span><span></span><span>١٢</span></span><br>
+            بما أن <span class="ans-hl">٥ &lt; ٦</span>، فإن العدد <span class="ans-hl">يقل عن النصف</span>.
+          </p>
+        </div>
+        <div class="rv ans-card" data-k="2">
+          <div class="badge">السؤال ٢ — الجبن أم الكراميل؟</div>
+          <p style="font-size:31px;line-height:1.5;">
+            الجبن = <span class="frac"><span>٣</span><span></span><span>١٦</span></span> ، والكراميل = <span class="frac"><span>١</span><span></span><span>٨</span></span> = <span class="frac"><span>٢</span><span></span><span>١٦</span></span><br>
+            بما أن <span class="ans-hl">٣ &gt; ٢</span>، فإن <span class="ans-hl">نكهة الجبن</span> يفضلها عدد أكبر.
+          </p>
+        </div>
+        <div class="rv ans-card" data-k="3">
+          <div class="badge">السؤال ٣ — ربع عدد الطلاب تقريباً</div>
+          <p style="font-size:31px;line-height:1.5;">
+            الربع = <span class="frac"><span>١</span><span></span><span>٤</span></span> = <span class="frac"><span>١٢</span><span></span><span>٤٨</span></span><br>
+            ونكهة الفشار <span class="ans-hl">العادي</span> = <span class="frac"><span>١٣</span><span></span><span>٤٨</span></span>، وهي قريبة جداً من <span class="frac"><span>١٢</span><span></span><span>٤٨</span></span>.
+          </p>
+        </div>
+        <div class="rv ans-card" data-k="4">
+          <div class="badge">السؤال ٤ — الترتيب من الأصغر إلى الأكبر</div>
+          <p style="font-size:31px;line-height:1.5;">
+            بتقدير كل كسر (الكراميل ثُمن، الجبن أقل قليلاً من ربع، العادي ربع تقريباً، الزبد قريب من نصف):<br>
+            <span class="ans-hl"><span class="frac"><span>١</span><span></span><span>٨</span></span> ، <span class="frac"><span>٣</span><span></span><span>١٦</span></span> ، <span class="frac"><span>١٣</span><span></span><span>٤٨</span></span> ، <span class="frac"><span>٥</span><span></span><span>١٢</span></span></span>
+          </p>
+        </div>
+      </div>
+      <div class="rv ds-rule" data-k="5" style="margin-top:20px;padding:20px 30px;">
+        <span class="ds-rule__label" style="font-size:30px;">القاعدة الأساسية</span>
+        <p style="font-size:31px;font-weight:700;">لمقارنة الأعداد النسبية يمكنك استعمال التقدير، أو إعادة كتابة الكسرين باستعمال المضاعف المشترك الأصغر (م.م.أ) لمقاميهما ثم المقارنة بين البسطين.</p>
+      </div>
+      <footer class="ds-slide-footer" style="font-size:30px;">
+        <span>الرياضيات — الصف الثاني المتوسط</span>
+        <span>استعد — الحل</span>
+        <span class="ds-slide-footer__page">٣</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

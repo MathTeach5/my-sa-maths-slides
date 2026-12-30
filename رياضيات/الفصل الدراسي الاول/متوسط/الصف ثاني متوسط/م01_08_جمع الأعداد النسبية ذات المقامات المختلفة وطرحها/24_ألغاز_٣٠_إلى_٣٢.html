@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ألغاز — الأسئلة ٣٠ إلى ٣٢</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 30px;
+    --ds-text-lg: 36px; --ds-text-xl: 48px; --ds-text-display: 68px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(16px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .slide__content { padding: 40px 68px 28px; }
+  .ds-slide-header { margin-bottom: 14px; }
+  .ds-slide-footer { font-size: 30px; padding-top: 10px; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.02; margin: 0 3px; font-weight: 800; }
+  .frac .n { padding: 0 5px 2px; border-bottom: 3px solid currentColor; }
+  .frac .d { padding: 2px 5px 0; }
+  .maze { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; background: #173F70; padding: 10px; border-radius: 22px; width: 100%; max-width: 600px; direction: rtl; }
+  .cell { background: #fff; border-radius: 14px; height: 142px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 36px; font-weight: 900; color: var(--ds-ink); gap: 4px; }
+  .cell small { font-size: 30px; color: var(--ds-muted); font-weight: 700; }
+  .cell.start { background: #EFF6E5; border: 4px solid var(--ds-green); color: var(--ds-green-dark); }
+  .cell.end { background: #FCECEC; border: 4px solid var(--ds-red); color: var(--ds-red); }
+  .ans-card { background: #fff; border: 2.5px solid var(--ds-line); border-radius: 22px; padding: 18px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .lbl { width: 48px; height: 48px; border-radius: 50%; background: var(--ds-red); color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 900; flex-shrink: 0; }
+  .path { background: var(--ds-teal-soft); border: 2px solid #A8DCD8; border-radius: 14px; padding: 10px 18px; font-size: 30px; font-weight: 800; color: #073D43; text-align: center; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span style="color: var(--ds-teal-dark);">ألغاز — تحرك أفقيًا أو رأسيًا (خلية واحدة مرة واحدة) — ص ٤٤</span></div>
+        <span class="ds-pill ds-pill--red" style="font-size: 30px; padding: 8px 26px;">الأسئلة ٣٠ – ٣٢</span>
+      </header>
+      <div class="ds-grid" style="grid-template-columns: 620px minmax(0, 1fr); gap: 36px; flex: 1; align-items: center;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+          <div style="font-size: 30px; font-weight: 900; color: var(--ds-green-dark); align-self: flex-start;">انطلق ↙</div>
+          <div class="maze">
+            <div class="cell start"><span class="frac"><span class="n">١</span><span class="d">٤</span></span><small>(<span class="frac"><span class="n">٢</span><span class="d">٨</span></span>)</small></div>
+            <div class="cell"><span class="frac"><span class="n">٧</span><span class="d">٨</span></span></div>
+            <div class="cell"><span class="frac"><span class="n">١</span><span class="d">٢</span></span><small>(<span class="frac"><span class="n">٤</span><span class="d">٨</span></span>)</small></div>
+            <div class="cell"><span class="frac"><span class="n">١</span><span class="d">٨</span></span></div>
+            <div class="cell"><span class="frac"><span class="n">٥</span><span class="d">٨</span></span></div>
+            <div class="cell"><span class="frac"><span class="n">٣</span><span class="d">٤</span></span><small>(<span class="frac"><span class="n">٦</span><span class="d">٨</span></span>)</small></div>
+            <div class="cell"><span class="frac"><span class="n">٣</span><span class="d">٨</span></span></div>
+            <div class="cell">١<span class="frac"><span class="n">١</span><span class="d">٢</span></span><small>(<span class="frac"><span class="n">١٢</span><span class="d">٨</span></span>)</small></div>
+            <div class="cell end">١<span class="frac"><span class="n">١</span><span class="d">٨</span></span><small>(<span class="frac"><span class="n">٩</span><span class="d">٨</span></span>)</small></div>
+          </div>
+          <div style="font-size: 30px; font-weight: 900; color: var(--ds-red); align-self: flex-end;">↙ توقف</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="ans-card">
+            <div class="ds-row" style="gap: 12px;"><span class="lbl">٣٠</span><strong>ما الممرّ الذي يعطي ٤ <span class="frac"><span class="n">٣</span><span class="d">٤</span></span> (=<span class="frac"><span class="n">٣٨</span><span class="d">٨</span></span>)؟</strong></div>
+            <div class="rv path" data-k="1">١/٤ ← ١/٨ ← ٣/٨ ← ١ ١/٢ ← ٥/٨ ← ٣/٤ ← ١ ١/٨ &nbsp;=&nbsp; <strong>٤ <span class="frac"><span class="n">٣</span><span class="d">٤</span></span></strong></div>
+          </div>
+          <div class="ans-card">
+            <div class="ds-row" style="gap: 12px;"><span class="lbl">٣١</span><strong>ما الممرّ الذي ينتج عنه أصغر مجموعٍ ممكن؟</strong></div>
+            <div class="rv path" data-k="2" style="background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark);">١/٤ ← ١/٨ ← ٥/٨ ← ٣/٤ ← ١ ١/٨ &nbsp;=&nbsp; <span class="frac"><span class="n">٢٣</span><span class="d">٨</span></span> = <strong>٢ <span class="frac"><span class="n">٧</span><span class="d">٨</span></span></strong></div>
+          </div>
+          <div class="ans-card">
+            <div class="ds-row" style="gap: 12px;"><span class="lbl">٣٢</span><strong>ما الممرّ الذي ينتج عنه أكبر مجموعٍ ممكن؟</strong></div>
+            <div class="rv path" data-k="3" style="background: var(--ds-cream); border-color: var(--ds-gold); color: #6D571B;">نمر بجميع الخلايا الـ ٩: ١/٤ ← ٧/٨ ← ١/٢ ← ٣/٤ ← ٥/٨ ← ١/٨ ← ٣/٨ ← ١ ١/٢ ← ١ ١/٨<br>المجموع = <span class="frac"><span class="n">٤٩</span><span class="d">٨</span></span> = <strong>٦ <span class="frac"><span class="n">١</span><span class="d">٨</span></span></strong></div>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>ألغاز (٣٠–٣٢)</span>
+        <span class="ds-slide-footer__page">٢٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

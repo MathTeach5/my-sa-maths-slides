@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحقق من فهمك (د، هـ)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 50px; --ds-text-display: 70px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .slide__content { padding: 48px 72px 34px; }
+  .ds-slide-header { margin-bottom: 20px; }
+  .ds-slide-footer { font-size: 30px; padding-top: 12px; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 5px; font-weight: 800; }
+  .frac .n { padding: 0 8px 3px; border-bottom: 3.5px solid currentColor; }
+  .frac .d { padding: 3px 8px 0; }
+  .prob-card { background: #fff; border: 2.5px solid var(--ds-line); border-radius: 26px; padding: 30px 32px; display: flex; flex-direction: column; gap: 22px; height: 100%; }
+  .prob-head { display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 900; color: var(--ds-blue-dark); border-bottom: 2.5px dashed var(--ds-line); padding-bottom: 18px; }
+  .lbl { width: 58px; height: 58px; border-radius: 50%; background: var(--ds-teal-dark); color: #fff; display: grid; place-items: center; font-size: 34px; flex-shrink: 0; }
+  .sol-line { font-size: 34px; font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .ans-box { background: var(--ds-green-soft); border: 2.5px solid var(--ds-green); color: var(--ds-green-dark); padding: 14px 22px; border-radius: 18px; font-size: 40px; font-weight: 900; text-align: center; margin-top: auto; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span style="color: var(--ds-red);">تحقق من فهمك (ص ٤٢)</span></div>
+        <span class="ds-pill ds-pill--blue" style="font-size: 30px; padding: 8px 26px;">أوجد الناتج في أبسط صورة</span>
+      </header>
+      <div class="ds-grid ds-grid--2" style="gap: 34px; flex: 1;">
+        <div class="prob-card">
+          <div class="prob-head"><span class="lbl">د</span><span>−<span class="frac"><span class="n">٥</span><span class="d">١٢</span></span> + ( −<span class="frac"><span class="n">١</span><span class="d">٨</span></span> )</span></div>
+          <div class="rv sol-line" data-k="1">١٢ = ٢<sup>٢</sup> × ٣ ، &nbsp; ٨ = ٢<sup>٣</sup> ← (م. م. أ) = ٢٤</div>
+          <div class="rv sol-line" data-k="1">= −<span class="frac"><span class="n">١٠</span><span class="d">٢٤</span></span> + ( −<span class="frac"><span class="n">٣</span><span class="d">٢٤</span></span> )</div>
+          <div class="rv sol-line" data-k="1">= <span class="frac"><span class="n">−١٠ + ( −٣ )</span><span class="d">٢٤</span></span></div>
+          <div class="rv ans-box" data-k="1">= −<span class="frac"><span class="n">١٣</span><span class="d">٢٤</span></span></div>
+        </div>
+        <div class="prob-card">
+          <div class="prob-head"><span class="lbl">هـ</span><span>٣ <span class="frac"><span class="n">١</span><span class="d">٢</span></span> + ٨ <span class="frac"><span class="n">١</span><span class="d">٣</span></span></span></div>
+          <div class="rv sol-line" data-k="2">نجمع العددين الصحيحين: ٣ + ٨ = ١١</div>
+          <div class="rv sol-line" data-k="2">نجمع الكسرين: <span class="frac"><span class="n">١</span><span class="d">٢</span></span> + <span class="frac"><span class="n">١</span><span class="d">٣</span></span> = <span class="frac"><span class="n">٣</span><span class="d">٦</span></span> + <span class="frac"><span class="n">٢</span><span class="d">٦</span></span> = <span class="frac"><span class="n">٥</span><span class="d">٦</span></span></div>
+          <div class="rv sol-line" data-k="2">(م. م. أ للمقامين ٢ و ٣ هو ٦)</div>
+          <div class="rv ans-box" data-k="2">= ١١ <span class="frac"><span class="n">٥</span><span class="d">٦</span></span></div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>تحقق من فهمك (د، هـ)</span>
+        <span class="ds-slide-footer__page">٨</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحقق من فهمك (د، هـ، و، ز)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 6px; font-weight: 800; }
+  .frac .n { border-bottom: 3px solid currentColor; padding: 0 6px 2px; }
+  .frac .d { padding: 2px 6px 0; }
+  .rep { border-top: 4px solid currentColor; padding-top: 1px; display: inline-block; line-height: 1.05; }
+  .ans { display: inline-block; background: #eff6e5; border: 2px solid #75a92d; color: #365d1c; border-radius: 14px; padding: 6px 24px; font-size: 38px; font-weight: 900; }
+  .ds-slide-footer { font-size: 30px; padding-top: 10px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding: 44px 82px 34px 82px;">
+      <header class="ds-slide-header" style="margin-bottom: 18px;">
+        <div class="ds-slide-header__section" style="font-size: 34px;">✓ تحقق من فهمك — ص ١٣</div>
+        <span class="ds-pill ds-pill--red" style="font-size: 30px;">اكتب على صورة كسر عشري</span>
+      </header>
+
+      <div class="ds-grid ds-grid--2" style="gap: 24px; flex: 1; align-items: stretch;">
+        <div class="ds-card" style="padding: 24px 30px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:var(--ds-blue-dark);">د) <span class="frac"><span class="n">٧</span><span class="d">١٢</span></span></span>
+            <span class="rv ans" data-k="1">٠٫٥٨<span class="rep">٣</span></span>
+          </div>
+          <div class="rv" data-k="1" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">٧ ÷ ١٢ = ٠٫٥٨٣٣٣… ← يتكرر الرقم ٣ فقط.</div>
+        </div>
+
+        <div class="ds-card" style="padding: 24px 30px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:var(--ds-teal-dark);">هـ) −<span class="frac"><span class="n">٢</span><span class="d">٩</span></span></span>
+            <span class="rv ans" data-k="2">−٠٫<span class="rep">٢</span></span>
+          </div>
+          <div class="rv" data-k="2" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">٢ ÷ ٩ = ٠٫٢٢٢… ثم نضع إشارة السالب.</div>
+        </div>
+
+        <div class="ds-card" style="padding: 24px 30px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:var(--ds-green-dark);">و) ٣<span class="frac"><span class="n">١</span><span class="d">١١</span></span></span>
+            <span class="rv ans" data-k="3">٣٫<span class="rep">٠٩</span></span>
+          </div>
+          <div class="rv" data-k="3" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">١ ÷ ١١ = ٠٫٠٩٠٩… نضيف ٣ ← ٣٫٠٩٠٩…</div>
+        </div>
+
+        <div class="ds-card" style="padding: 24px 30px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:38px; font-weight:900; color:#9a6a0b;">ز) −٢<span class="frac"><span class="n">١٤</span><span class="d">١٥</span></span></span>
+            <span class="rv ans" data-k="4">−٢٫٩<span class="rep">٣</span></span>
+          </div>
+          <div class="rv" data-k="4" style="font-size:30px; color:var(--ds-ink-soft); font-weight:700;">١٤ ÷ ١٥ = ٠٫٩٣٣٣… نضيف −٢ ← −٢٫٩٣٣٣…</div>
+        </div>
+      </div>
+
+      <div class="rv" data-k="5" style="margin-top: 16px;">
+        <div class="ds-callout" style="padding: 14px 26px; text-align: center; font-size: 32px; font-weight: 700;">
+          تُستعمل الكسور العشرية الدورية في مواقف حياتية، ويتم تقريبها عادةً إلى أقرب منزلة محددة.
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>تحقق من فهمك (د – ز) — ص ١٣</span>
+        <span>الدرس ١-١: الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">٩ / ٢٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

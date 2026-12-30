@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شكل المطوية وخطة دروس الفصل — الفصل الأول</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 50px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: 52px 84px; }
+    .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .slide__content { padding: 52px 84px; }
+  .ds-slide-header { margin-bottom: 18px; }
+  .ds-slide-header__section, .ds-pill, .ds-eyebrow, .ds-small, .ds-slide-footer, .ds-image-placeholder, .ds-rule__label { font-size: 30px; }
+  .ds-card__title { font-size: 34px; margin-bottom: 8px; }
+  .ds-body { font-size: 30px; line-height: 1.45; }
+  sup { font-size: 30px; line-height: 1; vertical-align: super; }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .foldable-model {
+    background: #fff;
+    border: 3px solid var(--ds-blue-dark);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--ds-shadow-md);
+  }
+  .foldable-cover {
+    background: linear-gradient(135deg, #EAF4FC, #D7EBFB);
+    padding: 18px 28px;
+    border-bottom: 3px solid var(--ds-blue-dark);
+    text-align: center;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--ds-blue-dark);
+  }
+  .foldable-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+    background: #F8FBFD;
+  }
+  .foldable-tab {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #fff;
+    border: 2px solid #B7CFE2;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--ds-ink);
+  }
+  .foldable-tab--accent {
+    background: var(--ds-teal-soft);
+    border-color: #7AC4BF;
+    color: var(--ds-teal-dark);
+  }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash theme-blue">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section">
+          <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">شكل المطوية النهائي</span>
+      </header>
+
+      <h1 class="ds-title" style="margin-bottom: 20px;">تنظيم دروس الفصل داخل المطوية</h1>
+
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap: 36px; align-items: stretch;">
+        <div class="ds-col ds-gap-3">
+          <div class="foldable-model">
+            <div class="rv" data-k="1">
+              <div class="foldable-cover">الجبر: الأعداد النسبية</div>
+            </div>
+            <div class="foldable-tabs">
+              <div class="rv" data-k="2"><div class="foldable-tab foldable-tab--accent">١-١</div></div>
+              <div class="rv" data-k="2"><div class="foldable-tab foldable-tab--accent">١-٢</div></div>
+              <div class="rv" data-k="2"><div class="foldable-tab foldable-tab--accent">١-٣</div></div>
+              <div class="rv" data-k="2"><div class="foldable-tab">١-٤</div></div>
+              <div class="rv" data-k="2"><div class="foldable-tab">١-٥</div></div>
+              <div class="rv" data-k="3"><div class="foldable-tab">١-٦</div></div>
+              <div class="rv" data-k="3"><div class="foldable-tab">١-٧</div></div>
+              <div class="rv" data-k="3"><div class="foldable-tab foldable-tab--accent">١-٨</div></div>
+              <div class="rv" data-k="3"><div class="foldable-tab foldable-tab--accent">١-٩</div></div>
+            </div>
+          </div>
+
+          <div class="ds-image-placeholder" style="min-height: 220px;">
+            صورة شكل المطوية النهائي من الكتاب (الخطوة ٤ — ص ١٠)
+          </div>
+        </div>
+
+        <div class="ds-col ds-gap-3">
+          <div class="rv" data-k="4">
+            <div class="ds-card ds-card--cream ds-card--accent">
+              <h3 class="ds-card__title">كيف تستفيد من المطوية؟</h3>
+              <ul class="ds-bullet-list">
+                <li>اكتب في المقدمة عنوان الفصل: <strong>الجبر: الأعداد النسبية</strong>.</li>
+                <li>خصّص كل شريط من <strong>١-١</strong> إلى <strong>١-٩</strong> لتلخيص قاعدة الدرس وأمثلة مهمة.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rv" data-k="5">
+            <div class="ds-rule">
+              <span class="ds-rule__label">خلاصة التهيئة لبداية الفصل</span>
+              <p class="ds-body">
+                نبدأ الآن الدرس الأول <strong>(١-١: الأعداد النسبية ص ١٢)</strong>، ومع نهاية الفصل سنصل إلى حل المعادلات النسبية وكتابة الأعداد بالصيغة العلمية مثل <strong>٩٫٣ × ١٠<sup>٧</sup></strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        <span>نموذج المطوية وخريطة الدروس</span>
+        <span class="ds-slide-footer__page">ص ١٠</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta();
+  apply();
+})();
+</script>
+</body>
+</html>

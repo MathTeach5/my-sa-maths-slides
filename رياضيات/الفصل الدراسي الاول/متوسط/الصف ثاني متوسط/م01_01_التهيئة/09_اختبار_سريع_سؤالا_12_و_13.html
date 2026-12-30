@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار سريع: سؤالا ١٢ و ١٣ — المضاعف المشترك الأصغر</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 33px;
+    --ds-text-lg: 42px; --ds-text-xl: 52px; --ds-text-display: 74px;
+    --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px;
+    transform-origin: center center;
+  }
+  @media (max-width: 1100px) {
+    :root { --ds-slide-gutter-x: 84px; --ds-slide-gutter-y: 52px; }
+    .ds-card { padding: 26px 30px; }
+  }
+  @media (max-width: 720px) {
+    .deck { padding: 0; gap: 0; }
+    .slide { box-shadow: var(--ds-shadow-lg); }
+    .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+    .ds-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-row { flex-wrap: nowrap; }
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .num { font-family: "IBM Plex Sans Arabic", "Cairo", "STIX Two Math", sans-serif; direction: ltr; unicode-bidi: isolate; font-weight: 700; display: inline-block; }
+  .ds-pill { padding: 8px 24px; min-height: 52px; }
+  .ds-exercise__number { flex: 0 0 50px; height: 50px; font-size: 30px; }
+  .ds-table { font-size: 31px; }
+  .ds-table th { padding: 14px 16px; }
+  .ds-table td { padding: 15px 16px; font-weight: 700; }
+  .lcm-hit {
+    display: inline-block;
+    padding: 2px 14px;
+    border-radius: 999px;
+    background: var(--ds-teal-soft);
+    color: var(--ds-teal-dark);
+    border: 3px solid var(--ds-teal);
+    font-weight: 900;
+  }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--blue-wash">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+
+      <header class="ds-slide-header" style="margin-bottom: 18px;">
+        <div class="ds-slide-header__section">
+          <span>اختبار سريع — مهارة سابقة</span>
+        </div>
+        <span class="ds-pill ds-pill--red">السؤالان ١٢ و ١٣</span>
+      </header>
+
+      <div class="ds-col ds-grow" style="gap: 20px;">
+        <h1 class="ds-title">أوجد المضاعف المشترك الأصغر (م.م.أ) لكل مجموعة من الأعداد الآتية:</h1>
+
+        <div class="ds-grid ds-grid--2 ds-grow" style="gap: 28px; align-items: stretch;">
+          <!-- سؤال ١٢ -->
+          <article class="ds-exercise ds-col" style="justify-content: space-between;">
+            <div>
+              <div class="ds-exercise__header">
+                <span class="ds-exercise__number">١٢</span>
+                <span class="ds-exercise__topic">العددان: ١٢ ، ١٦</span>
+              </div>
+
+              <div class="ds-table-wrap" style="margin-top: 16px;">
+                <table class="ds-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 170px;">العدد</th>
+                      <th>المضاعفات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="num">١٢</span></td>
+                      <td style="text-align: right;"><span class="rv" data-k="1">١٢ ، ٢٤ ، ٣٦ ، <span class="lcm-hit">٤٨</span> ، ...</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="num">١٦</span></td>
+                      <td style="text-align: right;"><span class="rv" data-k="1">١٦ ، ٣٢ ، <span class="lcm-hit">٤٨</span> ، ٦٤ ، ...</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ds-card ds-card--green rv" data-k="2" style="padding: 18px 24px; text-align: center;">
+              <p class="ds-body" style="font-size: 36px; font-weight: 800; color: var(--ds-green-dark);">
+                م.م.أ للعددين <span class="num">١٢ ، ١٦</span> = <span class="num" style="font-size: 44px; color: var(--ds-teal-dark);">٤٨</span>
+              </p>
+            </div>
+          </article>
+
+          <!-- سؤال ١٣ -->
+          <article class="ds-exercise ds-col" style="justify-content: space-between;">
+            <div>
+              <div class="ds-exercise__header">
+                <span class="ds-exercise__number">١٣</span>
+                <span class="ds-exercise__topic">العددان: ٢٤ ، ٩</span>
+              </div>
+
+              <div class="ds-table-wrap" style="margin-top: 16px;">
+                <table class="ds-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 170px;">العدد</th>
+                      <th>المضاعفات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="num">٢٤</span></td>
+                      <td style="text-align: right;"><span class="rv" data-k="3">٢٤ ، ٤٨ ، <span class="lcm-hit">٧٢</span> ، ٩٦ ، ...</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="num">٩</span></td>
+                      <td style="text-align: right;"><span class="rv" data-k="3">٩ ، ١٨ ، ٢٧ ، ٣٦ ، ٤٥ ، ٥٤ ، ٦٣ ، <span class="lcm-hit">٧٢</span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="ds-card ds-card--green rv" data-k="4" style="padding: 18px 24px; text-align: center;">
+              <p class="ds-body" style="font-size: 36px; font-weight: 800; color: var(--ds-green-dark);">
+                م.م.أ للعددين <span class="num">٢٤ ، ٩</span> = <span class="num" style="font-size: 44px; color: var(--ds-teal-dark);">٧٢</span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>الفصل ١: الأعداد النسبية — التهيئة</span>
+        <span class="ds-slide-footer__page ds-number">٩</span>
+      </footer>
+
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

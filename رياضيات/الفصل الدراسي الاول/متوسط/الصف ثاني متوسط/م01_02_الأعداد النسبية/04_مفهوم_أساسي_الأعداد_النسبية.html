@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفهوم أساسي — الأعداد النسبية</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 400ms ease, transform 400ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 6px; font-weight: 800; }
+  .frac .n { border-bottom: 3px solid currentColor; padding: 0 6px 2px; }
+  .frac .d { padding: 2px 6px 0; }
+  .ds-slide-footer { font-size: 30px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding: 46px 78px 36px 78px;">
+      <header class="ds-slide-header" style="margin-bottom: 18px;">
+        <div class="ds-slide-header__section" style="font-size: 32px;">مفهوم أساسي — ص ١٢</div>
+        <span class="ds-pill ds-pill--blue" style="font-size: 30px;">الأعداد النسبية</span>
+      </header>
+
+      <div class="ds-grid" style="grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; flex: 1;">
+        <div class="ds-col" style="gap: 22px;">
+          <div class="ds-definition" style="padding: 24px 30px;">
+            <span class="ds-definition__term" style="font-size: 38px;">التعبير اللفظي:</span>
+            <p style="font-size: 34px; font-weight: 700; line-height: 1.5;">العدد النسبي هو العدد الذي يمكن كتابته على صورة كسر.</p>
+          </div>
+          <div class="rv" data-k="1">
+            <div class="ds-card ds-card--cream" style="padding: 22px 30px;">
+              <div style="font-size: 34px; font-weight: 900; color: #6d571b; margin-bottom: 10px;">الرموز:</div>
+              <div style="font-size: 36px; font-weight: 800; text-align: center;">
+                <span class="frac"><span class="n">أ</span><span class="d">ب</span></span> ، حيث أ ، ب عددان صحيحان ، ب ≠ ٠
+              </div>
+            </div>
+          </div>
+          <div class="rv" data-k="2">
+            <div class="ds-card ds-card--soft" style="padding: 20px 26px; font-size: 30px; font-weight: 700; line-height: 1.6;">
+              • −٧ = <span class="frac"><span class="n">−٧</span><span class="d">١</span></span> عدد نسبي.<br>
+              • ٢<span class="frac"><span class="n">٢</span><span class="d">٣</span></span> = <span class="frac"><span class="n">٨</span><span class="d">٣</span></span> عدد نسبي.<br>
+              • الأعداد الصحيحة والكسور الاعتيادية والأعداد الكسرية كلها أعداد نسبية.
+            </div>
+          </div>
+        </div>
+
+        <div class="rv" data-k="3">
+          <div style="background:#fff; border:3px solid #173f70; border-radius:28px; padding:20px; text-align:center;">
+            <svg viewBox="0 0 640 500" width="100%" style="display:block; margin:auto;">
+              <rect x="20" y="20" width="600" height="460" rx="48" fill="#fff6d9" stroke="#e6b84a" stroke-width="6"/>
+              <text x="320" y="76" text-anchor="middle" font-family="Cairo,sans-serif" font-size="36" font-weight="900" fill="#5b4510">الأعداد النسبية</text>
+              <text x="535" y="150" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">٠٫٨</text>
+              <text x="110" y="160" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">١/٢</text>
+              <text x="100" y="300" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">٥ ٢/٧</text>
+              <text x="530" y="330" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">−٥٫٢̄</text>
+              <text x="210" y="452" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">−١٫٤٤٤…</text>
+
+              <ellipse cx="320" cy="262" rx="170" ry="142" fill="#bfe8f5" stroke="#245a91" stroke-width="5"/>
+              <text x="320" y="174" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="900" fill="#173f70">الأعداد الصحيحة</text>
+              <text x="435" y="275" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#173f70">−٦</text>
+              <text x="210" y="275" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#173f70">−١٠</text>
+
+              <circle cx="320" cy="292" r="84" fill="#f5c542" stroke="#b18b2d" stroke-width="5"/>
+              <text x="320" y="256" text-anchor="middle" font-family="Cairo,sans-serif" font-size="30" font-weight="900" fill="#5b4510">الكلية</text>
+              <text x="292" y="310" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">١٣</text>
+              <text x="354" y="310" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">٨</text>
+              <text x="320" y="352" text-anchor="middle" font-family="Cairo,sans-serif" font-size="32" font-weight="800" fill="#172536">١</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" data-k="4" style="margin-top: 14px;">
+        <div class="ds-rule" style="padding: 14px 26px; text-align: center; font-size: 32px; font-weight: 800; color: var(--ds-green-dark);">
+          للتعبير عن أي كسر موجب أو سالب على صورة كسر عشري: اقسم البسط على المقام.
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مفهوم أساسي — الأعداد النسبية</span>
+        <span>الدرس ١-١: الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">٤ / ٢٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

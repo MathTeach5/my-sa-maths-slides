@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قاعدة قسمة الأعداد النسبية</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 52px 76px; }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill, .ds-slide-header__section, .ds-slide-footer { font-size: 30px !important; }
+  .ds-pill { min-height: 48px; padding: 6px 26px; }
+  .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 6px; font-weight: 800; }
+  .fr > span:first-child { border-bottom: 3px solid currentColor; padding: 0 10px 2px; }
+  .fr > span:last-child { padding: 2px 10px 0; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:24px;">
+        <div class="ds-slide-header__section"><span class="ds-pill ds-pill--blue">مفهوم أساسي</span><span>قسمة الأعداد النسبية</span></div>
+        <span class="ds-pill ds-pill--teal">درس ١-٤</span>
+      </header>
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="gap:32px;align-items:start;">
+        <div class="ds-col" style="gap:24px;">
+          <div class="ds-card ds-card--cream" style="border-width:3px;">
+            <h3 class="ds-card__title" style="font-size:34px;color:var(--ds-blue-dark);">التعبير اللفظي:</h3>
+            <p style="font-size:34px;font-weight:800;">لقسمة عدد نسبي على آخر، اضرب في النظير الضربي للمقسوم عليه.</p>
+          </div>
+          <div class="rv ds-grid ds-grid--2" data-k="1" style="gap:24px;">
+            <div class="ds-card ds-card--teal" style="text-align:center;">
+              <h3 class="ds-card__title" style="font-size:32px;color:var(--ds-teal-dark);">أعداد</h3>
+              <div style="font-size:40px;font-weight:900;margin-top:12px;">
+                <span class="fr"><span>٢</span><span>٥</span></span> ÷ <span class="fr"><span>٣</span><span>٤</span></span> = <span class="fr"><span>٢</span><span>٥</span></span> × <span class="fr"><span>٤</span><span>٣</span></span>
+              </div>
+            </div>
+            <div class="ds-card ds-card--soft" style="text-align:center;">
+              <h3 class="ds-card__title" style="font-size:32px;color:var(--ds-blue-dark);">جبر (ب، ج، د ≠ ٠)</h3>
+              <div style="font-size:40px;font-weight:900;margin-top:12px;">
+                <span class="fr"><span>أ</span><span>ب</span></span> ÷ <span class="fr"><span>ج</span><span>د</span></span> = <span class="fr"><span>أ</span><span>ب</span></span> × <span class="fr"><span>د</span><span>ج</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="rv ds-card" data-k="2" style="font-size:32px;text-align:center;line-height:1.8;">
+            <div style="font-weight:800;color:var(--ds-blue-dark);margin-bottom:8px;">تبرير القاعدة باستعمال النظير الضربي:</div>
+            <div>
+              نضرب البسط والمقام في <span class="fr"><span>د</span><span>ج</span></span> فيصبح المقام:
+              <span class="fr"><span>ج</span><span>د</span></span> × <span class="fr"><span>د</span><span>ج</span></span> = ١
+              &nbsp;←&nbsp; ويتبقى: <span class="fr"><span>أ</span><span>ب</span></span> × <span class="fr"><span>د</span><span>ج</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="ds-col" style="gap:24px;">
+          <div class="ds-note" style="border-width:2px;padding:28px;font-size:30px;line-height:1.7;">
+            <div style="font-weight:900;color:var(--ds-red);font-size:32px;margin-bottom:12px;">إرشادات للدراسة</div>
+            <div style="font-weight:800;margin-bottom:10px;">الكسور المركبة:</div>
+            <p>تذكّر أن خط الكسر يمثل القسمة، لذا فإن:</p>
+            <div style="font-size:36px;font-weight:900;text-align:center;margin-top:14px;color:var(--ds-ink);">
+              <span class="fr"><span><span class="fr"><span>أ</span><span>ب</span></span></span><span><span class="fr"><span>ج</span><span>د</span></span></span></span>
+              = <span class="fr"><span>أ</span><span>ب</span></span> ÷ <span class="fr"><span>ج</span><span>د</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>قسمة الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">ص ٣٠</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){"use strict";var STEP_MS=200,W=1920,H=1080;var slideEl=document.querySelector(".slide");function fit(){var s=Math.min(window.innerWidth/W,window.innerHeight/H);slideEl.style.transform="scale("+s+")";}window.addEventListener("resize",fit);fit();function send(msg){try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},msg),"*");}catch(e){}}var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]"));var maxK=els.reduce(function(m,el){return Math.max(m,Number(el.dataset.k)||0);},0);var step=0;function apply(){els.forEach(function(el){el.classList.toggle("on",(Number(el.dataset.k)||0)<=step);});send({type:"state",step:step});}function meta(){send({type:"meta",steps:maxK+1,title:document.title});}window.addEventListener("message",function(e){var d=e.data;if(!d||d.source!=="mathslides-player")return;if(d.verb==="hello"){meta();apply();}else if(d.verb==="next"){if(step<maxK){step++;apply();}}else if(d.verb==="prev"){if(step>0){step--;apply();}}else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();}else if(d.verb==="reset"){step=0;apply();}});var last=0;function activity(){var n=Date.now();if(n-last<STEP_MS)return;last=n;send({type:"activity"});}["mousemove","pointerdown","keydown","wheel","touchstart"].forEach(function(ev){window.addEventListener(ev,activity,{passive:true});});meta();apply();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة تراكمية — ٥٤ هندسة</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 30px;
+    --ds-text-lg: 36px; --ds-text-xl: 46px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 60px 80px; }
+  .ds-pill, .ds-slide-footer, .ds-small { font-size: 30px; }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .mx{display:inline-flex;direction:rtl;align-items:center;white-space:nowrap}
+  .mx-num{direction:ltr;unicode-bidi:isolate}
+  .mx-frac{display:inline-flex;flex-direction:column;align-items:center;margin-inline:4px}
+  .mx-frac>span:last-child{align-self:stretch;text-align:center;border-top:4px solid currentColor}
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:24px;">
+        <div class="ds-slide-header__section">
+          <span class="ds-pill ds-pill--blue">مراجعة تراكمية</span>
+          <span>السؤال ٥٤ — هندسة</span>
+        </div>
+        <span class="ds-pill ds-pill--teal">الدرس ١ - ٦</span>
+      </header>
+
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:32px; align-items:stretch;">
+        <div class="ds-col" style="gap:20px;">
+          <div class="ds-exercise">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٥٤</span>
+              <span class="ds-heading" style="font-size:34px;">احسب محيط المثلث المجاور في أبسط صورة.</span>
+            </div>
+          </div>
+
+          <div class="ds-card ds-card--cream ds-col ds-grow" style="gap:16px;">
+            <h3 class="ds-card__title" style="font-size:34px; margin-bottom:0;">خطوات الحل</h3>
+            <div class="rv" data-k="1">
+              <p class="ds-body" style="font-size:32px;"><span class="ds-emphasis">١) محيط المثلث = مجموع أطوال أضلاعه الثلاثة:</span></p>
+              <p class="ds-body" style="font-size:34px; margin-top:6px;"><span class="mx"><span class="mx-num">٣٣</span><span class="mx-frac"><span>١</span><span>٨</span></span><span> + </span><span class="mx-num">٨٦</span><span class="mx-frac"><span>١</span><span>٨</span></span><span> + </span><span class="mx-num">٧٩</span><span class="mx-frac"><span>١</span><span>٢</span></span></span></p>
+            </div>
+            <div class="rv" data-k="2">
+              <p class="ds-body" style="font-size:32px;"><span class="ds-emphasis">٢) توحيد المقامات (المقام المشترك = ٨):</span></p>
+              <p class="ds-body" style="font-size:34px; margin-top:6px;"><span class="mx"><span>= </span><span class="mx-num">٣٣</span><span class="mx-frac"><span>١</span><span>٨</span></span><span> + </span><span class="mx-num">٨٦</span><span class="mx-frac"><span>١</span><span>٨</span></span><span> + </span><span class="mx-num">٧٩</span><span class="mx-frac"><span>٤</span><span>٨</span></span></span></p>
+            </div>
+            <div class="rv" data-k="3">
+              <p class="ds-body" style="font-size:32px;"><span class="ds-emphasis">٣) جمع الأعداد الكلية والكسور والتبسيط:</span></p>
+              <p class="ds-body ds-green" style="font-size:36px; font-weight:900; margin-top:6px;"><span class="mx"><span>= </span><span class="mx-num">١٩٨</span><span class="mx-frac"><span>٦</span><span>٨</span></span><span> = </span><span class="mx-num">١٩٨</span><span class="mx-frac"><span>٣</span><span>٤</span></span><span> م</span></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-visual-panel">
+          <svg width="560" height="360" viewBox="0 0 560 360">
+            <polygon points="140,70 140,270 460,270" fill="#EAF2FA" stroke="#245A91" stroke-width="4"/>
+            <polyline points="140,242 168,242 168,270" fill="none" stroke="#245A91" stroke-width="3"/>
+            <text x="68" y="180" text-anchor="middle" font-size="30" font-weight="800" fill="#172536">٣٣ ١/٨ م</text>
+            <text x="300" y="320" text-anchor="middle" font-size="30" font-weight="800" fill="#172536">٧٩ ١/٢ م</text>
+            <text x="335" y="145" text-anchor="middle" font-size="30" font-weight="800" fill="#172536">٨٦ ١/٨ م</text>
+          </svg>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        <span>ص ٥٢</span>
+        <span class="ds-slide-footer__page">٣٠</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

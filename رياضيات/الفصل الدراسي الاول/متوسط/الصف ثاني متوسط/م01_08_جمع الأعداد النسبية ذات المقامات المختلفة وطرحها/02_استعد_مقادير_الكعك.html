@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استعد — مقادير الكعك</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 50px; --ds-text-display: 70px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .slide__content { padding: 48px 72px 34px; }
+  .ds-slide-header { margin-bottom: 22px; }
+  .ds-slide-footer { font-size: 30px; padding-top: 12px; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 6px; font-weight: 800; font-size: 32px; }
+  .frac .n { padding: 0 6px 3px; border-bottom: 3px solid currentColor; }
+  .frac .d { padding: 3px 6px 0; }
+  .recipe-table th { background: var(--ds-gold); color: #4a3704; font-size: 34px; padding: 14px; }
+  .recipe-table td { font-size: 30px; padding: 10px 18px; font-weight: 700; }
+  .q-card { display: flex; align-items: center; gap: 18px; background: #fff; border: 2px solid var(--ds-line); border-radius: 20px; padding: 18px 26px; font-size: 32px; }
+  .q-num { flex: 0 0 54px; height: 54px; border-radius: 50%; background: var(--ds-red); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 32px; }
+  .ans { color: var(--ds-green-dark); font-weight: 900; background: var(--ds-green-soft); padding: 8px 20px; border-radius: 14px; margin-top: 10px; display: inline-block; font-size: 32px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span>الفصل الأول — الدرس ١-٦</span></div>
+        <span class="ds-pill ds-pill--teal" style="font-size: 30px; padding: 8px 26px;">استعد (ص ٤١)</span>
+      </header>
+      <div class="ds-grid" style="grid-template-columns: 1.25fr .85fr; gap: 40px; align-items: start;">
+        <div class="ds-col" style="gap: 20px;">
+          <div class="ds-callout" style="font-size: 32px; padding: 20px 26px;">
+            <strong>كعك:</strong> تبين القائمة المجاورة — بالإضافة إلى الطحين والبيض — بعض المقادير التي تحتاج إليها لعمل طبق من الكعك.
+          </div>
+          <div class="q-card">
+            <span class="q-num">١</span>
+            <div>
+              <div>ما مقامات الكسور المبينة؟</div>
+              <div class="rv ans" data-k="1">المقامات هي: ٣ و ٢</div>
+            </div>
+          </div>
+          <div class="q-card">
+            <span class="q-num">٢</span>
+            <div>
+              <div>ما المضاعف المشترك الأصغر لهذه المقامات؟</div>
+              <div class="rv ans" data-k="2">مضاعفات ٢: ٢، ٤، ٦ ... ومضاعفات ٣: ٣، ٦ ... ← (م. م. أ) = ٦</div>
+            </div>
+          </div>
+          <div class="q-card">
+            <span class="q-num">٣</span>
+            <div>
+              <div>أوجد المجهول في: <span class="frac"><span class="n">١</span><span class="d">٢</span></span> = <span class="frac"><span class="n">؟</span><span class="d">٦</span></span></div>
+              <div class="rv ans" data-k="3">نضرب البسط والمقام في ٣ ← ؟ = ٣ لأن <span class="frac"><span class="n">١</span><span class="d">٢</span></span> = <span class="frac"><span class="n">٣</span><span class="d">٦</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-col" style="gap: 18px;">
+          <div class="ds-table-wrap" style="border: 3px solid var(--ds-gold);">
+            <table class="ds-table recipe-table">
+              <thead><tr><th colspan="2">كعك — المقادير</th></tr></thead>
+              <tbody>
+                <tr><td><span class="frac"><span class="n">٢</span><span class="d">٣</span></span></td><td>كوب سكر</td></tr>
+                <tr><td><span class="frac"><span class="n">٢</span><span class="d">٣</span></span></td><td>كوب سكر بني</td></tr>
+                <tr><td><span class="frac"><span class="n">١</span><span class="d">٢</span></span></td><td>كوب زبد طري</td></tr>
+                <tr><td><span class="frac"><span class="n">١</span><span class="d">٢</span></span></td><td>كوب زبد صلب</td></tr>
+                <tr><td><span class="frac"><span class="n">١</span><span class="d">٢</span></span></td><td>ملعقة خميرة</td></tr>
+                <tr><td><span class="frac"><span class="n">١</span><span class="d">٢</span></span></td><td>ملعقة ملح صغيرة</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ds-image-placeholder" style="min-height: 150px; font-size: 30px; padding: 14px;">صورة طبق كعك</div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>استعد</span>
+        <span class="ds-slide-footer__page">٢</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { slideEl.style.transform = "scale(" + Math.min(window.innerWidth / W, window.innerHeight / H) + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

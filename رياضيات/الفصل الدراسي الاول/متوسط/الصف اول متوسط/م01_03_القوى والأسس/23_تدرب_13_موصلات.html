@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تدرب ١٣ — موصلات</title>
+<link rel="stylesheet" href="../../../../../design-system.css">
+<style>
+
+/* ===== تثبيت اللوحة (إلزامي) ===== */
+html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+.deck { width: 100%; height: 100%; padding: 0; display: block; }
+.slide {
+  position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+  width: 1920px; height: 1080px; aspect-ratio: auto;
+  font-size: 19.2px;
+  --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 33px;
+  --ds-text-lg: 38px; --ds-text-xl: 52px; --ds-text-display: 74px;
+  transform-origin: center center;
+}
+@media (max-width: 1100px) {
+  :root { --ds-slide-gutter-x: 104px; --ds-slide-gutter-y: 76px; }
+  .ds-card { padding: 30px 34px; }
+  .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .deck { padding: 0; gap: 0; }
+  .slide { box-shadow: var(--ds-shadow-lg); }
+  .slide__content { padding: var(--ds-slide-gutter-y) var(--ds-slide-gutter-x); }
+  .ds-grid--2, .ds-grid--equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ds-grid--sidebar { grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); }
+  .ds-grid--visual { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .slide__content--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ds-row { flex-wrap: nowrap; }
+}
+
+/* ===== نظام الظهور ===== */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity 420ms ease, transform 420ms ease; }
+.rv.on { opacity: 1; transform: none; }
+
+/* ===== الخط العددي ===== */
+.num { font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+       direction: ltr; unicode-bidi: isolate; font-weight: 600; }
+
+/* ===== القوى: الأساس والأس ===== */
+.pw { display: inline-block; line-height: 1; white-space: nowrap; }
+.pw sup { font-size: .58em; font-weight: 800; position: relative; top: -0.55em;
+          margin-inline-start: .04em; line-height: 1; }
+.pw-b { color: var(--ds-blue-dark); }
+.pw-e { color: #C43A3A; }
+
+/* ===== صندوق السؤال ===== */
+.qbox { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center;
+        align-items: center; gap: 0 14px; min-height: 88px; padding: 12px 28px;
+        border: 3.5px dashed #56B9B2; border-radius: 18px; background: rgba(226,244,242,.55);
+        color: var(--ds-teal-dark); font-weight: 800; font-size: 31px; text-align: center; }
+
+/* ===== شرائح/شارات/صناديق ===== */
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px;
+        border-radius: 999px; background: var(--ds-gold-soft); border: 2px solid #E6CF8C;
+        color: #9A6A0B; font-weight: 800; font-size: 30px; }
+.abox { padding: 14px 26px; border-radius: 16px; background: var(--ds-green-soft);
+        border: 2px solid #C8DF9F; color: var(--ds-green-dark); font-weight: 900;
+        font-size: 30px; display: inline-flex; align-items: center; gap: 14px; }
+.abox .num { font-size: 44px !important; }
+.qnum { display: inline-grid; place-items: center; min-width: 64px; height: 64px;
+        border-radius: 50%; background: #D2413A; color: #fff;
+        font-weight: 900; font-size: 34px; flex-shrink: 0;
+        font-family: "STIX Two Math","IBM Plex Sans Arabic",serif; }
+.stepchip { display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px;
+        border-radius: 999px; background: var(--ds-blue-soft); border: 2px solid #B9CFE6;
+        color: var(--ds-blue-dark); font-weight: 800; font-size: 30px; }
+
+/* ===== معادلات كبيرة ===== */
+.bigop { text-align: center; direction: ltr; unicode-bidi: isolate;
+         font-family: "STIX Two Math","IBM Plex Sans Arabic",serif;
+         font-weight: 700; color: var(--ds-ink); font-size: 56px; }
+.bigop .res { color: var(--ds-teal-dark); font-weight: 800; }
+.eq-row { display: flex; align-items: baseline; justify-content: center; direction: ltr; gap: 18px; }
+
+/* ===== عوامل مضبوطة العرض (لحساب مواضع الأسهم) ===== */
+.tok { display: inline-grid; place-items: center; width: 110px; text-align: center;
+       font-family: "STIX Two Math","IBM Plex Sans Arabic",serif; font-weight: 700;
+       direction: ltr; font-size: 56px; }
+
+/* ===== مجموعات الأشكال (تمثيل بصري) ===== */
+.shapes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+          padding: 14px; border-radius: 14px; background: #fff;
+          border: 2px solid var(--ds-line); }
+.sq { width: 44px; height: 44px; border-radius: 8px; background: var(--ds-teal-soft);
+      border: 2.5px solid var(--ds-teal-dark); }
+.sq.g { background: var(--ds-green-soft); border-color: var(--ds-green-dark); }
+.sq.b { background: var(--ds-blue-soft); border-color: var(--ds-blue-dark); }
+.sq.y { background: var(--ds-gold-soft); border-color: #C99A2C; }
+.circ { width: 44px; height: 44px; border-radius: 50%; background: var(--ds-blue-soft);
+        border: 2.5px solid var(--ds-blue-dark); }
+.igroup { display: flex; flex-direction: column; align-items: center; gap: 8px;
+          padding: 12px; border-radius: 14px; border: 2px dashed #B8C6D2; background: #FBFDFE; }
+.igroup__cap { font-size: 28px; font-weight: 800; color: var(--ds-ink-soft); }
+.dotgrid { display: grid; gap: 7px; }
+.cube-layer { display: grid; gap: 4px; padding: 6px; background: #fff;
+              border: 2px solid var(--ds-line); border-radius: 8px; }
+.cube-layer .u { width: 38px; height: 38px; background: var(--ds-teal-soft);
+                 border: 2px solid var(--ds-teal-dark); border-radius: 6px; }
+
+/* ===== سلسلة المضاعفة ===== */
+.dbl { display: flex; align-items: center; gap: 14px; direction: ltr; justify-content: center; }
+.dbl .dcard { display: flex; flex-direction: column; align-items: center; gap: 6px;
+              padding: 12px 18px; border-radius: 14px; background: #fff;
+              border: 2px solid var(--ds-line); box-shadow: var(--ds-shadow-sm); }
+.dbl .dcard .v { font-size: 44px; font-weight: 800; direction: ltr;
+                 font-family: "STIX Two Math","IBM Plex Sans Arabic",serif; }
+.dbl .dcard .l { font-size: 26px; font-weight: 700; color: var(--ds-ink-soft); }
+.dbl .ar { font-size: 40px; color: var(--ds-teal-dark); font-weight: 900; }
+
+/* ===== جدول مساعد ===== */
+.ds-table td.cell { color: var(--ds-ink); font-weight: 700; text-align: center; }
+
+/* ===== مربع الصورة المفقودة ===== */
+.imgph { display: flex; flex-direction: column; align-items: center; justify-content: center;
+         gap: 10px; border: 3px dashed #B9CFE6; border-radius: 16px;
+         background: var(--ds-blue-soft); color: #6B84A0; font-weight: 800;
+         font-size: 28px; text-align: center; padding: 18px; }
+
+/* ===== ملصقات ===== */
+.lbl-base { color: var(--ds-blue-dark); font-weight: 900; }
+.lbl-exp { color: #C43A3A; font-weight: 900; }
+
+
+</style>
+</head>
+<body>
+
+<main class="deck" dir="rtl">
+  <section class="slide">
+    <div class="slide__top-band"></div>
+    <div class="slide__corner-mark slide__corner-mark--bottom"></div>
+    <div class="slide__content">
+
+<header class="ds-slide-header"><div class="ds-slide-header__section"><span>الفصل الأول — درس ١-٢: القوى والأسس</span></div><span class="ds-pill ds-pill--blue">درس ١-٢</span></header>
+<div class="ds-col ds-grow" style="gap:16px">
+  <h1 class="ds-title" style="margin:0">موصلات — قطارات فائقة السرعة</h1>
+  <div class="qbox rv" data-k="1">١٣)&nbsp; يُعدّ قطار ماجليف في الصين من أسرع القطارات لتقل المسافرين في العالم؛
+  إذا بلغ متوسط سرعته ٣ × ١٠² ميلًا في الساعة، اكتب هذه السرعة بالصيغة القياسية.</div>
+  <div class="ds-row" style="gap:24px">
+    <div class="ds-col" style="gap:12px;flex:1.2">
+      <div class="rv ds-row" style="align-items:center;gap:16px" data-k="2"><span class="qnum">١</span><p class="ds-body" style="margin:0;font-size:var(--ds-text-md);font-weight:700">افكّ القوة أولاً: <span class="pw num"><span class="pw-b">١٠</span><sup><span class="pw-e">٢</span></sup></span> = ١٠ × ١٠ = ١٠٠.</p></div>
+      <div class="rv ds-row" style="align-items:center;gap:16px" data-k="3"><span class="qnum">٢</span><p class="ds-body" style="margin:0;font-size:var(--ds-text-md);font-weight:700">ثم اضرب الأساس: ٣ × ١٠٠ = ٣٠٠.</p></div>
+    </div>
+    <div class="ds-col" style="gap:14px;flex:1;justify-content:center">
+      <div class="rv" data-k="4"><div class="imgph" style="min-height:180px">مربع مخصص لصورة قطار ماجليف — ستُضاف يدويًا لاحقًا</div></div>
+      <div class="abox rv" data-k="5" style="align-self:center">السرعة بالصيغة القياسية: ٣ × ١٠² = <span class="num">٣٠٠</span> ميلًا في الساعة</div>
+    </div>
+  </div>
+  <div class="ds-callout rv" data-k="6">معلومة: القطار المغناطيسي «ماجليف» يطفو فوق القضبان ولا يلمسها — لهذا يبلغ سرعات هائلة.</div>
+</div>
+<footer class="ds-slide-footer"><span>مادة الرياضيات — الصف الأول المتوسط</span><span>الفصل الدراسي الأول — الفصل الأول: الجبر والدوال</span><span class="ds-slide-footer__page ds-number">٢٣</span></footer>
+
+    </div>
+  </section>
+</main>
+
+<script>
+
+(function () {
+  "use strict";
+  var STEP_MS = 200;
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) { }
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() {
+    var now = Date.now();
+    if (now - lastActivity < STEP_MS) return;
+    lastActivity = now;
+    send({ type: "activity" });
+  }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, activity, { passive: true });
+  });
+  meta();
+  apply();
+})();
+
+</script>
+
+</body>
+</html>

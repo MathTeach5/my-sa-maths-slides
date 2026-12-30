@@ -1,0 +1,67 @@
+/* قواعد مكملة لـ design-system.css: تحجيم 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 33px;
+  --ds-text-lg: 42px;
+  --ds-text-xl: 52px;
+  --ds-text-display: 74px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 48px 72px !important; gap: 20px; }
+.ds-slide-header { margin-bottom: 4px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 22px !important; min-height: 50px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note, .ds-image-placeholder,
+p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 46px !important; }
+.ds-title--display { font-size: 74px !important; }
+.ds-heading { font-size: 38px !important; }
+.ds-card { padding: 22px 28px !important; }
+.ds-table th, .ds-table td { padding: 10px 14px !important; font-size: 30px !important; }
+.compact-table th, .compact-table td { padding: 7px 10px !important; font-size: 30px !important; }
+.row-ok td { background: var(--ds-green-soft) !important; color: var(--ds-green-dark) !important; font-weight: 800; }
+
+.pow { display: inline-flex; direction: ltr; unicode-bidi: isolate; align-items: flex-start; font-weight: 800; margin-inline: 4px; }
+.pow sup { font-size: 30px !important; line-height: 1; margin-top: -10px; margin-left: 3px; color: var(--ds-red); }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 14px 24px; font-size: 36px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.flow-arrow { font-size: 42px; font-weight: 900; color: var(--ds-blue); }
+
+.calc-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid var(--ds-line); border-radius: 24px; padding: 20px 28px; }
+.digit-grid { display: grid; direction: ltr; gap: 6px 8px; align-items: center; justify-items: center; }
+.digit-cell { width: 54px; height: 58px; display: flex; align-items: center; justify-content: center; font-size: 42px !important; font-weight: 800; }
+.digit-cell.op { color: var(--ds-red); font-size: 44px !important; }
+.digit-line { grid-column: 1 / -1; width: 100%; height: 4px; background: var(--ds-ink); margin: 4px 0; }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }

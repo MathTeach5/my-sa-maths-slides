@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مولّد حزمة ZIP — الدرس ٣-٢ : معادلات الجمع والطرح</title>
+  <style>
+    body { font-family: "Cairo", Tahoma, sans-serif; background: #101B28; color: #EEF3F6; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; }
+    .box { max-width: 920px; background: #172536; border: 1px solid #2f4a68; border-radius: 20px; padding: 34px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    h1 { color: #56B9B2; margin-top: 0; font-size: 28px; }
+    p { line-height: 1.8; font-size: 18px; color: #cbd5e1; }
+    button { background: #56B9B2; color: #073D43; border: none; border-radius: 12px; padding: 16px 34px; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+    button:hover { filter: brightness(1.08); }
+    #log { margin-top: 16px; font-size: 16px; color: #93c5fd; }
+    .list { text-align: right; background: #101B28; border: 1px solid #24374d; border-radius: 12px; padding: 16px 22px; margin-top: 18px; font-size: 14px; color: #cbd5e1; columns: 2; column-gap: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>مولّد حزمة شرائح: الدرس ٣ - ٢ معادلات الجمع والطّرح (ص ١٠٣–١٠٨)</h1>
+    <p>يحتوي الملف المضغوط على ٢٢ شريحة متوافقة مع <code>design-system.css</code>، وملف <code>player.html</code>، و<code>slide-kit.css</code>، و<code>slide-kit.js</code>، و<code>index_entry.json</code>.</p>
+    <button id="dlBtn">تنزيل ملف ZIP للشرائح (٢٦ ملفاً)</button>
+    <div id="log"></div>
+    <div class="list">
+      <div>• player.html</div>
+      <div>• slide-kit.css</div>
+      <div>• slide-kit.js</div>
+      <div>• index_entry.json</div>
+      <div>• 01_العنوان_وفكرة_الدرس.html</div>
+      <div>• 02_استعد_كتب.html</div>
+      <div>• 03_خاصية_الطرح_في_المساواة.html</div>
+      <div>• 04_مثال_1_وتحقق_أ_ب_ج.html</div>
+      <div>• 05_مثال_2_أحياء_بحرية_وتحقق_د.html</div>
+      <div>• 06_خاصية_الجمع_في_المساواة.html</div>
+      <div>• 07_مثال_3_وتحقق_هـ_و_ز.html</div>
+      <div>• 08_مثال_4_تسوق_وتحقق_ح.html</div>
+      <div>• 09_تأكد_1_إلى_4_و_6_و_7.html</div>
+      <div>• 10_تأكد_5_طيران_و_8_إحصاءات.html</div>
+      <div>• 11_تدرب_9_إلى_14.html</div>
+      <div>• 12_تدرب_15_إلى_20.html</div>
+      <div>• 13_تدرب_مسائل_لفظية_21_إلى_23.html</div>
+      <div>• 14_تدرب_24_إلى_26.html</div>
+      <div>• 15_تدرب_معادلات_عشرية_27_إلى_29.html</div>
+      <div>• 16_تدرب_30_هندسة_و_31_اقتصاد.html</div>
+      <div>• 17_تحليل_الجداول_32_إلى_34.html</div>
+      <div>• 18_مهارات_التفكير_العليا_35_إلى_37.html</div>
+      <div>• 19_تدريب_على_اختبار_38_و_39.html</div>
+      <div>• 20_مراجعة_تراكمية_40_إلى_42.html</div>
+      <div>• 21_الاستعداد_للقادم_43_و_44.html</div>
+      <div>• 22_الاستعداد_للقادم_45_و_46_والختام.html</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  const FOLDER_NAME = "٣ - ٢ معادلات الجمع والطرح";
+
+  const SLIDE_FILES = [
+    "01_العنوان_وفكرة_الدرس.html",
+    "02_استعد_كتب.html",
+    "03_خاصية_الطرح_في_المساواة.html",
+    "04_مثال_1_وتحقق_أ_ب_ج.html",
+    "05_مثال_2_أحياء_بحرية_وتحقق_د.html",
+    "06_خاصية_الجمع_في_المساواة.html",
+    "07_مثال_3_وتحقق_هـ_و_ز.html",
+    "08_مثال_4_تسوق_وتحقق_ح.html",
+    "09_تأكد_1_إلى_4_و_6_و_7.html",
+    "10_تأكد_5_طيران_و_8_إحصاءات.html",
+    "11_تدرب_9_إلى_14.html",
+    "12_تدرب_15_إلى_20.html",
+    "13_تدرب_مسائل_لفظية_21_إلى_23.html",
+    "14_تدرب_24_إلى_26.html",
+    "15_تدرب_معادلات_عشرية_27_إلى_29.html",
+    "16_تدرب_30_هندسة_و_31_اقتصاد.html",
+    "17_تحليل_الجداول_32_إلى_34.html",
+    "18_مهارات_التفكير_العليا_35_إلى_37.html",
+    "19_تدريب_على_اختبار_38_و_39.html",
+    "20_مراجعة_تراكمية_40_إلى_42.html",
+    "21_الاستعداد_للقادم_43_و_44.html",
+    "22_الاستعداد_للقادم_45_و_46_والختام.html"
+  ];
+
+  const SLIDE_KIT_CSS = `/* قواعد مكمّلة لـ design-system.css: مقاس 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 32px;
+  --ds-text-lg: 38px;
+  --ds-text-xl: 44px;
+  --ds-text-display: 64px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 38px 64px !important; gap: 14px; }
+.ds-slide-header { margin-bottom: 2px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 20px !important; min-height: 46px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note,
+.ds-definition, .ds-definition__term, .ds-example__heading, .ds-example__header,
+.ds-exercise__topic, .ds-exercise__number, .ds-solution__label, .ds-step__number,
+.ds-step__body, .ds-image-placeholder, .ds-visual-panel__caption,
+p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 42px !important; }
+.ds-title--display { font-size: 62px !important; }
+.ds-heading { font-size: 36px !important; }
+.ds-subtitle { font-size: 32px !important; }
+.ds-card { padding: 16px 22px !important; }
+.ds-exercise { padding: 16px 22px !important; }
+.ds-example__body { padding: 18px 24px !important; gap: 12px !important; }
+.ds-table th, .ds-table td { padding: 9px 14px !important; font-size: 30px !important; }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 10px 20px; font-size: 32px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.math-box.right { text-align: right; }
+.math-box.green { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+.math-box.teal { background: var(--ds-teal-soft); border-color: var(--ds-teal); color: var(--ds-teal-dark); }
+.math-box.red { background: var(--ds-red-soft); border-color: var(--ds-red); color: var(--ds-red); }
+
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.flow-arrow { font-size: 36px !important; font-weight: 900; color: var(--ds-teal-dark); }
+
+/* معادلة عمودية متراصة بـ RTL */
+.eq-stack { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 2px solid var(--ds-line); border-radius: 18px; padding: 12px 28px; font-weight: 800; }
+.eq-stack .op-row { color: var(--ds-red); border-bottom: 3px solid var(--ds-ink); padding-bottom: 4px; width: 100%; text-align: center; }
+.eq-stack .add-row { color: var(--ds-teal-dark); border-bottom: 3px solid var(--ds-ink); padding-bottom: 4px; width: 100%; text-align: center; }
+.eq-stack .res-row { color: var(--ds-green-dark); font-weight: 900; }
+
+/* تمثيل الخانات العمودي */
+.calc-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid var(--ds-line); border-radius: 22px; padding: 12px 18px; gap: 6px; }
+.digit-grid { display: grid; direction: ltr; gap: 4px 6px; align-items: center; justify-items: center; }
+.digit-cell { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 40px !important; font-weight: 800; border-radius: 10px; }
+.digit-cell.op { color: var(--ds-red); font-size: 40px !important; }
+.digit-cell.carry { height: 34px; font-size: 30px !important; color: var(--ds-red); background: var(--ds-red-soft); border-radius: 12px; min-width: 36px; }
+.digit-cell.hl-green { background: var(--ds-green-soft); border: 2px solid var(--ds-green); color: var(--ds-green-dark); }
+.digit-cell.hl-blue { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); color: var(--ds-blue-dark); }
+.digit-cell.comma { width: 20px; color: var(--ds-red); }
+.digit-cell.div-top { border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-cell.div-left { border-left: 4px solid var(--ds-ink); border-top: 4px solid var(--ds-ink); border-radius: 0; }
+.digit-line { grid-column: 1 / -1; width: 100%; height: 4px; background: var(--ds-ink); margin: 3px 0; }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+`;
+
+  const SLIDE_KIT_JS = `(function () {
+  "use strict";
+  var currentStep = 0;
+  var totalSteps = 1;
+  function fit() {
+    var slide = document.querySelector(".slide");
+    if (!slide) return;
+    slide.style.transform = "scale(" + Math.min(window.innerWidth / 1920, window.innerHeight / 1080) + ")";
+  }
+  function scanSteps() {
+    var nodes = document.querySelectorAll("[data-step]");
+    var max = 0;
+    nodes.forEach(function (el) { var n = parseInt(el.getAttribute("data-step"), 10) || 0; if (n > max) max = n; });
+    totalSteps = max + 1;
+    return nodes;
+  }
+  function send(type, payload) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({ source: "mathslides-slide", type: type }, payload), "*");
+    }
+  }
+  function applyStep() {
+    var nodes = scanSteps();
+    nodes.forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-step"), 10) || 0;
+      if (n <= currentStep) el.classList.remove("is-hidden");
+      else el.classList.add("is-hidden");
+    });
+    send("state", { step: currentStep });
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "next" && currentStep < totalSteps - 1) { currentStep++; applyStep(); }
+    else if (d.verb === "prev" && currentStep > 0) { currentStep--; applyStep(); }
+    else if (d.verb === "reset") { currentStep = 0; applyStep(); }
+    else if (d.verb === "goto") { currentStep = Math.max(0, Math.min(totalSteps - 1, d.step | 0)); applyStep(); }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); if (currentStep < totalSteps - 1) { currentStep++; applyStep(); } }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); if (currentStep > 0) { currentStep--; applyStep(); } }
+  });
+  window.addEventListener("resize", fit);
+  window.addEventListener("DOMContentLoaded", function () {
+    fit(); scanSteps();
+    var p = new URLSearchParams(window.location.search);
+    currentStep = p.get("step") === "all" ? totalSteps - 1 : 0;
+    send("meta", { steps: totalSteps });
+    applyStep();
+  });
+})();
+`;
+
+  function buildPlayerHtml() {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الدرس — ٣ - ٢ معادلات الجمع والطّرح</title>
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif; display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d; }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select { background:#22374e; color:var(--ink); border:1px solid #2f4a68; border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox { position:relative; width:min(100%, calc((100vh - 130px) * 16 / 9)); aspect-ratio:16/9; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  footer { display:flex; align-items:center; gap:14px; padding:8px 18px; background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC; }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الدرس — ٣ - ٢ : معادلات الجمع والطّرح (ص ١٠٣–١٠٨)</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">▸ السابق</button>
+  <button id="nextBtn" class="primary">التالي ◂</button>
+</header>
+<div id="stage"><div id="frameBox"><iframe id="frame" title="slide"></iframe></div></div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">التنقل: <span>مسافة</span><span>→</span><span>←</span><span>Home</span><span>End</span></span>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var EMBEDDED = ${JSON.stringify(SLIDE_FILES)};
+  var SLIDES = EMBEDDED;
+  var idx = 0, steps = 1, step = 0;
+  var frame = document.getElementById("frame"), counterEl = document.getElementById("counter"),
+      barEl = document.getElementById("bar"), jumpEl = document.getElementById("jump"),
+      nextBtn = document.getElementById("nextBtn"), prevBtn = document.getElementById("prevBtn");
+  function post(verb, extra) { frame.contentWindow.postMessage(Object.assign({ source: "mathslides-player", verb: verb }, extra || {}), "*"); }
+  function load() { frame.src = SLIDES[idx]; steps = 1; step = 0; }
+  function update() {
+    counterEl.textContent = "شريحة " + (idx + 1) + " من " + SLIDES.length + " — خطوة " + (step + 1) + " من " + steps;
+    barEl.style.width = (((idx + (steps > 1 ? step / (steps - 1) : 0)) / SLIDES.length) * 100) + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step === steps - 1);
+  }
+  function next() { if (step < steps - 1) post("next"); else if (idx < SLIDES.length - 1) { idx++; load(); } }
+  function prev() { if (step > 0) post("prev"); else if (idx > 0) { idx--; load(); } }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") { steps = Math.max(1, d.steps | 0); if (step >= steps) step = steps - 1; update(); }
+    else if (d.type === "state") { step = d.step | 0; update(); }
+  });
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value; load(); });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+  fetch("../index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var item = j && j.chapters && j.chapters.reduce(function (a, c) { return a.concat(c.items || []); }, [])
+      .filter(function (it) { return it.folder === ${JSON.stringify(FOLDER_NAME)}; })[0];
+    if (item && item.slides && item.slides.length) { SLIDES = item.slides; buildJump(); load(); }
+  }).catch(function () {});
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+  buildJump(); load(); update();
+})();
+<\/script>
+</body>
+</html>`;
+  }
+
+  function renderTile(type, cx, cy, strike = false) {
+    let svg = "";
+    if (type === "x") {
+      svg += `<rect x="${cx - 22}" y="${cy - 42}" width="44" height="84" rx="8" fill="#55A630" stroke="#2D6A15" stroke-width="3" />`;
+      svg += `<text x="${cx}" y="${cy + 11}" text-anchor="middle" font-size="32" font-weight="900" fill="#FFFFFF">س</text>`;
+    } else if (type === "p1") {
+      svg += `<rect x="${cx - 21}" y="${cy - 21}" width="42" height="42" rx="7" fill="#F2CE69" stroke="#8C6B14" stroke-width="3" />`;
+      svg += `<text x="${cx}" y="${cy + 11}" text-anchor="middle" font-size="30" font-weight="900" fill="#5B4510">١</text>`;
+    }
+    if (strike) {
+      svg += `<line x1="${cx - 20}" y1="${cy + 22}" x2="${cx + 20}" y2="${cy - 22}" stroke="#D94D4D" stroke-width="5" stroke-linecap="round" />`;
+    }
+    return svg;
+  }
+
+  function tilesBalanceSvg({ width = 760, height = 165, strikeTwo = false }) {
+    const mid = width / 2, boxW = mid - 46, boxH = 114, boxY = 8, rX = mid + 34, lX = 12;
+    let rSvg = renderTile("x", rX + boxW - 55, boxY + boxH / 2)
+      + renderTile("p1", rX + boxW - 125, boxY + 35, strikeTwo)
+      + renderTile("p1", rX + boxW - 125, boxY + 83, strikeTwo);
+    let lSvg = "";
+    for (let col = 0; col < 3; col++) {
+      for (let row = 0; row < 2; row++) {
+        const isStrike = strikeTwo && col === 0;
+        lSvg += renderTile("p1", lX + boxW - 55 - col * 58, boxY + 35 + row * 48, isStrike);
+      }
+    }
+    return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="max-width:100%; height:auto;">
+      <rect x="${rX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="16" fill="#FFFDF5" stroke="#B9CBD8" stroke-width="3" />
+      <rect x="${lX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="16" fill="#FFFDF5" stroke="#B9CBD8" stroke-width="3" />
+      <text x="${mid}" y="${boxY + boxH / 2 + 12}" text-anchor="middle" font-size="40" font-weight="900" fill="#173F70">=</text>
+      ${rSvg}${lSvg}
+      <text x="${rX + boxW / 2}" y="${boxY + boxH + 34}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">س + ٢</text>
+      <text x="${mid}" y="${boxY + boxH + 34}" text-anchor="middle" font-size="30" font-weight="900" fill="#173F70">=</text>
+      <text x="${lX + boxW / 2}" y="${boxY + boxH + 34}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">٦</text>
+    </svg>`;
+  }
+
+  function triangleAngleSvg() {
+    return `<svg width="680" height="230" viewBox="0 0 680 230" style="max-width:100%; height:auto;">
+      <polygon points="80,200 600,200 310,36" fill="rgba(36,90,145,0.10)" stroke="#245A91" stroke-width="5" />
+      <text x="155" y="185" text-anchor="middle" font-size="30" font-weight="900" fill="#173F70">٣٥°</text>
+      <text x="515" y="185" text-anchor="middle" font-size="30" font-weight="900" fill="#173F70">٤٥°</text>
+      <text x="315" y="96" text-anchor="middle" font-size="32" font-weight="900" fill="#D94D4D">س°</text>
+    </svg>`;
+  }
+
+  function wrapSlide(title, bodyHtml, slideMod = "slide--tint") {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="slide-kit.css" />
+  <script defer src="slide-kit.js"><\/script>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide ${slideMod}">
+    <div class="slide__top-band"></div>
+    <div class="slide__side-band"></div>
+    <div class="slide__content">
+      ${bodyHtml}
+    </div>
+  </section>
+</main>
+</body>
+</html>`;
+  }
+
+  function header(title, badgeText, badgeCls = "ds-pill--blue") {
+    return `<header class="ds-slide-header"><h1 class="ds-title">${title}</h1><span class="ds-pill ${badgeCls}">${badgeText}</span></header>`;
+  }
+
+  const SLIDES_CONTENT = [
+    // 01 — العنوان وفكرة الدرس
+    wrapSlide("٠١ — ٣-٢ معادلات الجمع والطّرح", `
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="align-items:center; gap:36px;">
+        <div class="ds-col" style="gap:20px;">
+          <div class="rtl-flow" style="justify-content:flex-start;">
+            <span class="ds-pill ds-pill--red">٣ - ٢</span>
+            <span class="ds-pill ds-pill--blue">الفصل ٣ : المعادلات الخطّيّة والدّوال</span>
+            <span class="ds-pill ds-pill--teal">صفحات ١٠٣ – ١٠٨</span>
+          </div>
+          <h1 class="ds-title ds-title--display">معادلات الجمع والطّرح</h1>
+          <div class="ds-card ds-card--green" data-step="1">
+            <div class="ds-card__title" style="color:var(--ds-green-dark);">فكرة الدّرس</div>
+            <p class="ds-body">أحلّ معادلات الجمع والطّرح باستعمال خصائص المساواة والعمليّات العكسيّة.</p>
+          </div>
+          <div class="ds-grid ds-grid--2" data-step="2">
+            <div class="ds-card ds-card--soft"><div class="ds-card__title">خاصّيّة الطّرح</div><p class="ds-body">لحلّ معادلات الجمع نطرح العدد نفسه من الطّرفين</p></div>
+            <div class="ds-card ds-card--teal"><div class="ds-card__title">خاصّيّة الجمع</div><p class="ds-body">لحلّ معادلات الطّرح نجمع العدد نفسه للطّرفين</p></div>
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="width:100%; min-height:280px;">
+          رابط الدّرس الرّقميّ (رمز QR)<br>www.ien.edu.sa
+        </div>
+      </div>`, "slide--blue-wash"),
+
+    // 02 — استعدّ: كتب
+    wrapSlide("٠٢ — استعدّ : كتب", `
+      ${header("استعدّ — كتب", "صفحة ١٠٣", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--visual" style="align-items:center; gap:22px;">
+        <div class="ds-callout">
+          عند أحمد بعض الكتب العلميّة، ثمّ <strong>اشترى كتابين إضافيّين</strong> فأصبح لديه <strong>ستّة كتب علميّة</strong>.
+        </div>
+        <div class="ds-visual-panel" style="min-height:175px;">
+          ${tilesBalanceSvg({ width: 760, height: 165, strikeTwo: false })}
+        </div>
+      </div>
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:16px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-body">ماذا تمثّل <strong>س</strong> في الشّكل؟</span></div>
+          <div class="math-box green">عدد الكتب الّتي كانت لدى أحمد في البداية ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-body">ما معادلة الجمع الّتي مُثّلت بالشّكل؟</span></div>
+          <div class="math-box green">س + ٢ = ٦ ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣</span><span class="ds-body">وضّح كيف يمكن حلّ المعادلة؟</span></div>
+          <div class="math-box teal">بطرح ٢ (حذف بطاقتين) من كلّ طرف ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="4">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤</span><span class="ds-body">ما عدد الكتب الّتي كانت عند أحمد في البداية؟</span></div>
+          <div class="math-box green">٦ − ٢ = ٤ كتب ✓</div>
+        </div>
+      </div>`),
+
+    // 03 — خاصية الطرح في المساواة
+    wrapSlide("٠٣ — خصائص المساواة (خاصّيّة الطّرح)", `
+      ${header("مقارنة النّماذج بالرّموز — خاصّيّة الطّرح في المساواة", "صفحة ١٠٣")}
+      <div class="ds-grid ds-grid--2" style="gap:20px; align-items:center;" data-step="1">
+        <div class="ds-visual-panel" style="min-height:180px;">
+          <div class="ds-card__title">استعمال النّماذج (حذف ٢ من الطّرفين)</div>
+          ${tilesBalanceSvg({ width: 760, height: 165, strikeTwo: true })}
+        </div>
+        <div class="ds-card ds-card--soft" style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <div class="ds-card__title">استعمال الرّموز</div>
+          <div class="eq-stack">
+            <div>س + ٢ = ٦</div>
+            <div class="op-row">− ٢ = − ٢</div>
+            <div class="res-row">س = ٤</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-definition ds-grow" style="display:flex; flex-direction:column; justify-content:center; gap:12px;" data-step="2">
+        <span class="ds-definition__term">مفهوم أساسيّ : خصائص المساواة (خاصّيّة الطّرح)</span>
+        <p class="ds-body"><strong>التّعبير اللّفظيّ:</strong> إذا طرحت العدد نفسه من كلا طرفي المعادلة يبقى طرفا المعادلة متساويين.</p>
+        <p class="ds-body"><strong>الرّموز:</strong> إذا أ = ب ، فإنّ <strong>أ − جـ = ب − جـ</strong></p>
+        <div class="ds-grid ds-grid--2" style="gap:18px; margin-top:6px;">
+          <div class="ds-card ds-center"><p class="ds-body"><strong>أعداد:</strong> ٦ = ٦ ← (−٢) من الطّرفين ← <strong>٤ = ٤</strong></p></div>
+          <div class="ds-card ds-center"><p class="ds-body"><strong>جبر:</strong> س + ٢ = ٦ ← (−٢) من الطّرفين ← <strong>س = ٤</strong></p></div>
+        </div>
+      </div>`),
+
+    // 04 — مثال ١ وتحقق (أ، ب، جـ)
+    wrapSlide("٠٤ — مثال ١ وتحقّق من فهمك (أ ، ب ، جـ)", `
+      ${header("حلّ معادلات الجمع — مثال ١ وتحقّق (أ ، ب ، جـ)", "صفحة ١٠٤", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-col" style="gap:16px;">
+          <div class="ds-example">
+            <div class="ds-example__header"><span class="ds-example__heading">مثال ١</span><span class="ds-body" style="font-weight:900;">حلّ المعادلة: س + ٩ = ٨ ، ثمّ تحقّق.</span></div>
+            <div class="ds-example__body" style="align-items:center;">
+              <div class="eq-stack" data-step="1">
+                <div>س + ٩ = ٨ &nbsp;(اكتب المعادلة)</div>
+                <div class="op-row">− ٩ = − ٩ &nbsp;(اطرح ٩ من كلّ طرف)</div>
+                <div class="res-row">س = −١ &nbsp;(بسّط) ✓</div>
+              </div>
+              <div class="ds-card ds-card--green" style="width:100%;" data-step="2">
+                <p class="ds-body"><strong>تحقّق:</strong> −١ + ٩ = ٨ ← <strong>٨ = ٨ ✓</strong> (الحلّ هو −١)</p>
+              </div>
+            </div>
+          </div>
+          <div class="ds-note" data-step="2">
+            <p class="ds-body"><strong>إرشادات للدّراسة:</strong> إنّ معادلتك الجديدة <strong>س = −١</strong> لها نفس حلّ المعادلة الأصليّة <strong>س + ٩ = ٨</strong>.</p>
+          </div>
+        </div>
+
+        <div class="ds-col" style="gap:14px; justify-content:space-between;">
+          <div class="ds-exercise" data-step="3">
+            <div class="ds-exercise__header"><span class="ds-pill">تحقّق — أ</span><span class="ds-body" style="font-weight:900;">ص + ٦ = ٩</span></div>
+            <div class="math-box green">نطرح ٦ من الطّرفين ← ص = ٣ &nbsp;(تحقّق: ٣ + ٦ = ٩ ✓)</div>
+          </div>
+          <div class="ds-exercise" data-step="3">
+            <div class="ds-exercise__header"><span class="ds-pill">تحقّق — ب</span><span class="ds-body" style="font-weight:900;">س + ٣ = ١</span></div>
+            <div class="math-box green">نطرح ٣ من الطّرفين ← س = −٢ &nbsp;(تحقّق: −٢ + ٣ = ١ ✓)</div>
+          </div>
+          <div class="ds-exercise" data-step="4">
+            <div class="ds-exercise__header"><span class="ds-pill">تحقّق — جـ</span><span class="ds-body" style="font-weight:900;">−٣ = أ + ٤</span></div>
+            <div class="math-box green">نطرح ٤ من الطّرفين ← أ = −٧ &nbsp;(تحقّق: −٧ + ٤ = −٣ ✓)</div>
+          </div>
+        </div>
+      </div>`),
+
+    // 05 — مثال ٢ من واقع الحياة وتحقق (د)
+    wrapSlide("٠٥ — مثال ٢ (أحياء بحريّة) وتحقّق (د — طقس)", `
+      ${header("مثال ٢ من واقع الحياة وتحقّق (د)", "صفحة ١٠٤")}
+      <div class="ds-grid ds-grid--sidebar" style="gap:20px; align-items:center;">
+        <div class="ds-example">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ٢ : أحياء بحريّة</span></div>
+          <div class="ds-example__body">
+            <p class="ds-body">طول السّمكة الملائكيّة <strong>٣٠ سم</strong>، وهي أطول من السّمكة المهرّج بـ <strong>٢١ سم</strong>. فما طول السّمكة المهرّج (جـ)؟</p>
+            <div class="rtl-flow" data-step="1">
+              <div class="eq-stack">
+                <div>٣٠ = ٢١ + جـ</div>
+                <div class="op-row">− ٢١ = − ٢١</div>
+                <div class="res-row">٩ = جـ ✓</div>
+              </div>
+              <div class="math-box green" style="flex:1;">طول السّمكة المهرّج = ٩ سم ✓</div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-col" style="gap:10px;">
+          <div class="ds-image-placeholder" style="min-height:155px;">صورة الغوّاصين والأحياء البحريّة (ص ١٠٤)</div>
+          <div class="ds-note"><p class="ds-body"><strong>الرّبط مع الحياة:</strong> يستعمل عالم الأحياء المائيّة الرّياضيّات لتحليل بيانات الكائنات البحريّة.</p></div>
+        </div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-pill">تحقّق — د</span><span class="ds-exercise__topic">طقس</span><span class="ds-body" style="font-weight:800;">أعلى درجة حرارة ٥٤° س، وهي أعلى بـ ٢٩° س من أدنى درجة (د). اكتب معادلةً وحلّها.</span></div>
+        <div class="ds-row ds-row--center" style="gap:22px; margin-top:8px;" data-step="3">
+          <div class="math-box" style="flex:1;">المعادلة: د + ٢٩ = ٥٤ &nbsp;←&nbsp; نطرح ٢٩: د = ٥٤ − ٢٩</div>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: repeat(3, 44px);">
+              <div></div><div class="digit-cell carry">٤</div><div class="digit-cell carry">١٤</div>
+              <div></div><div class="digit-cell">٥</div><div class="digit-cell">٤</div>
+              <div class="digit-cell op">−</div><div class="digit-cell">٢</div><div class="digit-cell">٩</div>
+              <div class="digit-line"></div>
+              <div></div><div class="digit-cell hl-green">٢</div><div class="digit-cell hl-green">٥</div>
+            </div>
+          </div>
+          <div class="math-box green">أدنى درجة = ٢٥° س ✓</div>
+        </div>
+      </div>`),
+
+    // 06 — خاصية الجمع في المساواة
+    wrapSlide("٠٦ — خصائص المساواة (خاصّيّة الجمع)", `
+      ${header("مفهوم أساسيّ : خصائص المساواة (خاصّيّة الجمع)", "صفحة ١٠٥", "ds-pill--teal")}
+      <div class="ds-callout">
+        بالمثل يمكنك استعمال العمليّات العكسيّة وخاصّيّة الجمع لحلّ معادلات الطّرح مثل: <strong>س − ٢ = ١</strong>.
+      </div>
+      <div class="ds-definition ds-grow" style="display:flex; flex-direction:column; justify-content:center; gap:18px;" data-step="1">
+        <span class="ds-definition__term">خصائص المساواة (خاصّيّة الجمع)</span>
+        <p class="ds-body"><strong>التّعبير اللّفظيّ:</strong> إذا أضفت العدد نفسه إلى طرفي المعادلة، فإنّ طرفيها يبقيان متساويين.</p>
+        <p class="ds-body"><strong>الرّموز:</strong> إذا كانت أ = ب ، فإنّ <strong>أ + جـ = ب + جـ</strong></p>
+        <div class="ds-grid ds-grid--2" style="gap:24px; margin-top:10px;" data-step="2">
+          <div class="ds-card ds-card--soft ds-col" style="align-items:center; gap:10px;">
+            <div class="ds-card__title">أمثلة : أعداد</div>
+            <div class="eq-stack">
+              <div>٥ = ٥</div>
+              <div class="add-row">+ ٣ = + ٣</div>
+              <div class="res-row">٨ = ٨</div>
+            </div>
+          </div>
+          <div class="ds-card ds-card--teal ds-col" style="align-items:center; gap:10px;">
+            <div class="ds-card__title">أمثلة : جبر</div>
+            <div class="eq-stack">
+              <div>س − ٢ = ٤</div>
+              <div class="add-row">+ ٢ = + ٢</div>
+              <div class="res-row">س = ٦ ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>`),
+
+    // 07 — مثال ٣ وتحقق (هـ، و، ز)
+    wrapSlide("٠٧ — مثال ٣ وتحقّق من فهمك (هـ ، و ، ز)", `
+      ${header("حلّ معادلات الطّرح — مثال ٣ وتحقّق (هـ ، و ، ز)", "صفحة ١٠٥")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-example ds-col" style="justify-content:center;">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ٣</span><span class="ds-body" style="font-weight:900;">حلّ س − ٢ = ١ ، وتحقّق من صحّة حلّك.</span></div>
+          <div class="ds-example__body" style="align-items:center; gap:18px;">
+            <div class="eq-stack" data-step="1">
+              <div>س − ٢ = ١ &nbsp;(اكتب المعادلة)</div>
+              <div class="add-row">+ ٢ = + ٢ &nbsp;(أضف ٢ لكلا الطّرفين)</div>
+              <div class="res-row">س = ٣ &nbsp;(بسّط) ✓</div>
+            </div>
+            <div class="ds-card ds-card--green" style="width:100%;" data-step="2">
+              <p class="ds-body"><strong>التّحقّق من الحلّ:</strong> بما أنّ <strong>٣ − ٢ = ١</strong>، فإنّ الحلّ هو <strong>٣ ✓</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-col" style="gap:14px; justify-content:space-between;">
+          <div class="ds-exercise" data-step="3">
+            <div class="ds-exercise__header"><span class="ds-pill">تحقّق — هـ</span><span class="ds-body" style="font-weight:900;">ص − ٣ = ٤</span></div>
+            <div class="math-box green">نضيف ٣ للطّرفين ← ص = ٧ &nbsp;(تحقّق: ٧ − ٣ = ٤ ✓)</div>
+          </div>
+          <div class="ds-exercise" data-step="3">
+            <div class="ds-exercise__header"><span class="ds-pill">تحقّق — و</span><span class="ds-body" style="font-weight:900;">ل − ٤ = −٢</span></div>
+            <div class="math-box green">نضيف ٤ للطّرفين ← ل = ٢ &nbsp;(تحقّق: ٢ − ٤ = −٢ ✓)</div>
+          </div>
+          <div class="ds-exercise" data-step="4">
+            <div class="ds-exercise__header"><span class="ds-pill">تحقّق — ز</span><span class="ds-body" style="font-weight:900;">م − ٨ = −٩</span></div>
+            <div class="math-box green">نضيف ٨ للطّرفين ← م = −١ &nbsp;(تحقّق: −١ − ٨ = −٩ ✓)</div>
+          </div>
+        </div>
+      </div>`),
+
+    // 08 — مثال ٤ (تسوق) وتحقق (ح — حيوانات)
+    wrapSlide("٠٨ — مثال ٤ (تسوق) وتحقّق (ح — حيوانات)", `
+      ${header("مثال ٤ من واقع الحياة وتحقّق (ح)", "صفحة ١٠٥", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--sidebar" style="gap:20px; align-items:center;">
+        <div class="ds-example">
+          <div class="ds-example__header"><span class="ds-example__heading">مثال ٤ : تسوّق</span></div>
+          <div class="ds-example__body">
+            <p class="ds-body">ثمن حذاء <strong>٤٥ ريالاً</strong>، وهو <strong>أقلّ بـ ١٤ ريالاً</strong> من ثمن القميص (س). ما ثمن القميص؟</p>
+            <div class="rtl-flow" data-step="1">
+              <div class="eq-stack">
+                <div>٤٥ = س − ١٤</div>
+                <div class="add-row">+ ١٤ = + ١٤</div>
+                <div class="res-row">٥٩ = س ✓</div>
+              </div>
+              <div class="math-box green" style="flex:1;">ثمن القميص هو ٥٩ ريالاً ✓</div>
+            </div>
+          </div>
+        </div>
+        <div class="ds-warning">
+          <div class="ds-card__title">التّحقّق من معقوليّة الحلّ</div>
+          <p class="ds-body">اسأل نفسك: أيّهما أغلى؟ القميص أم الحذاء؟ الجواب ٥٩ &gt; ٤٥ إذن الحلّ معقول ✓.</p>
+        </div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-pill">تحقّق — ح</span><span class="ds-exercise__topic">حيوانات</span><span class="ds-body" style="font-weight:800;">معدّل عُمر الأسد في البريّة ١٥ عاماً وهو أقلّ بعام واحد من معدّل عُمر النّمر (ن).</span></div>
+        <div class="ds-grid ds-grid--2" style="align-items:center; gap:18px; margin-top:10px;" data-step="3">
+          <div class="math-box">المعادلة: ١٥ = ن − ١ &nbsp;←&nbsp; نضيف ١ للطّرفين</div>
+          <div class="math-box green">معدّل عُمر النّمر = ١٦ عاماً &nbsp;(تحقّق: ١٦ − ١ = ١٥ ✓)</div>
+        </div>
+      </div>`),
+
+    // 09 — تأكد: ١ إلى ٤ و ٦ و ٧
+    wrapSlide("٠٩ — تأكّد : حلّ المعادلات (١–٤ ، ٦–٧)", `
+      ${header("تأكّد — حلّ المعادلات وتحقّق من صحّة الحلّ (١–٤ ، ٦–٧)", "صفحة ١٠٦")}
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:16px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-body" style="font-weight:900;">ن + ٦ = ٨</span></div>
+          <p class="ds-body">نطرح ٦ من الطّرفين:</p>
+          <div class="math-box green">ن = ٢ &nbsp;(٢ + ٦ = ٨ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-body" style="font-weight:900;">٧ = ص + ٢</span></div>
+          <p class="ds-body">نطرح ٢ من الطّرفين:</p>
+          <div class="math-box green">ص = ٥ &nbsp;(٥ + ٢ = ٧ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣</span><span class="ds-body" style="font-weight:900;">م + ٥ = ٣</span></div>
+          <p class="ds-body">نطرح ٥ من الطّرفين:</p>
+          <div class="math-box green">م = −٢ &nbsp;(−٢ + ٥ = ٣ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤</span><span class="ds-body" style="font-weight:900;">−٢ = أ + ٦</span></div>
+          <p class="ds-body">نطرح ٦ من الطّرفين:</p>
+          <div class="math-box green">أ = −٨ &nbsp;(−٨ + ٦ = −٢ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٦</span><span class="ds-body" style="font-weight:900;">س − ٥ = ٦</span></div>
+          <p class="ds-body">نضيف ٥ للطّرفين:</p>
+          <div class="math-box teal">س = ١١ &nbsp;(١١ − ٥ = ٦ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٧</span><span class="ds-body" style="font-weight:900;">−١ = جـ − ٦</span></div>
+          <p class="ds-body">نضيف ٦ للطّرفين:</p>
+          <div class="math-box teal">جـ = ٥ &nbsp;(٥ − ٦ = −١ ✓)</div>
+        </div>
+      </div>`),
+
+    // 10 — تأكد: ٥ (طيران) و ٨ (إحصاءات)
+    wrapSlide("١٠ — تأكّد : سؤال ٥ (طيران) وسؤال ٨ (إحصاءات)", `
+      ${header("تأكّد — المسائل اللّفظيّة (٥ و ٨)", "صفحة ١٠٦")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:22px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٥</span><span class="ds-exercise__topic">طيران (المثال ٢)</span></div>
+          <p class="ds-body">طار ويلبر رايت مسافة <strong>١٠٩ م</strong>، وهي أطول بـ <strong>٣٦ م</strong> من المسافة الّتي طارها أورفيل (ف). اكتب معادلةً وحلّها.</p>
+          <div class="math-box" data-step="1">المعادلة: ف + ٣٦ = ١٠٩ &nbsp;←&nbsp; نطرح ٣٦</div>
+          <div class="ds-row ds-row--center" style="gap:16px;" data-step="2">
+            <div class="calc-wrapper">
+              <div class="digit-grid" style="grid-template-columns: repeat(4, 42px);">
+                <div></div><div class="digit-cell carry">٠</div><div class="digit-cell carry">١٠</div><div></div>
+                <div></div><div class="digit-cell">١</div><div class="digit-cell">٠</div><div class="digit-cell">٩</div>
+                <div class="digit-cell op">−</div><div></div><div class="digit-cell">٣</div><div class="digit-cell">٦</div>
+                <div class="digit-line"></div>
+                <div></div><div></div><div class="digit-cell hl-green">٧</div><div class="digit-cell hl-green">٣</div>
+              </div>
+            </div>
+            <div class="math-box green" style="flex:1;">مسافة أورفيل = ٧٣ م ✓</div>
+          </div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٨</span><span class="ds-exercise__topic">إحصاءات (المثال ٤)</span></div>
+          <p class="ds-body">عام ١٤٤٠ هـ حصل <strong>١٠٢٦</strong> حادث وفاة في الرّياض، وهو أقلّ بـ <strong>٢٢٣</strong> من حوادث منطقة مكّة المكرّمة (ك). ما عددها؟</p>
+          <div class="math-box" data-step="3">المعادلة: ١٠٢٦ = ك − ٢٢٣ &nbsp;←&nbsp; نضيف ٢٢٣</div>
+          <div class="ds-row ds-row--center" style="gap:16px;" data-step="4">
+            <div class="calc-wrapper">
+              <div class="digit-grid" style="grid-template-columns: repeat(5, 40px);">
+                <div></div><div class="digit-cell">١</div><div class="digit-cell">٠</div><div class="digit-cell">٢</div><div class="digit-cell">٦</div>
+                <div class="digit-cell op">+</div><div></div><div class="digit-cell">٢</div><div class="digit-cell">٢</div><div class="digit-cell">٣</div>
+                <div class="digit-line"></div>
+                <div></div><div class="digit-cell hl-green">١</div><div class="digit-cell hl-green">٢</div><div class="digit-cell hl-green">٤</div><div class="digit-cell hl-green">٩</div>
+              </div>
+            </div>
+            <div class="math-box green" style="flex:1;">١٢٤٩ حادث وفاة ✓</div>
+          </div>
+        </div>
+      </div>`),
+
+    // 11 — تدرب: ٩ إلى ١٤
+    wrapSlide("١١ — تدرّب وحلّ المسائل (٩ – ١٤)", `
+      ${header("تدرّب وحلّ المسائل — حلّ المعادلات وتحقّق (٩ – ١٤)", "صفحة ١٠٦", "ds-pill--teal")}
+      <div class="ds-callout" style="padding:10px 20px;"><strong>إرشادات للأسئلة:</strong> للأسئلة ٩–٢٠ انظر الأمثلة ١، ٣ | للأسئلة ٢١–٢٣ انظر المثالين ٢، ٤.</div>
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:16px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٩</span><span class="ds-body" style="font-weight:900;">أ + ٣ = ١٠</span></div>
+          <p class="ds-body">نطرح ٣ من الطّرفين:</p>
+          <div class="math-box green">أ = ٧ &nbsp;(٧ + ٣ = ١٠ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٠</span><span class="ds-body" style="font-weight:900;">ص + ٥ = ١١</span></div>
+          <p class="ds-body">نطرح ٥ من الطّرفين:</p>
+          <div class="math-box green">ص = ٦ &nbsp;(٦ + ٥ = ١١ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١١</span><span class="ds-body" style="font-weight:900;">٩ = د + ٢</span></div>
+          <p class="ds-body">نطرح ٢ من الطّرفين:</p>
+          <div class="math-box green">د = ٧ &nbsp;(٧ + ٢ = ٩ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٢</span><span class="ds-body" style="font-weight:900;">١٤ = س + ٧</span></div>
+          <p class="ds-body">نطرح ٧ من الطّرفين:</p>
+          <div class="math-box green">س = ٧ &nbsp;(٧ + ٧ = ١٤ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٣</span><span class="ds-body" style="font-weight:900;">س + ٨ = ٥</span></div>
+          <p class="ds-body">نطرح ٨ من الطّرفين:</p>
+          <div class="math-box green">س = −٣ &nbsp;(−٣ + ٨ = ٥ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٤</span><span class="ds-body" style="font-weight:900;">ص + ١٥ = ١٢</span></div>
+          <p class="ds-body">نطرح ١٥ من الطّرفين:</p>
+          <div class="math-box green">ص = −٣ &nbsp;(−٣ + ١٥ = ١٢ ✓)</div>
+        </div>
+      </div>`),
+
+    // 12 — تدرب: ١٥ إلى ٢٠
+    wrapSlide("١٢ — تدرّب وحلّ المسائل (١٥ – ٢٠)", `
+      ${header("تدرّب وحلّ المسائل — حلّ المعادلات وتحقّق (١٥ – ٢٠)", "صفحة ١٠٦", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:18px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٥</span><span class="ds-body" style="font-weight:900;">ك + ٣ = −٩</span></div>
+          <p class="ds-body">نطرح ٣ من الطّرفين:</p>
+          <div class="math-box green">ك = −١٢ &nbsp;(−١٢ + ٣ = −٩ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٦</span><span class="ds-body" style="font-weight:900;">ل + ٦ = −٣</span></div>
+          <p class="ds-body">نطرح ٦ من الطّرفين:</p>
+          <div class="math-box green">ل = −٩ &nbsp;(−٩ + ٦ = −٣ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٧</span><span class="ds-body" style="font-weight:900;">هـ − ٨ = ٩</span></div>
+          <p class="ds-body">نضيف ٨ للطّرفين:</p>
+          <div class="math-box teal">هـ = ١٧ &nbsp;(١٧ − ٨ = ٩ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٨</span><span class="ds-body" style="font-weight:900;">و − ٧ = ١١</span></div>
+          <p class="ds-body">نضيف ٧ للطّرفين:</p>
+          <div class="math-box teal">و = ١٨ &nbsp;(١٨ − ٧ = ١١ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">١٩</span><span class="ds-body" style="font-weight:900;">−١ = ل − ٨</span></div>
+          <p class="ds-body">نضيف ٨ للطّرفين:</p>
+          <div class="math-box teal">ل = ٧ &nbsp;(٧ − ٨ = −١ ✓)</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٠</span><span class="ds-body" style="font-weight:900;">−٢ = ف − ١٢</span></div>
+          <p class="ds-body">نضيف ١٢ للطّرفين:</p>
+          <div class="math-box teal">ف = ١٠ &nbsp;(١٠ − ١٢ = −٢ ✓)</div>
+        </div>
+      </div>`),
+
+    // 13 — تدرب: مسائل لفظية ٢١ إلى ٢٣
+    wrapSlide("١٣ — تدرّب : مسائل لفظيّة (٢١ – ٢٣)", `
+      ${header("تدرّب وحلّ المسائل — اكتب المعادلة ثمّ حلّها (٢١ – ٢٣)", "صفحتا ١٠٦ – ١٠٧")}
+      <div class="ds-col ds-grow" style="gap:16px; justify-content:center;">
+        <div class="ds-exercise" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢١</span><span class="ds-exercise__topic">رياضة</span><span class="ds-body">تدرّب حمد ٧ ساعات الأسبوع الماضي وهي أكثر بساعتين ممّا تدرّبه في الأسبوع الّذي قبله (س).</span></div>
+          <div class="math-box green" style="margin-top:8px;">المعادلة: س + ٢ = ٧ &nbsp;←&nbsp; نطرح ٢: س = ٥ ساعات ✓</div>
+        </div>
+
+        <div class="ds-exercise" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٢</span><span class="ds-exercise__topic">أعمار</span><span class="ds-body">عُمر زكريّا ١٥ عاماً، وهو أصغر بـ ٣ سنوات من أخيه محمّد (م). فما عُمر محمّد؟</span></div>
+          <div class="math-box green" style="margin-top:8px;">المعادلة: ١٥ = م − ٣ &nbsp;←&nbsp; نضيف ٣: م = ١٨ عاماً ✓</div>
+        </div>
+
+        <div class="ds-exercise" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٣</span><span class="ds-exercise__topic">نقود</span><span class="ds-body">معك س ريالاً، أعطيت أختك ٥ ريالات، فتبقّى معك ١٨ ريالاً. كم كان معك في البداية؟</span></div>
+          <div class="math-box green" style="margin-top:8px;">المعادلة: س − ٥ = ١٨ &nbsp;←&nbsp; نضيف ٥: س = ٢٣ ريالاً ✓</div>
+        </div>
+      </div>`),
+
+    // 14 — تدرب: ٢٤ إلى ٢٦
+    wrapSlide("١٤ — تدرّب وحلّ المسائل (٢٤ – ٢٦)", `
+      ${header("تدرّب وحلّ المسائل — حلّ المعادلات وتحقّق (٢٤ – ٢٦)", "صفحة ١٠٧", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:20px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٤</span><span class="ds-body" style="font-weight:900;">٦٤ + ص = ٨٤</span></div>
+          <div class="eq-stack">
+            <div>٦٤ + ص = ٨٤</div>
+            <div class="op-row">− ٦٤ = − ٦٤</div>
+            <div class="res-row">ص = ٢٠</div>
+          </div>
+          <div class="math-box green">تحقّق: ٦٤ + ٢٠ = ٨٤ ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٥</span><span class="ds-body" style="font-weight:900;">−٢٣ = س − ١٨</span></div>
+          <div class="eq-stack">
+            <div>−٢٣ = س − ١٨</div>
+            <div class="add-row">+ ١٨ = + ١٨</div>
+            <div class="res-row">−٥ = س</div>
+          </div>
+          <div class="math-box green">تحقّق: −٥ − ١٨ = −٢٣ ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٦</span><span class="ds-body" style="font-weight:900;">−١٨ + جـ = −٣٠</span></div>
+          <div class="eq-stack">
+            <div>−١٨ + جـ = −٣٠</div>
+            <div class="add-row">+ ١٨ = + ١٨</div>
+            <div class="res-row">جـ = −١٢</div>
+          </div>
+          <div class="math-box green">تحقّق: −١٨ + (−١٢) = −٣٠ ✓</div>
+        </div>
+      </div>`),
+
+    // 15 — تدرب: المعادلات العشرية ٢٧ إلى ٢٩
+    wrapSlide("١٥ — تدرّب : المعادلات العشريّة (٢٧ – ٢٩)", `
+      ${header("تدرّب وحلّ المسائل — المعادلات العشريّة (٢٧ – ٢٩)", "صفحة ١٠٧")}
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:18px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٧</span><span class="ds-body" style="font-weight:900;">أ − ٣,٥ = ١٤,٩</span></div>
+          <p class="ds-body">نضيف ٣,٥ للطّرفين:</p>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: 40px 40px 40px 20px 40px;">
+              <div></div><div class="digit-cell carry">١</div><div></div><div></div><div></div>
+              <div></div><div class="digit-cell">١</div><div class="digit-cell">٤</div><div class="digit-cell comma">٫</div><div class="digit-cell">٩</div>
+              <div class="digit-cell op">+</div><div></div><div class="digit-cell">٣</div><div class="digit-cell comma">٫</div><div class="digit-cell">٥</div>
+              <div class="digit-line"></div>
+              <div></div><div class="digit-cell hl-green">١</div><div class="digit-cell hl-green">٨</div><div class="digit-cell comma">٫</div><div class="digit-cell hl-green">٤</div>
+            </div>
+          </div>
+          <div class="math-box green">أ = ١٨,٤ ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٨</span><span class="ds-body" style="font-weight:900;">ر − ٨,٥ = −٢,١</span></div>
+          <p class="ds-body">نضيف ٨,٥ للطّرفين (٨,٥ − ٢,١):</p>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: 40px 40px 20px 40px;">
+              <div></div><div class="digit-cell">٨</div><div class="digit-cell comma">٫</div><div class="digit-cell">٥</div>
+              <div class="digit-cell op">−</div><div class="digit-cell">٢</div><div class="digit-cell comma">٫</div><div class="digit-cell">١</div>
+              <div class="digit-line"></div>
+              <div></div><div class="digit-cell hl-green">٦</div><div class="digit-cell comma">٫</div><div class="digit-cell hl-green">٤</div>
+            </div>
+          </div>
+          <div class="math-box green">ر = ٦,٤ ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٢٩</span><span class="ds-body" style="font-weight:900;">ب + ٢,٢٥ = ١</span></div>
+          <p class="ds-body">نطرح ٢,٢٥ من الطّرفين (سالب):</p>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: 40px 40px 20px 40px 40px;">
+              <div></div><div class="digit-cell">٢</div><div class="digit-cell comma">٫</div><div class="digit-cell">٢</div><div class="digit-cell">٥</div>
+              <div class="digit-cell op">−</div><div class="digit-cell">١</div><div class="digit-cell comma">٫</div><div class="digit-cell">٠</div><div class="digit-cell">٠</div>
+              <div class="digit-line"></div>
+              <div></div><div class="digit-cell hl-blue">١</div><div class="digit-cell comma">٫</div><div class="digit-cell hl-blue">٢</div><div class="digit-cell hl-blue">٥</div>
+            </div>
+          </div>
+          <div class="math-box red">ب = −١,٢٥ ✓</div>
+        </div>
+      </div>`),
+
+    // 16 — تدرب: ٣٠ هندسة و ٣١ اقتصاد
+    wrapSlide("١٦ — تدرّب : ٣٠ (هندسة) و ٣١ (اقتصاد)", `
+      ${header("تدرّب وحلّ المسائل — هندسة واقتصاد (٣٠ – ٣١)", "صفحة ١٠٧")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:22px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٠</span><span class="ds-exercise__topic">هندسة</span><span class="ds-body">مجموع زوايا المثلّث ١٨٠°. أوجِد قيمة س.</span></div>
+          <div class="ds-visual-panel" style="min-height:220px;">${triangleAngleSvg()}</div>
+          <div class="math-box" data-step="1">س + ٣٥ + ٤٥ = ١٨٠ &nbsp;←&nbsp; س + ٨٠ = ١٨٠</div>
+          <div class="math-box green" data-step="2">نطرح ٨٠ من الطّرفين ← س = ١٠٠° ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣١</span><span class="ds-exercise__topic">اقتصاد</span></div>
+          <p class="ds-body">أغلق سهم إحدى الشّركات عند <strong>٦٢,٥٠ ريالاً</strong>، وهو أقلّ بـ <strong>١,٢٥ ريال</strong> من سعر الافتتاح (س). أوجِد سعر الافتتاح.</p>
+          <div class="math-box" data-step="3">المعادلة: س − ١,٢٥ = ٦٢,٥٠ &nbsp;←&nbsp; نضيف ١,٢٥</div>
+          <div class="ds-row ds-row--center" style="gap:16px;" data-step="4">
+            <div class="calc-wrapper">
+              <div class="digit-grid" style="grid-template-columns: 40px 40px 40px 20px 40px 40px;">
+                <div></div><div class="digit-cell">٦</div><div class="digit-cell">٢</div><div class="digit-cell comma">٫</div><div class="digit-cell">٥</div><div class="digit-cell">٠</div>
+                <div class="digit-cell op">+</div><div></div><div class="digit-cell">١</div><div class="digit-cell comma">٫</div><div class="digit-cell">٢</div><div class="digit-cell">٥</div>
+                <div class="digit-line"></div>
+                <div></div><div class="digit-cell hl-green">٦</div><div class="digit-cell hl-green">٣</div><div class="digit-cell comma">٫</div><div class="digit-cell hl-green">٧</div><div class="digit-cell hl-green">٥</div>
+              </div>
+            </div>
+            <div class="math-box green" style="flex:1;">سعر الافتتاح = ٦٣,٧٥ ريالاً ✓</div>
+          </div>
+        </div>
+      </div>`),
+
+    // 17 — تحليل الجداول (٣٢ – ٣٤)
+    wrapSlide("١٧ — تحليل الجداول (٣٢ – ٣٤)", `
+      ${header("تحليل الجداول — درجات الطّلّاب (٣٢ – ٣٤)", "صفحة ١٠٧", "ds-pill--teal")}
+      <div class="ds-table-wrap">
+        <table class="ds-table">
+          <thead><tr><th>الطّالب</th><th>العلوم</th><th>الرّياضيّات</th><th>اللّغة الإنجليزيّة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>سعد</strong></td><td>٩٠</td><td>٨٥</td><td><strong>س</strong></td></tr>
+            <tr><td><strong>فهد</strong></td><td>٨٠</td><td>٩٣</td><td>٨٤</td></tr>
+            <tr><td><strong>خالد</strong></td><td>٩٥</td><td><strong>ص</strong></td><td>٩١</td></tr>
+            <tr><td><strong>ماجد</strong></td><td><strong>هـ</strong></td><td>٨٢</td><td>٧٩</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ds-grid ds-grid--3 ds-grow" style="gap:16px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٢</span><span class="ds-body">درجة سعد بالإنجليزيّة أكبر من خالد (٩١) والفرق ٧.</span></div>
+          <div class="math-box green">س − ٩١ = ٧ ← س = ٩٨ ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٣</span><span class="ds-body">درجة خالد بالرّياضيّات تقلّ عن فهد (٩٣) بـ ١٣.</span></div>
+          <div class="math-box green">ص + ١٣ = ٩٣ ← ص = ٨٠ ✓</div>
+        </div>
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٤</span><span class="ds-body">درجة ماجد بالعلوم تزيد على سعد (٩٠) بـ ٦.</span></div>
+          <div class="math-box green">هـ − ٦ = ٩٠ ← هـ = ٩٦ ✓</div>
+        </div>
+      </div>`),
+
+    // 18 — مهارات التفكير العليا (٣٥ – ٣٧)
+    wrapSlide("١٨ — مسائل مهارات التّفكير العليا (٣٥ – ٣٧)", `
+      ${header("مسائل مهارات التّفكير العليا (٣٥ – ٣٧)", "صفحة ١٠٨")}
+      <div class="ds-exercise" data-step="1">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٣٥</span><span class="ds-exercise__topic">اكتشف المختلف</span><span class="ds-body">حدّد المعادلة الّتي يختلف حلّها عن الثّلاث الأخرى، ووضّح إجابتك.</span></div>
+        <div class="ds-grid ds-grid--4" style="gap:12px; margin-top:8px;">
+          <div class="ds-card ds-center"><p class="ds-body"><strong>س − ١ = −٤</strong><br>س = −٣</p></div>
+          <div class="ds-card ds-card--green ds-center" style="border-color:var(--ds-red); background:var(--ds-red-soft);"><p class="ds-body"><strong>ب + ٥ = −٨</strong><br><strong style="color:var(--ds-red);">ب = −١٣ ✓</strong></p></div>
+          <div class="ds-card ds-center"><p class="ds-body"><strong>١١ + ص = ٨</strong><br>ص = −٣</p></div>
+          <div class="ds-card ds-center"><p class="ds-body"><strong>−٦ + أ = −٩</strong><br>أ = −٣</p></div>
+        </div>
+      </div>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:18px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٦</span><span class="ds-exercise__topic">تحدّ</span><span class="ds-body">س + ص = ١١. إذا زادت س بمقدار ٢، فماذا يحدث لـ ص ليبقى المجموع نفسه؟</span></div>
+          <div class="math-box green">تقلّ قيمة ص بمقدار ٢ ✓ &nbsp;(مثال: ٥+٦=١١ ← ٧+٤=١١)</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٧</span><span class="ds-exercise__topic">اكتب</span><span class="ds-body">اكتب مسألةً من الحياة يمكن تمثيلها بالمعادلة: <strong>س − ٢٥ = ٥٠</strong>.</span></div>
+          <div class="math-box teal">مع سارة مبلغ (س)، اشترت هديّةً بـ ٢٥ ريالاً فبقي ٥٠ ريالاً ✓</div>
+        </div>
+      </div>`),
+
+    // 19 — تدريب على اختبار (٣٨ – ٣٩)
+    wrapSlide("١٩ — تدريب على اختبار (٣٨ – ٣٩)", `
+      ${header("تدريب على اختبار (السّؤالان ٣٨ – ٣٩)", "صفحة ١٠٨", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٨</span><span class="ds-body" style="font-weight:800;">طول هاني ١٤٥ سم، وهو أقصر من مهنّد بـ ١٢ سم. أيّ المعادلات لمعرفة طول مهنّد (س)؟</span></div>
+          <div class="ds-grid ds-grid--2" style="gap:10px;" data-step="1">
+            <div class="ds-card"><p class="ds-body">أ) ١٤٥ + س = ١٢</p></div>
+            <div class="ds-card"><p class="ds-body">ب) ١٢ − س = ١٤٥</p></div>
+            <div class="ds-card ds-card--green"><p class="ds-body"><strong>جـ) ١٤٥ = س − ١٢ ✓</strong></p></div>
+            <div class="ds-card"><p class="ds-body">د) س = ١٤٥ − ١٢</p></div>
+          </div>
+          <div class="math-box green" data-step="1">طول هاني (١٤٥) يقلّ بـ ١٢ عن مهنّد (س) ← الإجابة: جـ ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٣٩</span><span class="ds-body" style="font-weight:800;">أيّ الجمل الآتية صحيحة اعتماداً على المعادلة: س + ٣ = ٧ ؟</span></div>
+          <div class="ds-col" style="gap:8px;" data-step="2">
+            <div class="ds-card"><p class="ds-body">أ) لإيجاد قيمة س، أضف ٣ إلى كلا الطّرفين.</p></div>
+            <div class="ds-card"><p class="ds-body">ب) لإيجاد قيمة س، أضف ٧ إلى كلا الطّرفين.</p></div>
+            <div class="ds-card"><p class="ds-body">جـ) لإيجاد قيمة س، اجمع العددين ٣ و ٧.</p></div>
+            <div class="ds-card ds-card--green"><p class="ds-body"><strong>د) لإيجاد قيمة س، اطرح ٣ من كلا الطّرفين. ✓</strong></p></div>
+          </div>
+          <div class="math-box green" data-step="2">خاصّيّة الطّرح في المساواة ← الإجابة: د ✓</div>
+        </div>
+      </div>`),
+
+    // 20 — مراجعة تراكمية (٤٠ – ٤٢)
+    wrapSlide("٢٠ — مراجعة تراكميّة (٤٠ – ٤٢)", `
+      ${header("مراجعة تراكميّة (الأسئلة ٤٠ – ٤٢)", "صفحة ١٠٨")}
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-col" style="gap:18px; justify-content:space-between;">
+          <div class="ds-exercise" data-step="1">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٤٠</span><span class="ds-exercise__topic">أعمار (الدرس ٣-١)</span></div>
+            <p class="ds-body">يزيد عُمر سالم على عُمر سليمان (ع) بـ ١١ سنة. اكتب عبارةً جبريّةً لعُمر سالم.</p>
+            <div class="math-box green" style="margin-top:8px;">ع + ١١ ✓</div>
+          </div>
+
+          <div class="ds-exercise" data-step="2">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٤١</span><span class="ds-exercise__topic">جبر (الدرس ٢-٨)</span></div>
+            <p class="ds-body">أوجد ناتج: <strong>−٢٤ ÷ (−٤)</strong> (سالب ÷ سالب = موجب)</p>
+            <div class="math-box green" style="margin-top:8px;">= ٦ ✓</div>
+          </div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="3">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤٢</span><span class="ds-exercise__topic">جبر — نمط القراءة (الدرس ٢-٧)</span></div>
+          <div class="ds-grid ds-grid--2" style="gap:16px; align-items:center;">
+            <div class="ds-table-wrap">
+              <table class="ds-table">
+                <thead><tr><th>السّاعة</th><th>عدد الصّفحات</th></tr></thead>
+                <tbody>
+                  <tr><td>١</td><td>١١</td></tr>
+                  <tr><td>٢</td><td>١٣ (+٢)</td></tr>
+                  <tr><td>٣</td><td>١٦ (+٣)</td></tr>
+                  <tr><td>٤</td><td>٢٠ (+٤)</td></tr>
+                  <tr><td>٥</td><td>٢٥ (+٥)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ds-card ds-card--soft">
+              <p class="ds-body">• السّاعة ٦: ٢٥ + ٦ = ٣١</p>
+              <p class="ds-body">• السّاعة ٧: ٣١ + ٧ = ٣٨</p>
+              <p class="ds-body">• السّاعة ٨: ٣٨ + ٨ = <strong>٤٦</strong></p>
+            </div>
+          </div>
+          <div class="math-box green">في السّاعة رقم ٨ يقرأ فيصل ٤٦ صفحةً ✓</div>
+        </div>
+      </div>`),
+
+    // 21 — الاستعداد للدرس اللاحق: ٤٣ و ٤٤
+    wrapSlide("٢١ — الاستعداد للدّرس اللّاحق (٤٣ – ٤٤)", `
+      ${header("الاستعداد للدّرس اللّاحق — أوجد ناتج القسمة (٤٣ – ٤٤)", "صفحة ١٠٨", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤٣</span><span class="ds-body" style="font-weight:900;">١٥,٦ ÷ ١٣</span></div>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: 44px 26px 40px 40px 20px 40px;">
+              <div></div><div></div><div></div><div class="digit-cell hl-green">١</div><div class="digit-cell comma">٫</div><div class="digit-cell hl-green">٢</div>
+              <div class="digit-cell">١٣</div><div class="digit-cell">÷</div><div class="digit-cell div-left">١</div><div class="digit-cell div-top">٥</div><div class="digit-cell comma div-top">٫</div><div class="digit-cell div-top">٦</div>
+              <div></div><div class="digit-cell op">−</div><div class="digit-cell">١</div><div class="digit-cell">٣</div><div></div><div></div>
+              <div class="digit-line"></div>
+              <div></div><div></div><div></div><div class="digit-cell">٢</div><div></div><div class="digit-cell">٦</div>
+              <div></div><div class="digit-cell op">−</div><div></div><div class="digit-cell">٢</div><div></div><div class="digit-cell">٦</div>
+              <div class="digit-line"></div>
+              <div></div><div></div><div></div><div class="digit-cell">٠</div><div></div><div class="digit-cell">٠</div>
+            </div>
+          </div>
+          <div class="math-box green">١٥,٦ ÷ ١٣ = ١,٢ ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤٤</span><span class="ds-body" style="font-weight:900;">٨,٨٤ ÷ ٣,٤ &nbsp;(نضرب في ١٠ ← ٨٨,٤ ÷ ٣٤)</span></div>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: 44px 26px 40px 40px 20px 40px;">
+              <div></div><div></div><div></div><div class="digit-cell hl-green">٢</div><div class="digit-cell comma">٫</div><div class="digit-cell hl-green">٦</div>
+              <div class="digit-cell">٣٤</div><div class="digit-cell">÷</div><div class="digit-cell div-left">٨</div><div class="digit-cell div-top">٨</div><div class="digit-cell comma div-top">٫</div><div class="digit-cell div-top">٤</div>
+              <div></div><div class="digit-cell op">−</div><div class="digit-cell">٦</div><div class="digit-cell">٨</div><div></div><div></div>
+              <div class="digit-line"></div>
+              <div></div><div></div><div class="digit-cell">٢</div><div class="digit-cell">٠</div><div></div><div class="digit-cell">٤</div>
+              <div></div><div class="digit-cell op">−</div><div class="digit-cell">٢</div><div class="digit-cell">٠</div><div></div><div class="digit-cell">٤</div>
+              <div class="digit-line"></div>
+              <div></div><div></div><div></div><div class="digit-cell">٠</div><div></div><div class="digit-cell">٠</div>
+            </div>
+          </div>
+          <div class="math-box green">٨,٨٤ ÷ ٣,٤ = ٢,٦ ✓</div>
+        </div>
+      </div>`),
+
+    // 22 — الاستعداد للدرس اللاحق: ٤٥ و ٤٦ والختام
+    wrapSlide("٢٢ — الاستعداد للدّرس اللّاحق (٤٥ – ٤٦) والختام", `
+      ${header("الاستعداد للدّرس اللّاحق (٤٥ – ٤٦) — وختام الدّرس", "صفحة ١٠٨", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2" style="gap:24px; align-items:stretch;">
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="1">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤٥</span><span class="ds-body" style="font-weight:900;">٧٥,٢٥ ÷ ٠,٢٥ &nbsp;(× ١٠٠ ← ٧٥٢٥ ÷ ٢٥)</span></div>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: 42px 24px 38px 38px 38px 38px;">
+              <div></div><div></div><div></div><div class="digit-cell hl-green" style="width:38px;height:38px;">٣</div><div class="digit-cell hl-green" style="width:38px;height:38px;">٠</div><div class="digit-cell hl-green" style="width:38px;height:38px;">١</div>
+              <div class="digit-cell" style="width:42px;height:38px;">٢٥</div><div class="digit-cell" style="width:24px;height:38px;">÷</div><div class="digit-cell div-left" style="width:38px;height:38px;">٧</div><div class="digit-cell div-top" style="width:38px;height:38px;">٥</div><div class="digit-cell div-top" style="width:38px;height:38px;">٢</div><div class="digit-cell div-top" style="width:38px;height:38px;">٥</div>
+              <div></div><div class="digit-cell op" style="width:24px;height:38px;">−</div><div class="digit-cell" style="width:38px;height:38px;">٧</div><div class="digit-cell" style="width:38px;height:38px;">٥</div><div></div><div></div>
+              <div class="digit-line"></div>
+              <div></div><div></div><div></div><div></div><div class="digit-cell" style="width:38px;height:38px;">٢</div><div class="digit-cell" style="width:38px;height:38px;">٥</div>
+              <div></div><div class="digit-cell op" style="width:24px;height:38px;">−</div><div></div><div></div><div class="digit-cell" style="width:38px;height:38px;">٢</div><div class="digit-cell" style="width:38px;height:38px;">٥</div>
+            </div>
+          </div>
+          <div class="math-box green">= ٣٠١ ✓</div>
+        </div>
+
+        <div class="ds-exercise ds-col" style="justify-content:space-between;" data-step="2">
+          <div class="ds-exercise__header"><span class="ds-exercise__number">٤٦</span><span class="ds-body" style="font-weight:900;">٠,٧٦ ÷ ٠,٥ &nbsp;(× ١٠ ← ٧,٦ ÷ ٥)</span></div>
+          <div class="calc-wrapper">
+            <div class="digit-grid" style="grid-template-columns: 38px 24px 38px 20px 38px 38px;">
+              <div></div><div></div><div class="digit-cell hl-green" style="width:38px;height:38px;">١</div><div class="digit-cell comma" style="height:38px;">٫</div><div class="digit-cell hl-green" style="width:38px;height:38px;">٥</div><div class="digit-cell hl-green" style="width:38px;height:38px;">٢</div>
+              <div class="digit-cell" style="width:38px;height:38px;">٥</div><div class="digit-cell" style="width:24px;height:38px;">÷</div><div class="digit-cell div-left" style="width:38px;height:38px;">٧</div><div class="digit-cell comma div-top" style="height:38px;">٫</div><div class="digit-cell div-top" style="width:38px;height:38px;">٦</div><div class="digit-cell div-top" style="width:38px;height:38px;">٠</div>
+              <div></div><div class="digit-cell op" style="width:24px;height:38px;">−</div><div class="digit-cell" style="width:38px;height:38px;">٥</div><div></div><div></div><div></div>
+              <div class="digit-line"></div>
+              <div></div><div></div><div class="digit-cell" style="width:38px;height:38px;">٢</div><div></div><div class="digit-cell" style="width:38px;height:38px;">٦</div><div></div>
+              <div></div><div class="digit-cell op" style="width:24px;height:38px;">−</div><div class="digit-cell" style="width:38px;height:38px;">٢</div><div></div><div class="digit-cell" style="width:38px;height:38px;">٥</div><div></div>
+            </div>
+          </div>
+          <div class="math-box green">= ١,٥٢ ✓</div>
+        </div>
+      </div>
+
+      <div class="ds-card ds-card--green ds-center ds-grow" style="justify-content:center;" data-step="3">
+        <h2 class="ds-heading" style="color:var(--ds-green-dark);">أحسنت! أتممت الدّرس ٣ - ٢ : معادلات الجمع والطّرح بنجاح</h2>
+        <p class="ds-body">أنت مستعدّ الآن للدّرس ٣ - ٣ : <strong>معادلات الضّرب</strong>.</p>
+      </div>`)
+  ];
+
+  // CRC32 + PKZIP Store Builder (يدعم أسماء الملفات العربية UTF-8 بدون مكتبات خارجية)
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function makeZip(entries) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const item of entries) {
+      const nameB = enc.encode(item.name);
+      const dataB = enc.encode(item.content);
+      const crc = crc32(dataB);
+
+      const lh = new ArrayBuffer(30 + nameB.length);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, dataB.length, true);
+      lv.setUint32(22, dataB.length, true);
+      lv.setUint16(26, nameB.length, true);
+      lv.setUint16(28, 0, true);
+      new Uint8Array(lh, 30).set(nameB);
+
+      const ch = new ArrayBuffer(46 + nameB.length);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, dataB.length, true);
+      cv.setUint32(24, dataB.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      new Uint8Array(ch, 46).set(nameB);
+
+      localParts.push(new Uint8Array(lh), dataB);
+      centralParts.push(new Uint8Array(ch));
+      offset += 30 + nameB.length + dataB.length;
+    }
+
+    const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: "application/zip" });
+  }
+
+  document.getElementById("dlBtn").addEventListener("click", () => {
+    const entries = [
+      { name: "player.html", content: buildPlayerHtml() },
+      { name: "slide-kit.css", content: SLIDE_KIT_CSS },
+      { name: "slide-kit.js", content: SLIDE_KIT_JS },
+      {
+        name: "index_entry.json",
+        content: JSON.stringify({
+          folder: FOLDER_NAME,
+          title: "الفصل ٣ : الجبر — ٣-٢ معادلات الجمع والطّرح (ص ١٠٣–١٠٨)",
+          slides: SLIDE_FILES
+        }, null, 2)
+      }
+    ];
+    SLIDE_FILES.forEach((fname, i) => entries.push({ name: fname, content: SLIDES_CONTENT[i] }));
+
+    const blob = makeZip(entries);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ch3_L2_addition_subtraction_equations_slides.zip";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    document.getElementById("log").textContent = "تم إنشاء وتنزيل الحزمة بنجاح (" + entries.length + " ملفاً).";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهارات التفكير العليا — ٤٥ و٤٦</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 40px; --ds-text-xl: 50px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 40px 72px; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill { font-size: 30px; padding: 8px 24px; min-height: 50px; }
+  .ds-slide-header { margin-bottom: 14px; }
+  .ds-slide-footer { padding-top: 12px; font-size: 30px; color: #526779; }
+  .ds-slide-header__section { font-size: 30px; }
+  .eq { display: inline-flex; align-items: center; justify-content: center; gap: 6px; direction: rtl; font-weight: 800; font-size: 30px; flex-wrap: wrap; }
+  .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; min-width: 1.15em; margin-inline: 2px; font-weight: 800; font-size: 30px; }
+  .fr > span:first-child { border-bottom: 3px solid currentColor; padding: 0 4px 2px; width: 100%; text-align: center; }
+  .fr > span:last-child { padding: 2px 4px 0; width: 100%; text-align: center; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div class="ds-slide-header__section"><span>الدرس ١-٣ — ص ٢٧</span></div>
+        <span class="ds-pill ds-pill--red">مهارات التفكير العليا (٤٥ – ٤٦)</span>
+      </header>
+      <div class="ds-col ds-grow" style="gap:20px;">
+        <div class="ds-card" style="padding:20px 28px;">
+          <div class="ds-row" style="gap:14px; margin-bottom:14px;">
+            <span class="ds-exercise__number" style="width:48px;height:48px;font-size:30px;">٤٥</span>
+            <p class="ds-body" style="font-size:31px; font-weight:800;"><strong>اكتشف الخطأ:</strong> قام سمير وأنس بإيجاد ناتج ضرب ٢<span class="fr"><span>١</span><span>٢</span></span> في ٣<span class="fr"><span>١</span><span>٤</span></span>، فأيهما على صواب؟ وضّح إجابتك.</p>
+          </div>
+          <div class="ds-grid ds-grid--2" style="gap:20px;">
+            <div class="ds-card ds-card--soft" style="padding:16px 20px; text-align:center;">
+              <div style="font-weight:900; color:var(--ds-blue-dark); margin-bottom:8px;">أنس</div>
+              <div class="eq">٢<span class="fr"><span>١</span><span>٢</span></span> × ٣<span class="fr"><span>١</span><span>٤</span></span> = <span class="fr"><span>٥</span><span>٢</span></span> × <span class="fr"><span>١٣</span><span>٤</span></span> = <span class="fr"><span>٦٥</span><span>٨</span></span> = ٨<span class="fr"><span>١</span><span>٨</span></span></div>
+            </div>
+            <div class="ds-card ds-card--soft" style="padding:16px 20px; text-align:center;">
+              <div style="font-weight:900; color:var(--ds-blue-dark); margin-bottom:8px;">سمير</div>
+              <div class="eq">٢<span class="fr"><span>١</span><span>٢</span></span> × ٣<span class="fr"><span>١</span><span>٤</span></span> = ٢×٣ + <span class="fr"><span>١</span><span>٢</span></span>×<span class="fr"><span>١</span><span>٤</span></span> = ٦<span class="fr"><span>١</span><span>٨</span></span></div>
+            </div>
+          </div>
+          <div class="rv ds-card ds-card--green" data-k="1" style="padding:14px 22px; margin-top:14px; font-size:30px;">
+            <strong style="color:var(--ds-green-dark);">أنس على صواب ✓</strong> — لأنه حوّل العددين الكسريين إلى كسرين غير فعليين قبل الضرب. أما سمير فضرب الصحيح بالصحيح والكسر بالكسر وأغفل نواتج الضرب الجزئية (٢×<span class="fr"><span>١</span><span>٤</span></span> + ٣×<span class="fr"><span>١</span><span>٢</span></span> = ٢).
+          </div>
+        </div>
+        <div class="ds-card" style="padding:20px 28px;">
+          <div class="ds-row" style="gap:14px; margin-bottom:12px;">
+            <span class="ds-exercise__number" style="width:48px;height:48px;font-size:30px;">٤٦</span>
+            <p class="ds-body" style="font-size:31px; font-weight:800;"><strong>مسألة مفتوحة:</strong> اختر كسرين بحيث يكون ناتج ضربهما أكبر من <span class="fr"><span>١</span><span>٢</span></span> وأصغر من ١، واستعمل خط الأعداد لتبرير إجابتك.</p>
+          </div>
+          <div class="rv" data-k="2">
+            <div class="eq" style="margin-bottom:10px; color:var(--ds-green-dark);">مثال: <span class="fr"><span>٣</span><span>٤</span></span> × <span class="fr"><span>٤</span><span>٥</span></span> = <span class="fr"><span>١٢</span><span>٢٠</span></span> = <span class="fr"><span>٣</span><span>٥</span></span> = ٠٫٦</div>
+            <svg width="100%" height="120" viewBox="0 0 1200 120" style="display:block; margin:0 auto; max-width:1100px;">
+              <line x1="100" y1="55" x2="1100" y2="55" stroke="#173F70" stroke-width="5"/>
+              <polygon points="100,55 122,42 122,68" fill="#173F70"/>
+              <polygon points="1100,55 1078,42 1078,68" fill="#173F70"/>
+              <line x1="1000" y1="38" x2="1000" y2="72" stroke="#173F70" stroke-width="4"/>
+              <text x="1000" y="108" font-size="30" font-weight="800" fill="#172536" text-anchor="middle" font-family="Cairo,sans-serif">٠</text>
+              <line x1="600" y1="38" x2="600" y2="72" stroke="#173F70" stroke-width="4"/>
+              <text x="600" y="108" font-size="30" font-weight="800" fill="#172536" text-anchor="middle" font-family="Cairo,sans-serif">٠٫٥</text>
+              <line x1="200" y1="38" x2="200" y2="72" stroke="#173F70" stroke-width="4"/>
+              <text x="200" y="108" font-size="30" font-weight="800" fill="#172536" text-anchor="middle" font-family="Cairo,sans-serif">١</text>
+              <circle cx="520" cy="55" r="12" fill="#D94D4D"/>
+              <text x="520" y="30" font-size="30" font-weight="900" fill="#D94D4D" text-anchor="middle" font-family="Cairo,sans-serif">٠٫٦</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الثاني المتوسط</span>
+        <span>مهارات التفكير العليا</span>
+        <span class="ds-slide-footer__page">٢٢</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  "use strict";
+  var W=1920,H=1080,slideEl=document.querySelector(".slide");
+  function fit(){slideEl.style.transform="scale("+Math.min(window.innerWidth/W,window.innerHeight/H)+")";}
+  window.addEventListener("resize",fit);fit();
+  function send(msg){try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},msg),"*");}catch(e){}}
+  var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK=els.reduce(function(m,el){return Math.max(m,Number(el.dataset.k)||0);},0);
+  var step=0;
+  function apply(){els.forEach(function(el){el.classList.toggle("on",(Number(el.dataset.k)||0)<=step);});send({type:"state",step:step});}
+  function meta(){send({type:"meta",steps:maxK+1,title:document.title});}
+  window.addEventListener("message",function(e){
+    var d=e.data;if(!d||d.source!=="mathslides-player")return;
+    if(d.verb==="hello"){meta();apply();}
+    else if(d.verb==="next"){if(step<maxK){step++;apply();}}
+    else if(d.verb==="prev"){if(step>0){step--;apply();}}
+    else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();}
+    else if(d.verb==="reset"){step=0;apply();}
+  });
+  var last=0;
+  function act(){var n=Date.now();if(n-last<200)return;last=n;send({type:"activity"});}
+  ["mousemove","pointerdown","keydown","wheel","touchstart"].forEach(function(ev){window.addEventListener(ev,act,{passive:true});});
+  meta();apply();
+})();
+</script>
+</body>
+</html>

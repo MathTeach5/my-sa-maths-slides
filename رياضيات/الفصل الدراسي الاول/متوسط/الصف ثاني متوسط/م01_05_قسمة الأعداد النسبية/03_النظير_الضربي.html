@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النظير الضربي ومقلوب العدد</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 34px;
+    --ds-text-lg: 40px; --ds-text-xl: 50px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 56px 80px; }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill, .ds-slide-header__section, .ds-slide-footer { font-size: 30px !important; }
+  .ds-pill { min-height: 48px; padding: 6px 26px; }
+  .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 8px; font-weight: 800; }
+  .fr > span:first-child { border-bottom: 4px solid currentColor; padding: 0 12px 4px; }
+  .fr > span:last-child { padding: 4px 12px 0; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:28px;">
+        <div class="ds-slide-header__section"><span class="ds-pill ds-pill--blue">مفهوم أساسي</span><span>خاصية النظير الضربي</span></div>
+        <span class="ds-pill ds-pill--teal">درس ١-٤</span>
+      </header>
+      <div class="ds-col ds-grow" style="gap:34px;">
+        <div class="ds-definition" style="font-size:35px;line-height:1.7;">
+          <span class="ds-definition__term" style="font-size:40px;">النظير الضربي (مقلوب العدد)</span>
+          <p>إذا كان ناتج ضرب عددين يساوي <strong>١</strong>، فإن كلاً منهما يُسمى <span class="ds-highlight">نظيراً ضربياً</span> أو <span class="ds-highlight">مقلوباً</span> للعدد الآخر.</p>
+        </div>
+        <div class="rv" data-k="1">
+          <div class="ds-card ds-card--cream" style="border-width:3px;padding:34px;">
+            <h3 class="ds-card__title" style="font-size:36px;color:var(--ds-blue-dark);">التعبير اللفظي:</h3>
+            <p style="font-size:35px;font-weight:800;text-align:center;color:var(--ds-ink);">ناتج ضرب العدد في نظيره الضربي يساوي ١.</p>
+          </div>
+        </div>
+        <div class="rv" data-k="2">
+          <div class="ds-grid ds-grid--2" style="gap:32px;">
+            <div class="ds-card ds-card--teal" style="text-align:center;padding:34px;">
+              <h3 class="ds-card__title" style="font-size:34px;color:var(--ds-teal-dark);">مثال بالأعداد</h3>
+              <div style="font-size:48px;font-weight:900;margin-top:16px;">
+                <span class="fr"><span>٣</span><span>٤</span></span> × <span class="fr"><span>٤</span><span>٣</span></span> = ١
+              </div>
+              <p style="font-size:30px;color:var(--ds-ink-soft);margin-top:14px;">كذلك ٦ وَ <span class="fr"><span>١</span><span>٦</span></span> نظيران ضربيان</p>
+            </div>
+            <div class="ds-card ds-card--soft" style="text-align:center;padding:34px;">
+              <h3 class="ds-card__title" style="font-size:34px;color:var(--ds-blue-dark);">مثال بالجبر</h3>
+              <div style="font-size:48px;font-weight:900;margin-top:16px;">
+                <span class="fr"><span>أ</span><span>ب</span></span> × <span class="fr"><span>ب</span><span>أ</span></span> = ١
+              </div>
+              <p style="font-size:30px;color:var(--ds-ink-soft);margin-top:14px;">حيث أ، ب ≠ ٠</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>قسمة الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">ص ٢٩</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){"use strict";var STEP_MS=200,W=1920,H=1080;var slideEl=document.querySelector(".slide");function fit(){var s=Math.min(window.innerWidth/W,window.innerHeight/H);slideEl.style.transform="scale("+s+")";}window.addEventListener("resize",fit);fit();function send(msg){try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},msg),"*");}catch(e){}}var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]"));var maxK=els.reduce(function(m,el){return Math.max(m,Number(el.dataset.k)||0);},0);var step=0;function apply(){els.forEach(function(el){el.classList.toggle("on",(Number(el.dataset.k)||0)<=step);});send({type:"state",step:step});}function meta(){send({type:"meta",steps:maxK+1,title:document.title});}window.addEventListener("message",function(e){var d=e.data;if(!d||d.source!=="mathslides-player")return;if(d.verb==="hello"){meta();apply();}else if(d.verb==="next"){if(step<maxK){step++;apply();}}else if(d.verb==="prev"){if(step>0){step--;apply();}}else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();}else if(d.verb==="reset"){step=0;apply();}});var last=0;function activity(){var n=Date.now();if(n-last<STEP_MS)return;last=n;send({type:"activity"});}["mousemove","pointerdown","keydown","wheel","touchstart"].forEach(function(ev){window.addEventListener(ev,activity,{passive:true});});meta();apply();})();
+</script>
+</body>
+</html>

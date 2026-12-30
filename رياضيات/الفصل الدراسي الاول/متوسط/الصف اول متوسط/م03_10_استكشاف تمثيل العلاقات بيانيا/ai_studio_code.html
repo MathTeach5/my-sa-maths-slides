@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>مولّد حزمة ZIP — استكشاف ٣-٧ : تمثيل العلاقات بيانيّاً</title>
+  <style>
+    body { font-family: "Cairo", Tahoma, sans-serif; background: #101B28; color: #EEF3F6; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; }
+    .box { max-width: 880px; background: #172536; border: 1px solid #2f4a68; border-radius: 20px; padding: 34px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    h1 { color: #56B9B2; margin-top: 0; font-size: 28px; }
+    p { line-height: 1.8; font-size: 18px; color: #cbd5e1; }
+    button { background: #56B9B2; color: #073D43; border: none; border-radius: 12px; padding: 16px 34px; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer; margin-top: 14px; }
+    button:hover { filter: brightness(1.08); }
+    #log { margin-top: 16px; font-size: 16px; color: #93c5fd; }
+    .list { text-align: right; background: #101B28; border: 1px solid #24374d; border-radius: 12px; padding: 16px 22px; margin-top: 18px; font-size: 15px; color: #cbd5e1; columns: 2; column-gap: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>مولّد حزمة شرائح: استكشاف ٣ - ٧ تمثيل العلاقات بيانيّاً (ص ١٢٨)</h1>
+    <p>يحتوي الملف المضغوط على ٨ شرائح متوافقة مع <code>design-system.css</code>، وملف <code>player.html</code>، و<code>slide-kit.css</code>، و<code>slide-kit.js</code>، و<code>index_entry.json</code>.</p>
+    <button id="dlBtn">تنزيل ملف ZIP للشرائح (١٢ ملفاً)</button>
+    <div id="log"></div>
+    <div class="list">
+      <div>• player.html</div>
+      <div>• slide-kit.css</div>
+      <div>• slide-kit.js</div>
+      <div>• index_entry.json</div>
+      <div>• 01_العنوان_وفكرة_الدرس.html</div>
+      <div>• 02_النشاط_تشكيل_المستطيلات_والجدول.html</div>
+      <div>• 03_حلل_النتائج_1_و_2.html</div>
+      <div>• 04_حلل_النتائج_3_العرض_المجهول.html</div>
+      <div>• 05_حلل_النتائج_4_التمثيل_البياني.html</div>
+      <div>• 06_حلل_النتائج_5_و_6_قراءة_التمثيل.html</div>
+      <div>• 07_حلل_النتائج_7_خمن_المقارنة.html</div>
+      <div>• 08_ملخص_الاستكشاف_والختام.html</div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  const FOLDER_NAME = "استكشاف ٣ - ٧ تمثيل العلاقات بيانيا";
+
+  const SLIDE_FILES = [
+    "01_العنوان_وفكرة_الدرس.html",
+    "02_النشاط_تشكيل_المستطيلات_والجدول.html",
+    "03_حلل_النتائج_1_و_2.html",
+    "04_حلل_النتائج_3_العرض_المجهول.html",
+    "05_حلل_النتائج_4_التمثيل_البياني.html",
+    "06_حلل_النتائج_5_و_6_قراءة_التمثيل.html",
+    "07_حلل_النتائج_7_خمن_المقارنة.html",
+    "08_ملخص_الاستكشاف_والختام.html"
+  ];
+
+  const SLIDE_KIT_CSS = `/* قواعد مكمّلة لـ design-system.css: مقاس 1920x1080 وضمان أقل حجم خط 30px */
+:root {
+  --ds-ink: #172536;
+  --ds-ink-soft: #405266;
+  --ds-paper: #FFFFFF;
+  --ds-canvas: #EEF3F6;
+  --ds-line: #D8E1E8;
+  --ds-teal: #159A98;
+  --ds-teal-dark: #087B7D;
+  --ds-teal-soft: #E2F4F2;
+  --ds-sky: #BFE8F5;
+  --ds-sky-soft: #EFF9FC;
+  --ds-blue: #245A91;
+  --ds-blue-dark: #173F70;
+  --ds-blue-soft: #EAF2FA;
+  --ds-green: #75A92D;
+  --ds-green-dark: #4F7F20;
+  --ds-green-soft: #EFF6E5;
+  --ds-red: #D94D4D;
+  --ds-red-soft: #FCECEC;
+  --ds-gold: #E6B84A;
+  --ds-gold-soft: #FFF6D9;
+  --ds-cream: #FFFBEF;
+  --ds-primary: var(--ds-blue);
+  --ds-primary-dark: var(--ds-blue-dark);
+  --ds-accent: var(--ds-teal);
+  --ds-font-ar: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --ds-text-xs: 30px;
+  --ds-text-sm: 30px;
+  --ds-text-md: 32px;
+  --ds-text-lg: 38px;
+  --ds-text-xl: 44px;
+  --ds-text-display: 64px;
+}
+
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #ffffff; font-family: var(--ds-font-ar); direction: rtl; }
+.deck { width: 100vw; height: 100vh; padding: 0 !important; gap: 0 !important; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: #ffffff; }
+.slide { width: 1920px !important; height: 1080px !important; aspect-ratio: auto !important; flex-shrink: 0; transform-origin: center center; box-shadow: none !important; font-size: 32px !important; }
+.slide__content { padding: 38px 64px !important; gap: 14px; }
+.ds-slide-header { margin-bottom: 2px !important; }
+.ds-pill { font-size: 30px !important; padding: 8px 20px !important; min-height: 46px; }
+.ds-eyebrow, .ds-small, .ds-card__title, .ds-body, .ds-table, .ds-table th, .ds-table td,
+.ds-bullet-list li, .ds-callout, .ds-rule, .ds-rule__label, .ds-warning, .ds-note,
+.ds-definition, .ds-definition__term, .ds-example__heading, .ds-example__header,
+.ds-exercise__topic, .ds-exercise__number, .ds-solution__label, .ds-step__number,
+.ds-step__body, .ds-image-placeholder, .ds-visual-panel__caption,
+p, li, td, th, span, div { font-size: max(30px, 1em); }
+.ds-title { font-size: 42px !important; }
+.ds-title--display { font-size: 62px !important; }
+.ds-heading { font-size: 36px !important; }
+.ds-subtitle { font-size: 32px !important; }
+.ds-card { padding: 16px 22px !important; }
+.ds-exercise { padding: 16px 22px !important; }
+.ds-table th, .ds-table td { padding: 8px 14px !important; font-size: 30px !important; }
+
+.math-box { background: var(--ds-blue-soft); border: 2px solid var(--ds-blue); border-radius: 18px; padding: 10px 20px; font-size: 32px; font-weight: 800; text-align: center; color: var(--ds-blue-dark); }
+.math-box.right { text-align: right; }
+.math-box.green { background: var(--ds-green-soft); border-color: var(--ds-green); color: var(--ds-green-dark); }
+.math-box.teal { background: var(--ds-teal-soft); border-color: var(--ds-teal); color: var(--ds-teal-dark); }
+.math-box.red { background: var(--ds-red-soft); border-color: var(--ds-red); color: var(--ds-red); }
+
+.rtl-flow { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+/* تمثيل الخانات العمودي */
+.calc-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 2px solid var(--ds-line); border-radius: 22px; padding: 12px 18px; gap: 6px; }
+.digit-grid { display: grid; direction: ltr; gap: 4px 6px; align-items: center; justify-items: center; }
+.digit-cell { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 38px !important; font-weight: 800; border-radius: 10px; }
+.digit-cell.op { color: var(--ds-red); font-size: 38px !important; }
+.digit-cell.carry { height: 34px; font-size: 30px !important; color: var(--ds-red); background: var(--ds-red-soft); border-radius: 12px; min-width: 36px; }
+.digit-cell.hl-green { background: var(--ds-green-soft); border: 2px solid var(--ds-green); color: var(--ds-green-dark); }
+.digit-cell.comma { width: 20px; color: var(--ds-red); }
+.digit-line { grid-column: 1 / -1; width: 100%; height: 4px; background: var(--ds-ink); margin: 3px 0; }
+
+[data-step] { transition: opacity 0.3s ease, transform 0.3s ease; }
+[data-step].is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+`;
+
+  const SLIDE_KIT_JS = `(function () {
+  "use strict";
+  var currentStep = 0;
+  var totalSteps = 1;
+  function fit() {
+    var slide = document.querySelector(".slide");
+    if (!slide) return;
+    slide.style.transform = "scale(" + Math.min(window.innerWidth / 1920, window.innerHeight / 1080) + ")";
+  }
+  function scanSteps() {
+    var nodes = document.querySelectorAll("[data-step]");
+    var max = 0;
+    nodes.forEach(function (el) { var n = parseInt(el.getAttribute("data-step"), 10) || 0; if (n > max) max = n; });
+    totalSteps = max + 1;
+    return nodes;
+  }
+  function send(type, payload) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage(Object.assign({ source: "mathslides-slide", type: type }, payload), "*");
+    }
+  }
+  function applyStep() {
+    var nodes = scanSteps();
+    nodes.forEach(function (el) {
+      var n = parseInt(el.getAttribute("data-step"), 10) || 0;
+      if (n <= currentStep) el.classList.remove("is-hidden");
+      else el.classList.add("is-hidden");
+    });
+    send("state", { step: currentStep });
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "next" && currentStep < totalSteps - 1) { currentStep++; applyStep(); }
+    else if (d.verb === "prev" && currentStep > 0) { currentStep--; applyStep(); }
+    else if (d.verb === "reset") { currentStep = 0; applyStep(); }
+    else if (d.verb === "goto") { currentStep = Math.max(0, Math.min(totalSteps - 1, d.step | 0)); applyStep(); }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); if (currentStep < totalSteps - 1) { currentStep++; applyStep(); } }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); if (currentStep > 0) { currentStep--; applyStep(); } }
+  });
+  window.addEventListener("resize", fit);
+  window.addEventListener("DOMContentLoaded", function () {
+    fit(); scanSteps();
+    var p = new URLSearchParams(window.location.search);
+    currentStep = p.get("step") === "all" ? totalSteps - 1 : 0;
+    send("meta", { steps: totalSteps });
+    applyStep();
+  });
+})();
+`;
+
+  function buildPlayerHtml() {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشغّل الدرس — استكشاف ٣ - ٧ تمثيل العلاقات بيانيّاً</title>
+<style>
+  :root { --ink:#EEF3F6; --bg:#101B28; --bar:#172536; --accent:#56B9B2; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"Cairo","IBM Plex Sans Arabic",Tahoma,sans-serif; display:flex; flex-direction:column; overflow:hidden; }
+  header { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:10px 18px; background:var(--bar); border-bottom:1px solid #24374d; }
+  header h1 { font-size:17px; margin:0; font-weight:800; }
+  header .meta { color:#8FA6BC; font-size:13px; }
+  .spacer { flex:1; }
+  button, select { background:#22374e; color:var(--ink); border:1px solid #2f4a68; border-radius:10px; padding:8px 16px; font:inherit; font-size:14px; cursor:pointer; }
+  button:hover { background:#2c4560; }
+  button:disabled { opacity:.4; cursor:default; }
+  button.primary { background:var(--accent); color:#073D43; font-weight:800; border:none; }
+  #stage { flex:1; display:grid; place-items:center; padding:12px; }
+  #frameBox { position:relative; width:min(100%, calc((100vh - 130px) * 16 / 9)); aspect-ratio:16/9; background:#fff; border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.45); overflow:hidden; }
+  iframe { width:100%; height:100%; border:0; display:block; }
+  footer { display:flex; align-items:center; gap:14px; padding:8px 18px; background:var(--bar); border-top:1px solid #24374d; font-size:13px; color:#8FA6BC; }
+  .progress { flex:1; height:6px; border-radius:99px; background:#22374e; overflow:hidden; }
+  .progress > div { height:100%; background:var(--accent); width:0; transition:width .25s; }
+  .keys span { background:#22374e; border-radius:6px; padding:2px 8px; margin-inline-start:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>مشغّل الدرس — استكشاف ٣ - ٧ : تمثيل العلاقات بيانيّاً (ص ١٢٨)</h1>
+  <span class="meta" id="counter">—</span>
+  <span class="spacer"></span>
+  <select id="jump" title="الانتقال إلى شريحة"></select>
+  <button id="resetBtn">إعادة الشريحة</button>
+  <button id="prevBtn">▸ السابق</button>
+  <button id="nextBtn" class="primary">التالي ◂</button>
+</header>
+<div id="stage"><div id="frameBox"><iframe id="frame" title="slide"></iframe></div></div>
+<footer>
+  <div class="progress"><div id="bar"></div></div>
+  <span class="keys">التنقل: <span>مسافة</span><span>→</span><span>←</span><span>Home</span><span>End</span></span>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var EMBEDDED = ${JSON.stringify(SLIDE_FILES)};
+  var SLIDES = EMBEDDED;
+  var idx = 0, steps = 1, step = 0;
+  var frame = document.getElementById("frame"), counterEl = document.getElementById("counter"),
+      barEl = document.getElementById("bar"), jumpEl = document.getElementById("jump"),
+      nextBtn = document.getElementById("nextBtn"), prevBtn = document.getElementById("prevBtn");
+  function post(verb, extra) { frame.contentWindow.postMessage(Object.assign({ source: "mathslides-player", verb: verb }, extra || {}), "*"); }
+  function load() { frame.src = SLIDES[idx]; steps = 1; step = 0; }
+  function update() {
+    counterEl.textContent = "شريحة " + (idx + 1) + " من " + SLIDES.length + " — خطوة " + (step + 1) + " من " + steps;
+    barEl.style.width = (((idx + (steps > 1 ? step / (steps - 1) : 0)) / SLIDES.length) * 100) + "%";
+    jumpEl.value = String(idx);
+    prevBtn.disabled = (idx === 0 && step === 0);
+    nextBtn.disabled = (idx === SLIDES.length - 1 && step === steps - 1);
+  }
+  function next() { if (step < steps - 1) post("next"); else if (idx < SLIDES.length - 1) { idx++; load(); } }
+  function prev() { if (step > 0) post("prev"); else if (idx > 0) { idx--; load(); } }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-slide") return;
+    if (d.type === "meta") { steps = Math.max(1, d.steps | 0); if (step >= steps) step = steps - 1; update(); }
+    else if (d.type === "state") { step = d.step | 0; update(); }
+  });
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  document.getElementById("resetBtn").addEventListener("click", function () { post("reset"); });
+  jumpEl.addEventListener("change", function () { idx = +this.value; load(); });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === " " || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { idx = 0; load(); }
+    else if (e.key === "End") { idx = SLIDES.length - 1; load(); }
+  });
+  fetch("../index.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var item = j && j.chapters && j.chapters.reduce(function (a, c) { return a.concat(c.items || []); }, [])
+      .filter(function (it) { return it.folder === ${JSON.stringify(FOLDER_NAME)}; })[0];
+    if (item && item.slides && item.slides.length) { SLIDES = item.slides; buildJump(); load(); }
+  }).catch(function () {});
+  function buildJump() {
+    jumpEl.innerHTML = "";
+    SLIDES.forEach(function (f, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = (i + 1) + " — " + f.replace(/\\.html$/, "").replace(/_/g, " ");
+      jumpEl.appendChild(o);
+    });
+  }
+  buildJump(); load(); update();
+})();
+<\/script>
+</body>
+</html>`;
+  }
+
+  function arNum(n) {
+    const map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+    return n.toString().replace(/\d/g, d => map[+d]);
+  }
+
+  // رسم الربع الأول من المستوى الإحداثي (مطابق للكتاب ص ١٢٨)
+  function firstQuadSvg({ points = [], lines = [], guides = [], highlights = [], width = 660, height = 620 }) {
+    const padL = 88, padB = 92, padT = 46, padR = 46;
+    const innerW = width - padL - padR, innerH = height - padT - padB;
+    const maxVal = 13;
+    const sx = innerW / maxVal, sy = innerH / maxVal;
+    const ox = padL, oy = height - padB;
+    const px = (x) => ox + x * sx;
+    const py = (y) => oy - y * sy;
+
+    let grid = "";
+    for (let i = 0; i <= maxVal; i++) {
+      grid += `<line x1="${px(i).toFixed(1)}" y1="${padT}" x2="${px(i).toFixed(1)}" y2="${oy}" stroke="#CBD5E1" stroke-width="1.6" />`;
+      grid += `<line x1="${ox}" y1="${py(i).toFixed(1)}" x2="${px(maxVal).toFixed(1)}" y2="${py(i).toFixed(1)}" stroke="#CBD5E1" stroke-width="1.6" />`;
+    }
+    let ticks = "";
+    for (let i = 2; i <= 12; i += 2) {
+      ticks += `<text x="${px(i).toFixed(1)}" y="${(oy + 34).toFixed(1)}" text-anchor="middle" font-size="30" font-weight="800" fill="#405266">${arNum(i)}</text>`;
+      ticks += `<text x="${(ox - 14).toFixed(1)}" y="${(py(i) + 10).toFixed(1)}" text-anchor="end" font-size="30" font-weight="800" fill="#405266">${arNum(i)}</text>`;
+    }
+
+    let linesSvg = "";
+    lines.forEach((ln) => {
+      linesSvg += `<line x1="${px(ln.x1).toFixed(1)}" y1="${py(ln.y1).toFixed(1)}" x2="${px(ln.x2).toFixed(1)}" y2="${py(ln.y2).toFixed(1)}" stroke="${ln.color || '#245A91'}" stroke-width="5" ${ln.dash ? 'stroke-dasharray="10 6"' : ''} />`;
+      if (ln.label) {
+        linesSvg += `<text x="${px(ln.lx).toFixed(1)}" y="${py(ln.ly).toFixed(1)}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="${ln.color || '#245A91'}">${ln.label}</text>`;
+      }
+    });
+
+    let guidesSvg = "";
+    guides.forEach((g) => {
+      const x1 = px(g.x1), y1 = py(g.y1), x2 = px(g.x2), y2 = py(g.y2), c = g.color || "#D94D4D";
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const ax1 = x2 - 16 * Math.cos(ang - 0.45), ay1 = y2 - 16 * Math.sin(ang - 0.45);
+      const ax2 = x2 - 16 * Math.cos(ang + 0.45), ay2 = y2 - 16 * Math.sin(ang + 0.45);
+      guidesSvg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="4.5" stroke-dasharray="9 6" />`;
+      guidesSvg += `<polygon points="${x2.toFixed(1)},${y2.toFixed(1)} ${ax1.toFixed(1)},${ay1.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)}" fill="${c}" />`;
+    });
+
+    let ptsSvg = "";
+    points.forEach((pt) => {
+      ptsSvg += `<circle cx="${px(pt.x).toFixed(1)}" cy="${py(pt.y).toFixed(1)}" r="9" fill="${pt.color || '#245A91'}" stroke="#fff" stroke-width="2.5" />`;
+    });
+
+    let hlSvg = "";
+    highlights.forEach((h) => {
+      const x = px(h.x), y = py(h.y), c = h.color || "#D94D4D";
+      hlSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${c}" stroke="#fff" stroke-width="3" />`;
+      hlSvg += `<text x="${(x + (h.dx || 16)).toFixed(1)}" y="${(y + (h.dy || -18)).toFixed(1)}" text-anchor="start" direction="rtl" font-size="30" font-weight="900" fill="${c}">${h.label}</text>`;
+    });
+
+    return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="max-height:100%; max-width:100%; width:auto;">
+      <rect x="${ox}" y="${padT}" width="${innerW}" height="${innerH}" fill="#ffffff" stroke="#94A3B8" stroke-width="2" />
+      ${grid}
+      <line x1="${ox}" y1="${oy}" x2="${px(maxVal) + 14}" y2="${oy}" stroke="#172536" stroke-width="4.5" />
+      <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${padT - 14}" stroke="#172536" stroke-width="4.5" />
+      <text x="${px(12) + 8}" y="${oy - 14}" text-anchor="middle" font-size="30" font-weight="900" fill="#173F70">ض</text>
+      <text x="${ox + 22}" y="${padT + 18}" text-anchor="start" font-size="30" font-weight="900" fill="#173F70">ل</text>
+      <text x="${ox + innerW / 2}" y="${height - 14}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70">العرض (سم)</text>
+      <text x="26" y="${padT + innerH / 2}" text-anchor="middle" direction="rtl" font-size="30" font-weight="900" fill="#173F70" transform="rotate(-90, 26, ${padT + innerH / 2})">الطّول (سم)</text>
+      <text x="${ox - 12}" y="${oy + 34}" text-anchor="end" font-size="30" font-weight="900" fill="#172536">٠</text>
+      ${ticks}${linesSvg}${guidesSvg}${ptsSvg}${hlSvg}
+    </svg>`;
+  }
+
+  function wrapSlide(title, bodyHtml, slideMod = "slide--tint") {
+    return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <link rel="stylesheet" href="design-system.css" />
+  <link rel="stylesheet" href="slide-kit.css" />
+  <script defer src="slide-kit.js"><\/script>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide ${slideMod}">
+    <div class="slide__top-band"></div>
+    <div class="slide__side-band"></div>
+    <div class="slide__content">
+      ${bodyHtml}
+    </div>
+  </section>
+</main>
+</body>
+</html>`;
+  }
+
+  function header(title, badgeText, badgeCls = "ds-pill--blue") {
+    return `<header class="ds-slide-header"><h1 class="ds-title">${title}</h1><span class="ds-pill ${badgeCls}">${badgeText}</span></header>`;
+  }
+
+  const TEN_POINTS = [
+    { x: 1, y: 11 }, { x: 2, y: 10 }, { x: 3, y: 9 }, { x: 4, y: 8 }, { x: 5, y: 7 },
+    { x: 6, y: 6 }, { x: 7, y: 5 }, { x: 8, y: 4 }, { x: 9, y: 3 }, { x: 10, y: 2 }
+  ];
+
+  const SLIDES_CONTENT = [
+    // 01 — العنوان وفكرة الدرس
+    wrapSlide("٠١ — استكشاف ٣-٧ : تمثيل العلاقات بيانيّاً", `
+      <div class="ds-grid ds-grid--sidebar ds-grow" style="align-items:center; gap:36px;">
+        <div class="ds-col" style="gap:20px;">
+          <div class="rtl-flow" style="justify-content:flex-start;">
+            <span class="ds-pill ds-pill--blue">استكشاف ٣ - ٧</span>
+            <span class="ds-pill ds-pill--teal">معمل القياس — صفحة ١٢٨</span>
+          </div>
+          <h1 class="ds-title ds-title--display">تمثيل العلاقات بيانيّاً</h1>
+          <div class="ds-card ds-card--green" data-step="1">
+            <div class="ds-card__title" style="color:var(--ds-green-dark);">فكرة الدّرس</div>
+            <p class="ds-body">أمثّل البيانات لأوضّح العلاقة بين بعدي المستطيل ومحيطه.</p>
+          </div>
+          <div class="ds-callout" data-step="2">
+            في هذا المعمل ستدرس العلاقة بين <strong>بُعدي المستطيل</strong> (العرض ض والطّول ل) و<strong>محيطه</strong>.
+          </div>
+        </div>
+        <div class="ds-image-placeholder" style="width:100%; min-height:280px;">
+          رابط الدّرس الرّقميّ (رمز QR)<br>www.ien.edu.sa
+        </div>
+      </div>`, "slide--blue-wash"),
+
+    // 02 — النشاط: تشكيل المستطيلات والجدول
+    wrapSlide("٠٢ — نشاط : تشكيل ١٠ مستطيلات والجدول", `
+      ${header("نشاط — تشكيل ١٠ مستطيلات بأبعاد مختلفة (محيطها ٢٤ سم)", "صفحة ١٢٨", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--2" style="gap:18px;">
+        <div class="ds-card ds-card--soft"><p class="ds-body"><strong>الخطوة ١:</strong> استعمل ١٠ أسلاك مرنة طول كلّ منها <strong>٢٤ سم</strong>، وشكّل ١٠ مستطيلات.</p></div>
+        <div class="ds-card ds-card--teal"><p class="ds-body"><strong>الخطوة ٢:</strong> قِس طول كلّ مستطيل وعرضه لأقرب سنتمتر، وسجّله في الجدول:</p></div>
+      </div>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:center;" data-step="1">
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead><tr><th>المستطيل</th><th>العرض ض (سم)</th><th>الطّول ل (سم)</th></tr></thead>
+            <tbody>
+              <tr><td>١</td><td>١</td><td>١١</td></tr>
+              <tr><td>٢</td><td>٢</td><td>١٠</td></tr>
+              <tr><td>٣</td><td>٣</td><td>٩</td></tr>
+              <tr><td>٤</td><td>٤</td><td>٨</td></tr>
+              <tr><td>٥</td><td>٥</td><td>٧</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ds-table-wrap" data-step="2">
+          <table class="ds-table ds-table--green">
+            <thead><tr><th>المستطيل</th><th>العرض ض (سم)</th><th>الطّول ل (سم)</th></tr></thead>
+            <tbody>
+              <tr><td>٦</td><td>٦</td><td>٦</td></tr>
+              <tr><td>٧</td><td>٧</td><td>٥</td></tr>
+              <tr><td>٨</td><td>٨</td><td>٤</td></tr>
+              <tr><td>٩</td><td>٩</td><td>٣</td></tr>
+              <tr><td>١٠</td><td>١٠</td><td>٢</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`),
+
+    // 03 — حلّل النتائج (١ و ٢)
+    wrapSlide("٠٣ — حلّل النّتائج (السّؤالان ١ و ٢)", `
+      ${header("حلّل النّتائج — السّؤالان ١ و ٢", "صفحة ١٢٨")}
+      <div class="ds-exercise" data-step="1">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">١</span><span class="ds-body" style="font-weight:900;">ماذا يمثّل القياس ٢٤ سم بالنّسبة لكلّ مستطيل؟</span></div>
+        <div class="math-box green" style="margin-top:8px;">يمثّل <strong>محيط المستطيل</strong> (مجموع أطوال أضلاعه الأربعة = ٢٤ سم) ✓.</div>
+      </div>
+
+      <div class="ds-exercise ds-grow" data-step="2">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٢</span><span class="ds-body" style="font-weight:900;">أوجِد مجموع العرض والطّول لكلّ مستطيل، وصِف العلاقة بطول السّلك، ثمّ اكتب القاعدة:</span></div>
+        <div class="ds-grid ds-grid--3" style="gap:16px; margin-top:12px;">
+          <div class="ds-card ds-card--soft">
+            <div class="ds-card__title">أمثلة المجموع</div>
+            <p class="ds-body">١ + ١١ = <strong>١٢</strong><br>٤ + ٨ = <strong>١٢</strong><br>٦ + ٦ = <strong>١٢</strong></p>
+          </div>
+          <div class="ds-card ds-card--teal" data-step="3">
+            <div class="ds-card__title">الوصف اللّفظيّ</div>
+            <p class="ds-body">مجموع العرض والطّول يساوي <strong>نصف طول السّلك</strong> (نصف المحيط = ٢٤ ÷ ٢ = ١٢ سم).</p>
+          </div>
+          <div class="ds-card ds-card--green ds-col" style="justify-content:center;" data-step="4">
+            <div class="ds-card__title">القاعدة الجبريّة</div>
+            <div class="math-box green">ض + ل = ١٢ ✓</div>
+          </div>
+        </div>
+      </div>`),
+
+    // 04 — حلّل النتائج (٣)
+    wrapSlide("٠٤ — حلّل النّتائج (السّؤال ٣)", `
+      ${header("حلّل النّتائج — السّؤال ٣ : إيجاد العرض المجهول", "صفحة ١٢٨", "ds-pill--teal")}
+      <div class="ds-exercise">
+        <div class="ds-exercise__header"><span class="ds-exercise__number">٣</span><span class="ds-body" style="font-weight:900;">إذا كان طول مستطيل ٧,٥ سم، فما عرضه؟ وضّح إجابتك، واكتب قاعدةً لإيجاد ض عندما تكون ل معلومةً.</span></div>
+      </div>
+
+      <div class="ds-grid ds-grid--2 ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:16px;">
+          <div class="ds-card ds-card--soft" data-step="1">
+            <div class="ds-card__title">١) التّوضيح والحساب</div>
+            <p class="ds-body">بما أنّ مجموع الطّول والعرض = ١٢ سم:<br>ض + ٧,٥ = ١٢ &nbsp;←&nbsp; <strong>ض = ١٢ − ٧,٥</strong></p>
+          </div>
+          <div class="math-box green" data-step="2">العرض ض = ٤,٥ سم ✓</div>
+          <div class="math-box teal" data-step="3">القاعدة العامّة: &nbsp; ض = ١٢ − ل ✓</div>
+        </div>
+
+        <div class="calc-wrapper" style="padding:20px 30px;" data-step="2">
+          <div class="digit-grid" style="grid-template-columns: 44px 44px 44px 20px 44px;">
+            <div></div><div class="digit-cell carry">١</div><div class="digit-cell carry">١١</div><div></div><div class="digit-cell carry">١٠</div>
+            <div></div><div class="digit-cell">١</div><div class="digit-cell">٢</div><div class="digit-cell comma">٫</div><div class="digit-cell">٠</div>
+            <div class="digit-cell op">−</div><div></div><div class="digit-cell">٧</div><div class="digit-cell comma">٫</div><div class="digit-cell">٥</div>
+            <div class="digit-line"></div>
+            <div></div><div></div><div class="digit-cell hl-green">٤</div><div class="digit-cell comma">٫</div><div class="digit-cell hl-green">٥</div>
+          </div>
+        </div>
+      </div>`),
+
+    // 05 — حلّل النتائج (٤: التمثيل البياني)
+    wrapSlide("٠٥ — حلّل النّتائج : ٤ (تمثيل البيانات بيانيّاً)", `
+      ${header("حلّل النّتائج — سؤال ٤ : التّمثيل البيانيّ للبيانات", "صفحة ١٢٨")}
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:16px;">
+          <div class="ds-exercise">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٤</span><span class="ds-exercise__topic">تمثيل البيانات</span></div>
+            <p class="ds-body">مثّل البيانات في الجدول السّابق على المستوى الإحداثيّ المجاور.</p>
+          </div>
+          <div class="ds-card ds-card--soft" data-step="1">
+            <div class="ds-card__title">الأزواج المرتّبة (ض ، ل):</div>
+            <p class="ds-body">(١، ١١) ، (٢، ١٠) ، (٣، ٩) ، (٤، ٨) ، (٥، ٧) ،<br>(٦، ٦) ، (٧، ٥) ، (٨، ٤) ، (٩، ٣) ، (١٠، ٢)</p>
+          </div>
+          <div class="math-box green" data-step="2">تمّ تعيين جميع النّقاط العشر بدقّة على المستوى ✓</div>
+        </div>
+
+        <div class="ds-visual-panel" style="min-height:620px; padding:8px;">
+          ${firstQuadSvg({
+            points: TEN_POINTS,
+            lines: [{ x1: 0, y1: 12, x2: 12, y2: 0, color: "#159A98", dash: true }]
+          })}
+        </div>
+      </div>`),
+
+    // 06 — حلّل النتائج (٥ و ٦)
+    wrapSlide("٠٦ — حلّل النّتائج : السّؤالان ٥ و ٦", `
+      ${header("حلّل النّتائج — وصف الزّوج المرتّب وقراءة التّمثيل (٥ – ٦)", "صفحة ١٢٨", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:16px;">
+          <div class="ds-exercise" data-step="1">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٥</span><span class="ds-body" style="font-weight:900;">صِف ماذا يمثّل الزّوج المرتّب (ض ، ل)، وكيف تظهر النّقاط؟</span></div>
+            <p class="ds-body">• يمثّل <strong>عرض المستطيل (ض) وطوله (ل)</strong> بالسنتمتر.<br>• تظهر النّقاط <strong>مصطفّةً على خطّ مستقيم واحد</strong> (كلّما زاد العرض قلّ الطّول بالمقدار نفسه).</p>
+          </div>
+
+          <div class="ds-exercise" data-step="2">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٦</span><span class="ds-body" style="font-weight:900;">استعمل التّمثيل البيانيّ لإيجاد عرض مستطيل طوله ٧ سم:</span></div>
+            <p class="ds-body">نبدأ من <strong>ل = ٧</strong> على المحور الرّأسيّ، نتّجه يميناً حتّى الخطّ المستقيم، ثمّ ننزل إلى المحور الأفقيّ فنجد: <strong>ض = ٥ سم ✓</strong>.</p>
+          </div>
+        </div>
+
+        <div class="ds-visual-panel" style="min-height:620px; padding:8px;">
+          ${firstQuadSvg({
+            points: TEN_POINTS,
+            lines: [{ x1: 0, y1: 12, x2: 12, y2: 0, color: "#159A98" }],
+            guides: [
+              { x1: 0, y1: 7, x2: 5, y2: 7, color: "#D94D4D" },
+              { x1: 5, y1: 7, x2: 5, y2: 0, color: "#D94D4D" }
+            ],
+            highlights: [{ x: 5, y: 7, label: "(٥ ، ٧)", color: "#D94D4D", dx: 16, dy: -16 }]
+          })}
+        </div>
+      </div>`),
+
+    // 07 — حلّل النتائج (٧: خمّن)
+    wrapSlide("٠٧ — حلّل النّتائج : سؤال ٧ (خمّن)", `
+      ${header("حلّل النّتائج — سؤال ٧ : خمّن (طول السّلك ٢٠ سم)", "صفحة ١٢٨")}
+      <div class="ds-grid ds-grid--visual ds-grow" style="gap:24px; align-items:center;">
+        <div class="ds-col" style="gap:14px;">
+          <div class="ds-exercise">
+            <div class="ds-exercise__header"><span class="ds-exercise__number">٧</span><span class="ds-exercise__topic">خمّن</span></div>
+            <p class="ds-body">إذا كان طول كلّ سلك <strong>٢٠ سم</strong>، فكيف يؤثّر ذلك في الجدول، والقاعدة، والتّمثيل البيانيّ؟</p>
+          </div>
+          <div class="ds-card ds-card--soft" data-step="1">
+            <p class="ds-body"><strong>١) الجدول:</strong> يصبح نصف المحيط = ٢٠ ÷ ٢ = <strong>١٠ سم</strong> (مجموع ض + ل = ١٠ بدلاً من ١٢).</p>
+          </div>
+          <div class="ds-card ds-card--teal" data-step="2">
+            <p class="ds-body"><strong>٢) القاعدة:</strong> تتغيّر من (ض = ١٢ − ل) إلى <strong>ض = ١٠ − ل</strong>.</p>
+          </div>
+          <div class="ds-card ds-card--green" data-step="3">
+            <p class="ds-body"><strong>٣) التّمثيل البيانيّ:</strong> خطّ مستقيم <strong>موازٍ</strong> للخطّ الأصليّ، ومُزاح للأسفل بمقدار وحدتين (يقطع المحورين عند ١٠).</p>
+          </div>
+        </div>
+
+        <div class="ds-visual-panel" style="min-height:620px; padding:8px;">
+          ${firstQuadSvg({
+            lines: [
+              { x1: 0, y1: 12, x2: 12, y2: 0, color: "#245A91", label: "ض + ل = ١٢", lx: 8.6, ly: 6.2 },
+              { x1: 0, y1: 10, x2: 10, y2: 0, color: "#D94D4D", label: "ض + ل = ١٠", lx: 4.0, ly: 3.6 }
+            ],
+            points: [
+              { x: 2, y: 10, color: "#245A91" }, { x: 6, y: 6, color: "#245A91" }, { x: 10, y: 2, color: "#245A91" },
+              { x: 2, y: 8, color: "#D94D4D" }, { x: 5, y: 5, color: "#D94D4D" }, { x: 8, y: 2, color: "#D94D4D" }
+            ]
+          })}
+        </div>
+      </div>`),
+
+    // 08 — ملخص الاستكشاف والختام
+    wrapSlide("٠٨ — ملخّص الاستكشاف والختام", `
+      ${header("ملخّص استكشاف ٣ - ٧ : تمثيل العلاقات بيانيّاً", "صفحة ١٢٨", "ds-pill--teal")}
+      <div class="ds-grid ds-grid--3" style="gap:20px;" data-step="1">
+        <div class="ds-card ds-card--soft">
+          <div class="ds-card__title">١) العلاقة الجبريّة</div>
+          <p class="ds-body">مجموع بُعدي المستطيل (ض + ل) يساوي نصف محيطه، فالعلاقة خطّيّة.</p>
+        </div>
+        <div class="ds-card ds-card--teal">
+          <div class="ds-card__title">٢) التّمثيل البيانيّ</div>
+          <p class="ds-body">الأزواج المرتّبة (ض ، ل) تصطفّ على خطّ مستقيم واحد في المستوى الإحداثيّ.</p>
+        </div>
+        <div class="ds-card ds-card--cream">
+          <div class="ds-card__title">٣) القراءة من الرّسم</div>
+          <p class="ds-body">نستطيع استخدام الخطّ المستقيم لإيجاد أيّ بُعد مجهول بمعلوميّة البُعد الآخر.</p>
+        </div>
+      </div>
+      <div class="ds-card ds-card--green ds-center ds-grow" style="justify-content:center;" data-step="2">
+        <h2 class="ds-heading" style="color:var(--ds-green-dark);">أحسنت! أتممت استكشاف ٣ - ٧ بنجاح</h2>
+        <p class="ds-body" style="margin-top:10px;">أنت مستعدّ الآن للدّرس ٣ - ٧ : <strong>التمثيل البيانيّ للدّوال</strong>.</p>
+      </div>`)
+  ];
+
+  // CRC32 + PKZIP Store Builder (يدعم أسماء الملفات العربية UTF-8 بدون مكتبات خارجية)
+  const crcTable = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function makeZip(entries) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const item of entries) {
+      const nameB = enc.encode(item.name);
+      const dataB = enc.encode(item.content);
+      const crc = crc32(dataB);
+
+      const lh = new ArrayBuffer(30 + nameB.length);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, dataB.length, true);
+      lv.setUint32(22, dataB.length, true);
+      lv.setUint16(26, nameB.length, true);
+      lv.setUint16(28, 0, true);
+      new Uint8Array(lh, 30).set(nameB);
+
+      const ch = new ArrayBuffer(46 + nameB.length);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, dataB.length, true);
+      cv.setUint32(24, dataB.length, true);
+      cv.setUint16(28, nameB.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      new Uint8Array(ch, 46).set(nameB);
+
+      localParts.push(new Uint8Array(lh), dataB);
+      centralParts.push(new Uint8Array(ch));
+      offset += 30 + nameB.length + dataB.length;
+    }
+
+    const cdSize = centralParts.reduce((s, p) => s + p.length, 0);
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: "application/zip" });
+  }
+
+  document.getElementById("dlBtn").addEventListener("click", () => {
+    const entries = [
+      { name: "player.html", content: buildPlayerHtml() },
+      { name: "slide-kit.css", content: SLIDE_KIT_CSS },
+      { name: "slide-kit.js", content: SLIDE_KIT_JS },
+      {
+        name: "index_entry.json",
+        content: JSON.stringify({
+          folder: FOLDER_NAME,
+          title: "الفصل ٣ : استكشاف ٣-٧ تمثيل العلاقات بيانيّاً (ص ١٢٨)",
+          slides: SLIDE_FILES
+        }, null, 2)
+      }
+    ];
+    SLIDE_FILES.forEach((fname, i) => entries.push({ name: fname, content: SLIDES_CONTENT[i] }));
+
+    const blob = makeZip(entries);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ch3_explore_3_7_graphing_relations_slides.zip";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    document.getElementById("log").textContent = "تم إنشاء وتنزيل الحزمة بنجاح (" + entries.length + " ملفاً).";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حل — نبضات القلب</title>
+<link rel="stylesheet" href="design-system.css">
+<style>
+
+html, body { height: 100%; overflow: hidden; background: #F7F9FC; margin:0; }
+.deck { width: 100%; height: 100%; padding: 0; display: block; }
+.slide {
+  position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+  width: 1920px; height: 1080px;
+  font-size: 19.2px;
+  --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 33px;
+  --ds-text-lg: 38px; --ds-text-xl: 52px; --ds-text-display: 74px;
+  transform-origin: center center;
+  background: #fff; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.08);
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+.rv { opacity: 0; transform: translateY(20px); transition: opacity 420ms ease, transform 420ms ease; }
+.rv.on { opacity: 1; transform: none; }
+.num { font-family: "STIX Two Math", "IBM Plex Sans Arabic", serif;
+       direction: ltr; unicode-bidi: isolate; font-weight: 600; }
+.slide__content { padding: 44px 68px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.ds-slide-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 28px; color: #5A6A7A; }
+.ds-pill { padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 26px; }
+.ds-pill--blue { background: #E8F1FF; color: #1E4E9C; }
+.ds-pill--teal { background: #E2F4F2; color: #1A6B63; }
+.ds-pill--orange { background: #FFF3E8; color: #C45C12; }
+.ds-pill--purple { background: #F3E8FF; color: #6B2F9B; }
+.ds-title { font-size: 44px; font-weight: 900; text-align: center; margin: 0 0 12px; color: #1A2B3C; }
+.ds-subtitle { font-size: 32px; text-align: center; color: #5A6A7A; margin: 0 0 18px; }
+.ds-callout { background: #E2F4F2; border: 2.5px solid #56B9B2; border-radius: 16px; padding: 16px 28px; color: #1A6B63; font-size: 31px; }
+.ds-card { background: #F7F9FC; border: 2px solid #E0E6EE; border-radius: 16px; padding: 18px 22px; }
+.ds-row { display: flex; gap: 18px; }
+.ds-row--center { justify-content: center; align-items: center; }
+.ds-grid { display: grid; gap: 18px; }
+.ds-grid--2 { grid-template-columns: 1fr 1fr; }
+.ds-grid--3 { grid-template-columns: 1fr 1fr 1fr; }
+.ds-grid--4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.ds-slide-footer { display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: #5A6A7A; margin-top: auto; padding-top: 12px; border-top: 1px solid #E0E6EE; }
+.ds-number { font-family: "STIX Two Math", serif; direction: ltr; unicode-bidi: isolate; }
+.qbox {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 0 10px; min-height: 72px; padding: 14px 26px;
+  border: 3.5px dashed #56B9B2; border-radius: 18px; background: rgba(226,244,242,.55);
+  color: #1A6B63; font-weight: 800; font-size: 31px; text-align: center;
+  max-width: 1550px; margin: 0 auto 16px;
+}
+.step-box {
+  background: #fff; border: 2.5px solid #E0E6EE; border-radius: 14px;
+  padding: 12px 20px; font-size: 30px; margin: 6px 0;
+}
+.step-box .label { font-weight: 800; color: #1A6B63; margin-left: 10px; }
+.expr { font-size: 36px; font-weight: 800; direction: ltr; unicode-bidi: isolate; text-align: center; }
+.result-big { font-size: 46px; font-weight: 900; color: #1A6B63; text-align: center; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 8px 18px; border-radius: 999px;
+  background: #E2F4F2; color: #1A6B63; font-weight: 800; font-size: 28px;
+  border: 2.5px solid #56B9B2;
+}
+.table-ar { width: 100%; border-collapse: collapse; font-size: 30px; direction: rtl; }
+.table-ar th, .table-ar td { border: 2px solid #D0D8E0; padding: 10px 16px; text-align: center; }
+.table-ar th { background: #E2F4F2; color: #1A6B63; font-weight: 800; }
+.sq { width: 36px; height: 36px; background: #2A9D8F; border-radius: 4px; border: 2px solid #1A6B63; display: inline-block; }
+.sq-row { display: flex; gap: 4px; justify-content: center; margin: 2px 0; }
+.pattern-box { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px; }
+.def-box {
+  background: #FFF8E7; border: 3px solid #F0A060; border-radius: 16px;
+  padding: 18px 24px; font-size: 32px; text-align: center; color: #1A2B3C;
+}
+
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide">
+    <div class="slide__content">
+      <header class="ds-slide-header">
+        <div><span>الفصل الأول — الجبر والدوال · درس ١-٥</span></div>
+        <span class="ds-pill ds-pill--blue">حل</span>
+      </header>
+
+      <h1 class="ds-title">حل مسألة نبضات القلب</h1>
+      <div class="rv step-box" data-k="1">
+        العبارة: <span class="num">(٢٢٠ − ع) × ٣ ÷ ٥</span> ، ع = ١٥
+      </div>
+      <div class="rv step-box" data-k="2">
+        داخل الأقواس: <span class="num">٢٢٠ − ١٥ = ٢٠٥</span>
+      </div>
+      <div class="rv step-box" data-k="3">
+        ضرب: <span class="num">٢٠٥ × ٣ = ٦١٥</span>
+      </div>
+      <div class="rv step-box" data-k="4">
+        قسمة: <span class="num">٦١٥ ÷ ٥ = ١٢٣</span>
+      </div>
+      <div class="rv" data-k="5" style="text-align:center;">
+        <div class="result-big">الحد الأدنى = <span class="num">١٢٣</span> نبضة في الدقيقة</div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>مادة الرياضيات — الصف الأول المتوسط</span>
+        <span>الدرس ١-٥: المتغيرات والعبارات الجبرية</span>
+        <span class="ds-number">١٨</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+
+(function () {
+  "use strict";
+  var W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() {
+    var s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    slideEl.style.transform = "scale(" + s + ")";
+  }
+  window.addEventListener("resize", fit);
+  fit();
+  function send(msg) {
+    try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); }
+    catch (e) {}
+  }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() {
+    els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); });
+    send({ type: "state", step: step });
+  }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto" && typeof d.step === "number") {
+      step = Math.max(0, Math.min(maxK, d.step)); apply();
+    }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " ") {
+      e.preventDefault();
+      if (e.key === "ArrowLeft" || e.key === " ") { if (step < maxK) { step++; apply(); } }
+      else { if (step > 0) { step--; apply(); } }
+    }
+  });
+  meta(); apply();
+})();
+
+</script>
+</body>
+</html>

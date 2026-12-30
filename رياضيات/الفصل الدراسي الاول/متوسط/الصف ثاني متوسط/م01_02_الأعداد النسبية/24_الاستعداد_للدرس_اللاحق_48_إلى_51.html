@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاستعداد للدرس اللاحق — مهارة سابقة (٤٨ – ٥١)</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .lcm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-bottom: 24px; }
+  .lcm-card { background: #fff; border: 2px solid #D8E1E8; border-radius: 24px; padding: 26px 32px; box-shadow: var(--ds-shadow-sm); }
+  .lcm-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .q-num { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: var(--ds-red); color: #fff; font-weight: 900; font-size: 30px; margin-inline-end: 12px; }
+  .pair { font-size: 40px; font-weight: 900; color: var(--ds-blue-dark); }
+  .mult-line { font-size: 30px; font-weight: 700; line-height: 1.6; color: var(--ds-ink); }
+  .hl { background: var(--ds-gold-soft); border: 2px solid var(--ds-gold); border-radius: 10px; padding: 0 10px; font-weight: 900; color: #7A5200; }
+  .ans-badge { display: inline-block; margin-top: 10px; padding: 8px 24px; border-radius: 14px; background: var(--ds-green-soft); border: 2px solid var(--ds-green); color: var(--ds-green-dark); font-size: 34px; font-weight: 900; }
+  .ds-slide-footer { font-size: 30px; padding-top: 10px; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content" style="padding: 44px 80px 34px 80px;">
+      <header class="ds-slide-header" style="margin-bottom: 18px;">
+        <div class="ds-slide-header__section" style="font-size: 34px;">الاستعداد للدرس اللاحق — مهارة سابقة (٤٨ – ٥١) ص ١٧</div>
+        <span class="ds-pill ds-pill--teal" style="font-size: 30px;">المضاعف المشترك الأصغر</span>
+      </header>
+
+      <div class="ds-callout" style="font-size: 33px; font-weight: 800; margin-bottom: 24px;">
+        مهارة سابقة: أوجد <strong>المضاعف المشترك الأصغر (م.م.أ)</strong> لكل زوج من الأعداد التالية:
+      </div>
+
+      <div class="lcm-grid">
+        <div class="lcm-card">
+          <div class="lcm-head">
+            <div><span class="q-num">٤٨</span><span class="pair">٥ ، ١٥</span></div>
+          </div>
+          <div class="rv" data-k="1">
+            <div class="mult-line">مضاعفات ٥: ٥ ، ١٠ ، <span class="hl">١٥</span> ، ٢٠ ، …</div>
+            <div class="mult-line">مضاعفات ١٥: <span class="hl">١٥</span> ، ٣٠ ، ٤٥ ، …</div>
+            <div class="ans-badge">م.م.أ = ١٥</div>
+          </div>
+        </div>
+
+        <div class="lcm-card">
+          <div class="lcm-head">
+            <div><span class="q-num">٤٩</span><span class="pair">٦ ، ٩</span></div>
+          </div>
+          <div class="rv" data-k="2">
+            <div class="mult-line">مضاعفات ٦: ٦ ، ١٢ ، <span class="hl">١٨</span> ، ٢٤ ، …</div>
+            <div class="mult-line">مضاعفات ٩: ٩ ، <span class="hl">١٨</span> ، ٢٧ ، …</div>
+            <div class="ans-badge">م.م.أ = ١٨</div>
+          </div>
+        </div>
+
+        <div class="lcm-card">
+          <div class="lcm-head">
+            <div><span class="q-num">٥٠</span><span class="pair">٨ ، ٦</span></div>
+          </div>
+          <div class="rv" data-k="3">
+            <div class="mult-line">مضاعفات ٨: ٨ ، ١٦ ، <span class="hl">٢٤</span> ، ٣٢ ، …</div>
+            <div class="mult-line">مضاعفات ٦: ٦ ، ١٢ ، ١٨ ، <span class="hl">٢٤</span> ، …</div>
+            <div class="ans-badge">م.م.أ = ٢٤</div>
+          </div>
+        </div>
+
+        <div class="lcm-card">
+          <div class="lcm-head">
+            <div><span class="q-num">٥١</span><span class="pair">٣ ، ٥</span></div>
+          </div>
+          <div class="rv" data-k="4">
+            <div class="mult-line">مضاعفات ٣: ٣ ، ٦ ، ٩ ، ١٢ ، <span class="hl">١٥</span> ، …</div>
+            <div class="mult-line">مضاعفات ٥: ٥ ، ١٠ ، <span class="hl">١٥</span> ، ٢٠ ، …</div>
+            <div class="ans-badge">م.م.أ = ١٥</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" data-k="5">
+        <div class="ds-rule" style="padding: 18px 28px; font-size: 31px; font-weight: 800; color: var(--ds-green-dark); text-align: center;">
+          تذكّر: لإيجاد (م.م.أ) نكتب مضاعفات كل عدد ثم نختار أصغر مضاعف مشترك غير صفري بينهما (وإذا كان العددان أوليين يكون ناتج ضربهما).
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الاستعداد للدرس اللاحق (٤٨ – ٥١) — ص ١٧</span>
+        <span>الدرس ١-١: الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">٢٤ / ٢٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

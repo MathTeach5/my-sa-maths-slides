@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استعد — توفير راكان</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 30px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 30px;
+    --ds-text-lg: 36px; --ds-text-xl: 46px; --ds-text-display: 72px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 60px 80px; }
+  .ds-pill, .ds-slide-footer, .ds-small, .ds-table th, .ds-table td { font-size: 30px; }
+  .ds-table th, .ds-table td { padding: 12px 16px; }
+  .rv { opacity: 0; transform: translateY(18px); transition: opacity 420ms ease, transform 420ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .mx{display:inline-flex;direction:rtl;align-items:center;white-space:nowrap}
+  .mx-num{direction:ltr;unicode-bidi:isolate}
+  .mx-frac{display:inline-flex;flex-direction:column;align-items:center;margin-inline:4px}
+  .mx-frac>span:last-child{align-self:stretch;text-align:center;border-top:4px solid currentColor}
+  .mx-rep{text-decoration:overline;text-decoration-thickness:4px}
+  .mx sup{align-self:flex-start;font-size:max(30px,.65em);line-height:1;margin-inline-start:2px}
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:20px;">
+        <div class="ds-slide-header__section">
+          <span class="ds-pill">استعد</span>
+          <span>توفير</span>
+        </div>
+        <span class="ds-pill ds-pill--blue">الدرس ١ - ٨</span>
+      </header>
+
+      <div class="ds-col ds-gap-3 ds-grow">
+        <div class="ds-grid ds-grid--sidebar" style="gap:28px; align-items:center;">
+          <p class="ds-body">
+            أراد راكان توفير مبلغ من مصروفه الشهري، فبدأ بوضع ريال واحد في حصالته، وقرر أن يضع كل شهر ضعف مبلغ الشهر الذي يسبقه، كما يظهر في الجدول الآتي:
+          </p>
+          <div class="ds-image-placeholder" style="min-height:140px; padding:16px;">
+            صورة نقود
+          </div>
+        </div>
+
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>الشهر</th>
+                <th>٠</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>٦</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:900; background:#EAF2FA;">مجموع الريالات في الحصالة</td>
+                <td>١</td><td>٢</td><td>٤</td><td>٨</td><td>١٦</td><td>٣٢</td><td>٦٤</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ds-grid ds-grid--3 ds-grow" style="gap:20px; align-items:stretch;">
+          <div class="ds-exercise" style="padding:20px;">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">١</span>
+              <span class="ds-body" style="font-weight:700;">كم مرة يضرب في ٢ للشهرين الرابع والخامس؟</span>
+            </div>
+            <div class="rv ds-solution" data-k="1">
+              <p class="ds-body">الشهر الرابع: ٤ مرات (<span class="mx"><span class="mx-num">٢</span><sup class="mx-num">٤</sup></span> = ١٦)</p>
+              <p class="ds-body">الشهر الخامس: ٥ مرات (<span class="mx"><span class="mx-num">٢</span><sup class="mx-num">٥</sup></span> = ٣٢)</p>
+            </div>
+          </div>
+
+          <div class="ds-exercise" style="padding:20px;">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٢</span>
+              <span class="ds-body" style="font-weight:700;">كم ريالاً وفّر في الشهر الثامن؟</span>
+            </div>
+            <div class="rv ds-solution" data-k="2">
+              <p class="ds-body">السابع: ٦٤ × ٢ = ١٢٨ ريالاً</p>
+              <p class="ds-body ds-green" style="font-weight:800;">الثامن: ١٢٨ × ٢ = ٢٥٦ ريالاً</p>
+            </div>
+          </div>
+
+          <div class="ds-exercise" style="padding:20px;">
+            <div class="ds-exercise__header">
+              <span class="ds-exercise__number">٣</span>
+              <span class="ds-body" style="font-weight:700;">متى يشتري دراجة ثمنها ٤٥٠ ريالاً؟</span>
+            </div>
+            <div class="rv ds-solution" data-k="3">
+              <p class="ds-body">الشهر التاسع: ٢٥٦ × ٢ = ٥١٢ ريالاً</p>
+              <p class="ds-body ds-green" style="font-weight:800;">٥١٢ &gt; ٤٥٠ إذن في الشهر التاسع</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ds-slide-footer">
+        <span>الفصل ١: الجبر: الأعداد النسبية</span>
+        <span>ص ٤٨</span>
+        <span class="ds-slide-footer__page">٢</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var STEP_MS = 200, W = 1920, H = 1080;
+  var slideEl = document.querySelector(".slide");
+  function fit() { var s = Math.min(window.innerWidth / W, window.innerHeight / H); slideEl.style.transform = "scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function send(msg) { try { window.parent.postMessage(Object.assign({ source: "mathslides-slide" }, msg), "*"); } catch (e) {} }
+  var els = Array.prototype.slice.call(document.querySelectorAll("[data-k]"));
+  var maxK = els.reduce(function (m, el) { return Math.max(m, Number(el.dataset.k) || 0); }, 0);
+  var step = 0;
+  function apply() { els.forEach(function (el) { el.classList.toggle("on", (Number(el.dataset.k) || 0) <= step); }); send({ type: "state", step: step }); }
+  function meta() { send({ type: "meta", steps: maxK + 1, title: document.title }); }
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.source !== "mathslides-player") return;
+    if (d.verb === "hello") { meta(); apply(); }
+    else if (d.verb === "next") { if (step < maxK) { step++; apply(); } }
+    else if (d.verb === "prev") { if (step > 0) { step--; apply(); } }
+    else if (d.verb === "goto") { step = Math.max(0, Math.min(Number(d.step) || 0, maxK)); apply(); }
+    else if (d.verb === "reset") { step = 0; apply(); }
+  });
+  var lastActivity = 0;
+  function activity() { var now = Date.now(); if (now - lastActivity < STEP_MS) return; lastActivity = now; send({ type: "activity" }); }
+  ["mousemove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) { window.addEventListener(ev, activity, { passive: true }); });
+  meta(); apply();
+})();
+</script>
+</body>
+</html>

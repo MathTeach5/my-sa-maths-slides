@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاستعداد للدرس اللاحق وملخص الدرس</title>
+<link rel="stylesheet" href="/design-system.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: var(--ds-canvas); }
+  .deck { width: 100%; height: 100%; padding: 0; display: block; }
+  .slide {
+    position: absolute; top: 50%; left: 50%; margin: -540px 0 0 -960px;
+    width: 1920px; height: 1080px; aspect-ratio: auto;
+    font-size: 32px;
+    --ds-text-xs: 30px; --ds-text-sm: 30px; --ds-text-md: 32px;
+    --ds-text-lg: 38px; --ds-text-xl: 48px; --ds-text-display: 74px;
+    transform-origin: center center;
+  }
+  .slide__content { padding: 50px 74px; }
+  .rv { opacity: 0; transform: translateY(16px); transition: opacity 380ms ease, transform 380ms ease; }
+  .rv.on { opacity: 1; transform: none; }
+  .ds-pill, .ds-slide-header__section, .ds-slide-footer { font-size: 30px !important; }
+  .ds-pill { min-height: 48px; padding: 6px 26px; }
+  .box { border: 2px solid #D5E5F3; border-radius: 18px; background: #fff; padding: 20px; text-align: center; font-size: 34px; font-weight: 800; }
+  .sol { margin-top: 10px; color: var(--ds-green-dark); font-size: 34px; font-weight: 900; }
+</style>
+</head>
+<body>
+<main class="deck" dir="rtl">
+  <section class="slide slide--tint">
+    <div class="slide__top-band"></div>
+    <div class="slide__content">
+      <header class="ds-slide-header" style="margin-bottom:22px;">
+        <div class="ds-slide-header__section"><span class="ds-pill ds-pill--blue">الاستعداد للدرس اللاحق</span><span>وملخص الدرس</span></div>
+        <span class="ds-pill ds-pill--teal">درس ١-٤</span>
+      </header>
+      <div class="ds-col ds-grow" style="gap:28px;">
+        <div>
+          <h2 class="ds-heading" style="font-size:34px;margin-bottom:16px;">مهارة سابقة: أوجد ناتج الجمع أو الطرح (٥٥ – ٥٨)</h2>
+          <div class="ds-grid ds-grid--4" style="gap:20px;">
+            <div class="box">٥٥) −٧ + ١٥<div class="rv sol" data-k="1">= ٨</div></div>
+            <div class="box">٥٦) −٩ + (−٤)<div class="rv sol" data-k="2">= −١٣</div></div>
+            <div class="box">٥٧) −٣ − ١٥<div class="rv sol" data-k="3">= −١٨</div></div>
+            <div class="box">٥٨) −١٢ − (−١٧)<div class="rv sol" data-k="4">= ٥</div></div>
+          </div>
+        </div>
+        <div class="rv" data-k="5">
+          <div class="ds-card ds-card--green" style="border-width:3px;padding:34px;">
+            <h3 class="ds-card__title" style="color:var(--ds-green-dark);font-size:38px;margin-bottom:18px;">ملخص الدرس — قسمة الأعداد النسبية</h3>
+            <ul class="ds-bullet-list" style="font-size:32px;font-weight:700;gap:14px;">
+              <li><strong>النظير الضربي (مقلوب العدد):</strong> هو العدد الذي إذا ضُرب في العدد الأصلي كان الناتج ١.</li>
+              <li><strong>قاعدة القسمة:</strong> لقسمة عدد نسبي على آخر، اضرب في النظير الضربي للمقسوم عليه.</li>
+              <li><strong>الأعداد الكسرية والصحيحة:</strong> حوّلها أولاً إلى كسور غير فعلية قبل الضرب في المقلوب.</li>
+              <li><strong>التحقق:</strong> استعمل تحليل وحدات القياس للتأكد من معقولية الإجابة في المسائل اللفظية.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="ds-slide-footer">
+        <span>قسمة الأعداد النسبية</span>
+        <span class="ds-slide-footer__page">ص ٣٤</span>
+      </footer>
+    </div>
+  </section>
+</main>
+<script>
+(function(){"use strict";var STEP_MS=200,W=1920,H=1080;var slideEl=document.querySelector(".slide");function fit(){var s=Math.min(window.innerWidth/W,window.innerHeight/H);slideEl.style.transform="scale("+s+")";}window.addEventListener("resize",fit);fit();function send(msg){try{window.parent.postMessage(Object.assign({source:"mathslides-slide"},msg),"*");}catch(e){}}var els=Array.prototype.slice.call(document.querySelectorAll("[data-k]"));var maxK=els.reduce(function(m,el){return Math.max(m,Number(el.dataset.k)||0);},0);var step=0;function apply(){els.forEach(function(el){el.classList.toggle("on",(Number(el.dataset.k)||0)<=step);});send({type:"state",step:step});}function meta(){send({type:"meta",steps:maxK+1,title:document.title});}window.addEventListener("message",function(e){var d=e.data;if(!d||d.source!=="mathslides-player")return;if(d.verb==="hello"){meta();apply();}else if(d.verb==="next"){if(step<maxK){step++;apply();}}else if(d.verb==="prev"){if(step>0){step--;apply();}}else if(d.verb==="goto"){step=Math.max(0,Math.min(Number(d.step)||0,maxK));apply();}else if(d.verb==="reset"){step=0;apply();}});var last=0;function activity(){var n=Date.now();if(n-last<STEP_MS)return;last=n;send({type:"activity"});}["mousemove","pointerdown","keydown","wheel","touchstart"].forEach(function(ev){window.addEventListener(ev,activity,{passive:true});});meta();apply();})();
+</script>
+</body>
+</html>
